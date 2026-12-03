@@ -6,7 +6,5 @@
  * Reemplaza el texto entre comillas con la URL terminada en /exec que te
  * entrega Google Apps Script al pulsar: Implementar -> Nueva implementación -> Aplicación web.
  *
- * Ejemplo:
- * window.PAYSOCCER_API_URL = "https://script.google.com/macros/s/AKfycbx.../exec";
  */
-window.PAYSOCCER_API_URL = "https://script.google.com/macros/s/AKfycby0hpV_GirVeSsJb0dZznfF6YxHbq7WI85rux9gsfaq9Izm9iRO3xpMWFlR1BO967oQfA/exec";
+window.PAYSOCCER_API_URL = "https://github.com/pinofer1981/PAYSOCCER2/blob/main/3_Web_PWA_Sin_Banner_AppsScript/config.js";
