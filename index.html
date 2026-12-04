@@ -1386,20 +1386,20 @@
     </div>
   </div>
 
-  <!-- Pantalla de Seguridad (Logo Corporativo + Correo + PIN 6 dígitos en cada ingreso) -->
+  <!-- Pantalla de Seguridad (Logo Aplicación PAYSOCCER + Correo + PIN 6 dígitos en cada ingreso) -->
   <!-- ==========================================================================
-     View_Auth.html — Pantalla de Acceso Seguro con Logo Corporativo Oficial
+     View_Auth.html — Pantalla de Acceso Seguro con Logo Oficial de PAYSOCCER
      Solicita Correo Electrónico + PIN (6 dígitos) en CADA ingreso al aplicativo
      ========================================================================== -->
 <div id="authScreen" class="auth-backdrop">
   <div class="auth-card">
     <div class="auth-card-header">
-      <div class="auth-logo-badge" id="authLogoCircle" style="width:86px; height:86px; border:3px solid #67E8F9; box-shadow:0 8px 22px rgba(6,182,212,0.35); background:#FFFFFF;">
-        <img id="authCorporateLogoImg" src="" alt="Logo Corporativo Área Chica" style="width:100%; height:100%; object-fit:contain;">
+      <div class="auth-logo-badge" id="authLogoCircle" style="width:86px; height:86px; border:3px solid #67E8F9; box-shadow:0 8px 22px rgba(6,182,212,0.35); background:#03060C; border-radius:20px;">
+        <img id="authCorporateLogoImg" src="" alt="Logo Aplicación PAYSOCCER" style="width:100%; height:100%; object-fit:cover; border-radius:17px;">
       </div>
       <h2 style="font-size:21px; font-weight:900; letter-spacing:0.6px; margin-top:4px;">🟢 PAYSOCCER</h2>
       <p id="authClubSubtitle" style="font-size:13px; color:#A5F3FC; font-weight:600; margin-top:2px;">
-        Corporación Deportiva Área Chica
+        Finanzas y Gestión Deportiva
       </p>
       <small style="display:inline-block; margin-top:6px; padding:3px 10px; border-radius:999px; background:rgba(236,254,255,0.14); color:#ECFEFF; font-size:11px;">
         📱 iPhone • 🤖 Android • 💻 Tablet &amp; PC • Acceso Auditado
@@ -1468,10 +1468,10 @@
     <!-- Menú Lateral Expandible e Interactivo (#03060C, #FFFFFF, #ECFEFF) -->
     <aside id="appSidebar" class="sidebar">
       <div class="sidebar-brand">
-        <div id="sidebarLogoBox" class="brand-circle" style="background:#FFFFFF;">⚽</div>
+        <div id="sidebarLogoBox" class="brand-circle" style="background:#03060C; border:1.5px solid #67E8F9; border-radius:10px;">⚽</div>
         <div class="brand-text">
           <h1>💰 PAYSOCCER</h1>
-          <span id="sidebarClubName">Corporación Deportiva Área Chica</span>
+          <span id="sidebarClubName">Finanzas y Gestión Deportiva</span>
         </div>
       </div>
 
@@ -1481,15 +1481,20 @@
           <span class="nav-label">Home</span>
         </button>
 
-        <button type="button" class="nav-btn" data-module="jugadores" onclick="App.navegar('jugadores')">
+        <button type="button" class="nav-btn" data-module="jugadores_ficha" onclick="App.abrirSubpestanaJugadores('ficha')">
           <span class="nav-icon">⚽</span>
-          <span class="nav-label">Gestión Jugadores</span>
+          <span class="nav-label">Gestión Deportistas</span>
         </button>
-        <div class="sidebar-submenu" id="submenuJugadores">
-          <button type="button" class="subnav-btn active" data-subtab="ficha" onclick="App.abrirSubpestanaJugadores('ficha')">• Ficha Deportista</button>
-          <button type="button" class="subnav-btn" data-subtab="liquidacion" onclick="App.abrirSubpestanaJugadores('liquidacion')">• Subform 1: Liquidación</button>
-          <button type="button" class="subnav-btn" data-subtab="pagos" onclick="App.abrirSubpestanaJugadores('pagos')">• Subform 2: Pagos y Tabla</button>
-        </div>
+
+        <button type="button" class="nav-btn" data-module="liquidacion" onclick="App.abrirSubpestanaJugadores('liquidacion')">
+          <span class="nav-icon">📋</span>
+          <span class="nav-label">Liquidación</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-module="pagos" onclick="App.abrirSubpestanaJugadores('pagos')">
+          <span class="nav-icon">💳</span>
+          <span class="nav-label">Facturación y Pagos</span>
+        </button>
 
         <button type="button" class="nav-btn" data-module="movimientos_pagos" onclick="App.navegar('movimientos_pagos')">
           <span class="nav-icon">📅</span>
@@ -1532,6 +1537,7 @@
       <header class="topbar">
         <div class="topbar-left">
           <button type="button" class="icon-btn" title="Expandir / Contraer menú" onclick="App.toggleSidebar()">☰</button>
+          <div id="topbarAppLogoBox" class="brand-circle" style="width:36px; height:36px; border-radius:9px; background:#03060C; border:1.5px solid #67E8F9;">⚽</div>
           <div class="topbar-title">
             <h2 id="topbarModuleTitle">🏠 Resumen Ejecutivo (Home)</h2>
             <small id="topbarModeBadge">🟢 PAYSOCCER • iPhone / Android / PC • Auditado</small>
@@ -1656,72 +1662,80 @@
 
         </section>
 
-        <!-- 2. GESTIÓN JUGADORES + 2 SUBFORMULARIOS -->
+        <!-- 2. FORMULARIOS EN PESTAÑAS/TARJETAS: GESTIÓN DEPORTISTAS | LIQUIDACIÓN | FACTURACIÓN Y PAGOS -->
         <section id="view_jugadores" class="module-view">
           <!-- ==========================================================================
-     View_Jugadores.html — Gestión Jugadores + 2 Subformularios en Subpestañas
-     1. Ficha Deportista (Datos Deportivos, Contactos, Permanencia)
-     2. Subformulario 1: Liquidación (Hoja Valores)
-     3. Subformulario 2: Pagos + Tabla Dinámica Control de Pagos (Hoja Pagos)
+     View_Jugadores.html — Pestañas/Tarjetas de los 3 Formularios Principales:
+     1. Formulario Gestión Deportistas (Tabla: Deportistas, 23 columnas A..W)
+     2. Formulario Liquidación (Tabla: Valores, 13 columnas A..M)
+     3. Formulario Facturación y Pagos (Tabla: Pagos, 16 columnas A..P + PDF)
      ========================================================================== -->
 
-<!-- Tarjetas Medianas / Subpestañas de Navegación -->
+<!-- Tarjetas / Pestañas Superiores Mantenidas para Navegar entre los 3 Formularios -->
 <div class="subtabs-bar">
   <button type="button" class="subtab-card active" id="subtabCard_ficha" onclick="App.abrirSubpestanaJugadores('ficha')">
-    <div class="subtab-icon">🏃</div>
+    <div class="subtab-icon">⚽</div>
     <div>
-      <strong>Gestión Jugadores</strong>
-      <small>Datos deportivos, contacto y permanencia</small>
+      <strong>Gestión Deportistas</strong>
+      <small>Ficha oficial de tabla Deportistas</small>
     </div>
   </button>
 
   <button type="button" class="subtab-card" id="subtabCard_liquidacion" onclick="App.abrirSubpestanaJugadores('liquidacion')">
     <div class="subtab-icon">📋</div>
     <div>
-      <strong>Subformulario 1: Liquidación</strong>
-      <small>Matrículas, mensualidades y descuentos</small>
+      <strong>Liquidación</strong>
+      <small>Formulario de valores y descuentos</small>
     </div>
   </button>
 
   <button type="button" class="subtab-card" id="subtabCard_pagos" onclick="App.abrirSubpestanaJugadores('pagos')">
-    <div class="subtab-icon">💰</div>
+    <div class="subtab-icon">💳</div>
     <div>
-      <strong>Subformulario 2: Pagos</strong>
-      <small>Facturación, recibos y Tabla Dinámica</small>
+      <strong>Facturación y Pagos</strong>
+      <small>Facturación, pagos, soportes y Tabla Dinámica</small>
     </div>
   </button>
 </div>
 
-<!-- ==================== SUBPESTAÑA PRINCIPAL: FICHA DEPORTISTA ==================== -->
+<!-- ==================== FORMULARIO 1: GESTIÓN DEPORTISTAS ==================== -->
 <div id="subpane_ficha" class="subform-pane active">
   <div class="ps-card">
     <div class="ps-card-header">
-      <h3>⚽ Formulario Gestión Jugadores (Tabla: Deportistas)</h3>
-      <div class="btn-row">
-        <button type="button" class="btn btn-outline btn-sm" onclick="App.limpiarFormularioJugador()">🧹 Nuevo / Limpiar</button>
+      <h3>⚽ Formulario Gestión Deportistas (Tabla: Deportistas)</h3>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-left:auto;">
+        <datalist id="datalistFiltroJugadoresTop"></datalist>
+        <input type="search" id="jug_filtroTopDeportistaNif" list="datalistFiltroJugadoresTop" class="field-control" style="height:34px; width:285px; background:#FFFFFF; color:#0F172A;" placeholder="🔍 Filtrar por Deportistas o NIF Jugador..." oninput="App.filtrarYCargarDesdeBarraJugador(this.value)" onchange="App.filtrarYCargarDesdeBarraJugador(this.value)">
+        <button type="button" class="btn btn-outline btn-sm" onclick="App.limpiarFormularioJugador(true)">🧹 Nuevo / Limpiar</button>
       </div>
     </div>
 
     <form id="formJugador" class="ps-card-body" onsubmit="App.guardarJugador(event)">
       <input type="hidden" id="jug_rowNumber" value="">
 
-      <!-- SECCIÓN 1: DATOS DEPORTIVOS -->
+      <!-- SECCIÓN 1: COLUMNAS PRINCIPALES DE REGISTRO DEPORTIVO (A..O, R) -->
       <div class="ps-section-box">
         <div class="ps-section-title">
-          <span>1. Datos Deportivos</span>
-          <span style="font-size:11.5px; font-weight:500; text-transform:none;">Orden oficial de registro</span>
+          <span>1. Configuración Exacta de Columnas — Datos Deportivos</span>
+          <span style="font-size:11.5px; font-weight:500; text-transform:none;">Sincronizado con Tabla Deportistas (A–W)</span>
         </div>
 
         <div class="form-grid">
-          <!-- Codigo -->
+          <!-- Col A: Codigo -->
           <div class="field-group">
-            <label for="jug_codigo">Código (Autonumérico AC)</label>
+            <label for="jug_codigo">Codigo (Autonumérico AC)</label>
             <input type="text" id="jug_codigo" class="field-control" readonly placeholder="AC0001">
           </div>
 
-          <!-- Foto circular + subida desde celular/PC -->
+          <!-- Col B: NIF Jugador -->
+          <div class="field-group">
+            <label for="jug_nif">NIF Jugador * (Numérico máx. 10 dígitos)</label>
+            <input type="text" id="jug_nif" class="field-control" inputmode="numeric" maxlength="10" placeholder="Ej: 1068436013" required oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+          </div>
+
+          <!-- Col C: foto -->
           <div class="field-group span-2">
-            <label>Foto del Jugador (Subir desde Celular / PC o pegar Link)</label>
+            <label>Foto (Subir desde Celular / PC a carpeta "fotos jugadores")</label>
             <div class="avatar-uploader">
               <div class="avatar-circle" id="jug_avatarPreview">👤</div>
               <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
@@ -1731,37 +1745,31 @@
             </div>
           </div>
 
-          <!-- Link de Foto -->
+          <!-- Col D: Fecha de Ingreso -->
           <div class="field-group">
-            <label for="jug_linkFoto">Link de Foto</label>
-            <input type="url" id="jug_linkFoto" class="field-control" placeholder="https://drive.google.com/..." oninput="App.actualizarPreviewFotoLink(this.value)">
+            <label for="jug_fechaIngreso">Fecha de Ingreso *</label>
+            <input type="date" id="jug_fechaIngreso" class="field-control" required onchange="App.recalcularEdadYPermanenciaCliente()">
           </div>
 
-          <!-- NIF Jugador -->
+          <!-- Col E: Estado -->
           <div class="field-group">
-            <label for="jug_nif">NIF Jugador * (Máx. 10 dígitos)</label>
-            <input type="text" id="jug_nif" class="field-control" inputmode="numeric" maxlength="10" placeholder="Ej: 1068436013" required oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+            <label for="jug_estado">Estado *</label>
+            <select id="jug_estado" class="field-control" required></select>
           </div>
 
-          <!-- Nombre -->
+          <!-- Col F: Nombre -->
           <div class="field-group">
             <label for="jug_nombre">Nombre * (Nombre Propio)</label>
             <input type="text" id="jug_nombre" class="field-control" required placeholder="Ej: Blas Alejandro" onblur="App.autocompletarNombreDeportista()" oninput="App.autocompletarNombreDeportista()">
           </div>
 
-          <!-- Apellidos -->
+          <!-- Col G: Apellidos -->
           <div class="field-group">
             <label for="jug_apellidos">Apellidos * (Nombre Propio)</label>
             <input type="text" id="jug_apellidos" class="field-control" required placeholder="Ej: Martinez Plaza" onblur="App.autocompletarNombreDeportista()" oninput="App.autocompletarNombreDeportista()">
           </div>
 
-          <!-- Deportistas -->
-          <div class="field-group">
-            <label for="jug_deportistas">Deportistas (Nombre Completo)</label>
-            <input type="text" id="jug_deportistas" class="field-control" placeholder="Nombre Propio Completo">
-          </div>
-
-          <!-- Equipo -->
+          <!-- Col H: Equipo -->
           <div class="field-group">
             <label for="jug_equipo">Equipo *</label>
             <select id="jug_equipo" class="field-control" required onchange="App.alCambiarEquipoJugador()">
@@ -1769,69 +1777,63 @@
             </select>
           </div>
 
-          <!-- Cod Equipo -->
-          <div class="field-group">
-            <label for="jug_codEquipo">Cod Equipo (Automático)</label>
-            <input type="text" id="jug_codEquipo" class="field-control" readonly placeholder="Automático">
-          </div>
-
-          <!-- Fecha Nacimiento -->
+          <!-- Col I: Fecha Nacimiento -->
           <div class="field-group">
             <label for="jug_fechaNacimiento">Fecha Nacimiento</label>
             <input type="date" id="jug_fechaNacimiento" class="field-control" onchange="App.recalcularEdadYPermanenciaCliente()">
           </div>
 
-          <!-- Edad -->
+          <!-- Col J: Edad -->
           <div class="field-group">
-            <label for="jug_edad">Edad (Calculada)</label>
+            <label for="jug_edad">Edad (Fórmula automática)</label>
             <input type="text" id="jug_edad" class="field-control" readonly placeholder="0 años">
           </div>
 
-          <!-- Género -->
+          <!-- Col K: Dorsal -->
           <div class="field-group">
-            <label for="jug_genero">Género</label>
+            <label for="jug_dorsal">Dorsal (Numérico máx. 2 dígitos)</label>
+            <input type="text" id="jug_dorsal" class="field-control" inputmode="numeric" maxlength="2" placeholder="Ej: 10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,2)">
+          </div>
+
+          <!-- Col N: Genero -->
+          <div class="field-group">
+            <label for="jug_genero">Genero</label>
             <select id="jug_genero" class="field-control">
               <option value="Masculino" selected>Masculino</option>
               <option value="Femenino">Femenino</option>
             </select>
           </div>
 
-          <!-- Dorsal -->
+          <!-- Col O: Link de Foto -->
           <div class="field-group">
-            <label for="jug_dorsal">Dorsal (Máx. 2 dígitos)</label>
-            <input type="text" id="jug_dorsal" class="field-control" inputmode="numeric" maxlength="2" placeholder="Ej: 10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,2)">
+            <label for="jug_linkFoto">Link de Foto</label>
+            <input type="url" id="jug_linkFoto" class="field-control" placeholder="https://drive.google.com/..." oninput="App.actualizarPreviewFotoLink(this.value)">
           </div>
 
-          <!-- Fecha de Ingreso -->
-          <div class="field-group">
-            <label for="jug_fechaIngreso">Fecha de Ingreso *</label>
-            <input type="date" id="jug_fechaIngreso" class="field-control" required onchange="App.recalcularEdadYPermanenciaCliente()">
-          </div>
-
-          <!-- Estado -->
-          <div class="field-group">
-            <label for="jug_estado">Estado *</label>
-            <select id="jug_estado" class="field-control" required></select>
+          <!-- Col R: Deportistas -->
+          <div class="field-group span-2">
+            <label for="jug_deportistas">Deportistas (Fórmula Nombre Completo)</label>
+            <input type="text" id="jug_deportistas" class="field-control" readonly placeholder="Se concatena automáticamente: Nombre + Apellidos">
           </div>
         </div>
       </div>
 
-      <!-- SECCIÓN 2: DATOS DE CONTACTOS -->
+      <!-- SECCIÓN 2: CONTACTO Y CUERPO TÉCNICO (L, M, S, U, V) -->
       <div class="ps-section-box cyan-tint">
         <div class="ps-section-title">
-          <span>2. Datos de Contactos</span>
+          <span>2. Datos de Contactos y Asignación de Equipo</span>
         </div>
 
         <div class="form-grid">
-          <!-- Acudiente -->
+          <!-- Col V: Acudiente -->
           <div class="field-group">
             <label for="jug_acudiente">Acudiente</label>
             <input type="text" id="jug_acudiente" class="field-control" placeholder="Nombre del acudiente">
           </div>
 
-          <!-- Whatsaap con bandera y prefijo +57 predefinido + 10 dígitos -->
+          <!-- Col L: Whatsaap (10 dígitos numéricos compatible con columna DOUBLE) -->
           <div class="field-group">
-            <label for="jug_whatsappNumero">Whatsaap (Prefijo + 10 dígitos)</label>
+            <label for="jug_whatsappNumero">Whatsaap (10 dígitos numéricos)</label>
             <div class="whatsapp-combo">
               <select id="jug_whatsappPrefijo" class="field-control whatsapp-prefix">
                 <option value="+57" selected>🇨🇴 +57</option>
@@ -1850,46 +1852,52 @@
             </div>
           </div>
 
-          <!-- Correo electrónico -->
+          <!-- Col M: Correo electronico -->
           <div class="field-group">
-            <label for="jug_correo">Correo Electrónico</label>
+            <label for="jug_correo">Correo electronico</label>
             <input type="email" id="jug_correo" class="field-control" placeholder="correo@ejemplo.com">
           </div>
 
-          <!-- Entrenador -->
+          <!-- Col S: Entrenador -->
           <div class="field-group">
-            <label for="jug_entrenador">Entrenador (Automático por Equipo)</label>
+            <label for="jug_entrenador">Entrenador (Fórmula por Equipo)</label>
             <input type="text" id="jug_entrenador" class="field-control" readonly placeholder="Se asigna según Equipo">
+          </div>
+
+          <!-- Col U: Cod Equipo -->
+          <div class="field-group">
+            <label for="jug_codEquipo">Cod Equipo (Fórmula automática)</label>
+            <input type="text" id="jug_codEquipo" class="field-control" readonly placeholder="Automático">
           </div>
         </div>
       </div>
 
-      <!-- SECCIÓN 3: DATOS DE PERMANENCIA -->
+      <!-- SECCIÓN 3: PERMANENCIA Y OBSERVACIONES (P, Q, T, W) -->
       <div class="ps-section-box">
         <div class="ps-section-title">
-          <span>3. Datos de Permanencia</span>
+          <span>3. Datos de Permanencia y Observaciones</span>
         </div>
 
         <div class="form-grid">
-          <!-- Estado Equipo -->
+          <!-- Col T: Estado Equipo -->
           <div class="field-group">
-            <label for="jug_estadoEquipo">Estado Equipo (Automático)</label>
+            <label for="jug_estadoEquipo">Estado Equipo (Fórmula automática)</label>
             <input type="text" id="jug_estadoEquipo" class="field-control" readonly placeholder="Cupos Disponibles / Agotados">
           </div>
 
-          <!-- Fecha de Terminación -->
+          <!-- Col P: Fecha de Terminación -->
           <div class="field-group">
             <label for="jug_fechaTerminacion">Fecha de Terminación (Opcional)</label>
             <input type="date" id="jug_fechaTerminacion" class="field-control" onchange="App.recalcularEdadYPermanenciaCliente()">
           </div>
 
-          <!-- Tiempo de Permanencia -->
+          <!-- Col Q: Tiempo de Permanencia -->
           <div class="field-group">
-            <label for="jug_tiempoPermanencia">Tiempo de Permanencia</label>
+            <label for="jug_tiempoPermanencia">Tiempo de Permanencia (Fórmula)</label>
             <input type="text" id="jug_tiempoPermanencia" class="field-control" readonly placeholder="0 meses">
           </div>
 
-          <!-- Observaciones -->
+          <!-- Col W: Observaciones -->
           <div class="field-group span-2">
             <label for="jug_observaciones">Observaciones (Máx. 200 caracteres)</label>
             <textarea id="jug_observaciones" class="field-control" maxlength="200" placeholder="Notas deportivas o administrativas (máximo 200 caracteres)..."></textarea>
@@ -1914,7 +1922,7 @@
     <div class="ps-card-header">
       <h3>📋 Directorio de Deportistas Registrados (<span id="jug_totalCount">0</span>)</h3>
       <div style="display:flex; gap:8px; align-items:center;">
-        <input type="search" id="jug_buscadorTabla" class="field-control" style="height:32px; width:250px;" placeholder="🔍 Buscar NIF, nombre o equipo..." oninput="App.renderTablaJugadores()">
+        <input type="search" id="jug_buscadorTabla" class="field-control" style="height:32px; width:260px;" placeholder="🔍 Buscar NIF, nombre o equipo..." oninput="App.renderTablaJugadores()">
       </div>
     </div>
     <div class="ps-card-body" style="padding:0;">
@@ -1923,7 +1931,7 @@
           <thead>
             <tr>
               <th>Foto</th>
-              <th>Código</th>
+              <th>Codigo</th>
               <th>NIF Jugador</th>
               <th>Deportistas</th>
               <th>Equipo</th>
@@ -1935,7 +1943,7 @@
             </tr>
           </thead>
           <tbody id="tablaJugadoresBody">
-            <tr><td colspan="10" style="text-align:center; padding:20px;">Cargando jugadores...</td></tr>
+            <tr><td colspan="10" style="text-align:center; padding:20px;">Cargando deportistas...</td></tr>
           </tbody>
         </table>
       </div>
@@ -1943,102 +1951,118 @@
   </div>
 </div>
 
-<!-- ==================== SUBFORMULARIO 1: LIQUIDACIÓN ==================== -->
+<!-- ==================== FORMULARIO 2: LIQUIDACIÓN ==================== -->
 <div id="subpane_liquidacion" class="subform-pane">
   <!-- ==========================================================================
-     View_SubLiquidacion.html — Subformulario 1: Liquidación (Hoja Valores)
+     View_SubLiquidacion.html — Formulario: Liquidación (Hoja Valores, gid=53401422)
+     Orden exacto de campos igual a las columnas de la tabla liquidacion:
+     Equipo | Deportistas | Codigo | NIF Jugador | Estado |
+     Vr Matricula | Descuento Matricula | Vr. A pagar Matricula |
+     Vr Mensualidad | Descuento Mensualidad | Vr. A pagar Mensualidad |
+     Motivación Descuento | Observación
      ========================================================================== -->
 <div class="ps-card">
   <div class="ps-card-header">
-    <h3>📋 Subformulario 1: Liquidación (Tabla: Valores)</h3>
-    <button type="button" class="btn btn-outline btn-sm" onclick="App.limpiarFormularioLiquidacion()">🧹 Nueva Liquidación</button>
+    <h3>📋 Formulario: Liquidación (Tabla: Valores)</h3>
+    <!-- Barra superior derecha autocompletable relacionada con Deportistas y NIF Jugador -->
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-left:auto;">
+      <datalist id="datalistFiltroLiqTop"></datalist>
+      <input type="search" id="liq_filtroTopDeportistaNif" list="datalistFiltroLiqTop" class="field-control" style="height:34px; width:295px; background:#FFFFFF; color:#0F172A;" placeholder="🔍 Buscar Deportista o NIF Jugador..." oninput="App.filtrarDesdeBarraSuperiorLiquidacion(this.value)" onchange="App.filtrarDesdeBarraSuperiorLiquidacion(this.value)">
+    </div>
   </div>
 
   <form id="formLiquidacion" class="ps-card-body" onsubmit="App.guardarLiquidacion(event)">
     <input type="hidden" id="liq_rowNumber" value="">
 
-    <!-- Datalists autocompletables -->
-    <datalist id="datalistDeportistasLiq"></datalist>
+    <!-- Datalists autocompletables de moneda COP -->
     <datalist id="datalistVrMatricula"></datalist>
     <datalist id="datalistDescMatricula"></datalist>
     <datalist id="datalistVrMensualidad"></datalist>
     <datalist id="datalistDescMensualidad"></datalist>
 
     <div class="ps-section-box cyan-tint">
-      <div class="ps-section-title"><span>Datos Relacionados del Deportista</span></div>
+      <div class="ps-section-title">
+        <span>1. Selección por Equipo y Datos Relacionados del Deportista (Columnas A–E)</span>
+      </div>
       <div class="form-grid">
-        <!-- Deportistas autocompletable -->
-        <div class="field-group span-2">
-          <label for="liq_deportistas">Deportistas * (Lista desplegable autocompletable)</label>
-          <input type="text" id="liq_deportistas" list="datalistDeportistasLiq" class="field-control" required placeholder="Escribe o selecciona un deportista..." oninput="App.alSeleccionarDeportistaLiquidacion()" onchange="App.alSeleccionarDeportistaLiquidacion()">
+        <!-- 1. Equipo: Lista desplegable equiposac[Equipo] -->
+        <div class="field-group">
+          <label for="liq_equipo">Equipo * (Lista desplegable)</label>
+          <select id="liq_equipo" class="field-control" required onchange="App.alCambiarEquipoLiquidacion()">
+            <option value="">Seleccione equipo...</option>
+          </select>
         </div>
 
-        <!-- Codigo -->
+        <!-- 2. Deportistas: Lista desplegable dependiente de Equipo -->
+        <div class="field-group span-2">
+          <label for="liq_deportistas">Deportistas * (Dependiente de Equipo)</label>
+          <select id="liq_deportistas" class="field-control" required onchange="App.alSeleccionarDeportistaLiquidacion()">
+            <option value="">Seleccione primero un equipo...</option>
+          </select>
+        </div>
+
+        <!-- 3. Codigo: No editable, relación con Deportistas[Codigo] -->
         <div class="field-group">
-          <label for="liq_codigo">Código</label>
+          <label for="liq_codigo">Codigo (No editable)</label>
           <input type="text" id="liq_codigo" class="field-control" readonly placeholder="AC0000">
         </div>
 
-        <!-- NIF Jugador -->
+        <!-- 4. NIF Jugador: No editable, fórmula relación con Deportistas[NIF Jugador] -->
         <div class="field-group">
-          <label for="liq_nif">NIF Jugador</label>
+          <label for="liq_nif">NIF Jugador (Fórmula • No editable)</label>
           <input type="text" id="liq_nif" class="field-control" readonly placeholder="Automático">
         </div>
 
-        <!-- Equipo -->
+        <!-- 5. Estado: No editable, fórmula relación con Deportistas[Estado] -->
         <div class="field-group">
-          <label for="liq_equipo">Equipo</label>
-          <input type="text" id="liq_equipo" class="field-control" readonly placeholder="Automático">
-        </div>
-
-        <!-- Estado -->
-        <div class="field-group">
-          <label for="liq_estado">Estado</label>
+          <label for="liq_estado">Estado (Fórmula • No editable)</label>
           <input type="text" id="liq_estado" class="field-control" readonly placeholder="Automático">
         </div>
       </div>
     </div>
 
     <div class="ps-section-box">
-      <div class="ps-section-title"><span>Valores en Peso Colombiano (COP sin decimales)</span></div>
+      <div class="ps-section-title">
+        <span>2. Valores de Liquidación en Peso Colombiano Entero sin Decimales (Columnas F–M)</span>
+      </div>
       <div class="form-grid">
-        <!-- Vr Matricula -->
+        <!-- 6. Vr Matricula -->
         <div class="field-group">
-          <label for="liq_vrMatricula">Vr Matrícula ($ COP)</label>
+          <label for="liq_vrMatricula">Vr Matricula ($ COP)</label>
           <input type="text" id="liq_vrMatricula" list="datalistVrMatricula" class="field-control" inputmode="numeric" placeholder="$ 100.000" oninput="App.formatearInputCopEnVivo(this); App.recalcularTotalesLiquidacion()">
         </div>
 
-        <!-- Descuento Matricula -->
+        <!-- 7. Descuento Matricula -->
         <div class="field-group">
-          <label for="liq_descMatricula">Descuento Matrícula ($ COP)</label>
+          <label for="liq_descMatricula">Descuento Matricula ($ COP)</label>
           <input type="text" id="liq_descMatricula" list="datalistDescMatricula" class="field-control" inputmode="numeric" placeholder="$ 0" oninput="App.formatearInputCopEnVivo(this); App.recalcularTotalesLiquidacion()">
         </div>
 
-        <!-- Vr. A pagar Matricula -->
+        <!-- 8. Vr. A pagar Matricula -->
         <div class="field-group">
-          <label for="liq_vrPagarMatricula">Vr. A pagar Matrícula (Fórmula)</label>
+          <label for="liq_vrPagarMatricula">Vr. A pagar Matricula (Fórmula)</label>
           <input type="text" id="liq_vrPagarMatricula" class="field-control" readonly value="$ 0" style="font-weight:700; color:#03060C;">
         </div>
 
-        <!-- Vr Mensualidad -->
+        <!-- 9. Vr Mensualidad -->
         <div class="field-group">
           <label for="liq_vrMensualidad">Vr Mensualidad ($ COP)</label>
           <input type="text" id="liq_vrMensualidad" list="datalistVrMensualidad" class="field-control" inputmode="numeric" placeholder="$ 80.000" oninput="App.formatearInputCopEnVivo(this); App.recalcularTotalesLiquidacion()">
         </div>
 
-        <!-- Descuento Mensualidad -->
+        <!-- 10. Descuento Mensualidad -->
         <div class="field-group">
           <label for="liq_descMensualidad">Descuento Mensualidad ($ COP)</label>
           <input type="text" id="liq_descMensualidad" list="datalistDescMensualidad" class="field-control" inputmode="numeric" placeholder="$ 0" oninput="App.formatearInputCopEnVivo(this); App.recalcularTotalesLiquidacion()">
         </div>
 
-        <!-- Vr. A pagar Mensualidad -->
+        <!-- 11. Vr. A pagar Mensualidad -->
         <div class="field-group">
           <label for="liq_vrPagarMensualidad">Vr. A pagar Mensualidad (Fórmula)</label>
           <input type="text" id="liq_vrPagarMensualidad" class="field-control" readonly value="$ 0" style="font-weight:700; color:#03060C;">
         </div>
 
-        <!-- Motivación Descuento -->
+        <!-- 12. Motivación Descuento -->
         <div class="field-group">
           <label for="liq_motivacion">Motivación Descuento</label>
           <select id="liq_motivacion" class="field-control">
@@ -2046,10 +2070,10 @@
           </select>
         </div>
 
-        <!-- Observación -->
+        <!-- 13. Observación -->
         <div class="field-group span-2">
           <label for="liq_observacion">Observación (Máx. 200 caracteres)</label>
-          <input type="text" id="liq_observacion" class="field-control" maxlength="200" placeholder="Observaciones de liquidación...">
+          <input type="text" id="liq_observacion" class="field-control" maxlength="200" placeholder="Observaciones de liquidación (máximo 200 caracteres)...">
         </div>
       </div>
     </div>
@@ -2080,12 +2104,12 @@
             <th>Estado Jugador</th>
             <th>Deportistas</th>
             <th>% Part.</th>
-            <th>Vr Matrícula</th>
-            <th>Desc. Matrícula</th>
-            <th>Vr. A Pagar Matrícula</th>
+            <th>Vr Matricula</th>
+            <th>Desc. Matricula</th>
+            <th>Vr. A pagar Matricula</th>
             <th>Vr Mensualidad</th>
             <th>Desc. Mensualidad</th>
-            <th>Vr. A Pagar Mensualidad</th>
+            <th>Vr. A pagar Mensualidad</th>
           </tr>
         </thead>
         <tbody id="liq_tablaPorEstadosBody">
@@ -2100,29 +2124,30 @@
 <div class="ps-card">
   <div class="ps-card-header">
     <h3>📊 Liquidaciones Registradas (<span id="liq_totalCount">0</span>)</h3>
-    <input type="search" id="liq_buscadorTabla" class="field-control" style="height:32px; width:240px;" placeholder="🔍 Filtrar deportista, equipo o estado..." oninput="App.renderTablaLiquidaciones()">
+    <input type="search" id="liq_buscadorTabla" class="field-control" style="height:32px; width:260px;" placeholder="🔍 Filtrar deportista, NIF, equipo o estado..." oninput="App.renderTablaLiquidaciones()">
   </div>
   <div class="ps-card-body" style="padding:0;">
     <div class="table-wrap" style="border:none; border-radius:0; max-height:380px;">
       <table class="ps-table">
         <thead>
           <tr>
-            <th>Código</th>
-            <th>Deportistas</th>
             <th>Equipo</th>
+            <th>Deportistas</th>
+            <th>Codigo</th>
+            <th>NIF Jugador</th>
             <th>Estado</th>
-            <th>Vr Matrícula</th>
-            <th>Desc. Matrícula</th>
-            <th>Vr. Pagar Matrícula</th>
+            <th>Vr Matricula</th>
+            <th>Desc. Matricula</th>
+            <th>Vr. A pagar Matricula</th>
             <th>Vr Mensualidad</th>
             <th>Desc. Mensualidad</th>
-            <th>Vr. Pagar Mensualidad</th>
+            <th>Vr. A pagar Mensualidad</th>
             <th>Motivación</th>
             <th>Acciones</th>
           </tr>
         </thead>
         <tbody id="tablaLiquidacionesBody">
-          <tr><td colspan="12" style="text-align:center; padding:18px;">Cargando liquidaciones...</td></tr>
+          <tr><td colspan="13" style="text-align:center; padding:18px;">Cargando liquidaciones...</td></tr>
         </tbody>
       </table>
     </div>
@@ -2131,136 +2156,78 @@
 
 </div>
 
-<!-- ==================== SUBFORMULARIO 2: PAGOS + TABLA DINÁMICA ==================== -->
+<!-- ==================== FORMULARIO 3: FACTURACIÓN Y PAGOS ==================== -->
 <div id="subpane_pagos" class="subform-pane">
   <!-- ==========================================================================
-     View_SubPagos.html — Subformulario 2: Pagos + Tabla Dinámica Control de Pago
-     Sección 1: Facturación (Facturar, Editar facturación, Eliminar facturación)
-     Sección 2: Control de Pagos (Formulario individual RP+AAAA-MM-DD + Soporte)
-     Sección 3: Tarjetas KPIs + Tabla Dinámica HTML Control de Pagos (Cols A..W)
+     View_SubPagos.html — Formulario: Facturación y Pagos (Hoja Pagos, gid=199620202)
+     - Filtro autocompletable superior derecho por Deportistas y NIF Jugador
+     - Campos exactos de la tabla Pagos (Equipo, Deportistas dependiente, NIF Jugador,
+       Estado, Cod pago, Fecha de Pago, Origen, Concepto, Descripción, Valor,
+       Estado de Pago, Medios de Pagos, N° Transancción, Imagen pago, Soporte de pago,
+       y Cod equipo oculto)
+     - Botones: Nuevo, Guardar, Editar, Limpiar + Botón Facturación (Modal central)
      ========================================================================== -->
 
-<!-- ==================== SECCIÓN 1: FACTURACIÓN MASIVA / POR LOTE ==================== -->
+<!-- ==================== FORMULARIO PRINCIPAL: FACTURACIÓN Y PAGOS ==================== -->
 <div class="ps-card">
   <div class="ps-card-header">
-    <h3>🧾 Sección 1. Facturación (Lote por Equipo y Deportistas Activos)</h3>
-    <span style="font-size:11.5px; color:#ECFEFF;">Incluye estados: Matriculado/Activos, Lesionado, Selección</span>
-  </div>
-
-  <div class="ps-card-body">
-    <div class="form-grid" style="margin-bottom:14px;">
-      <!-- Origen a Facturar -->
-      <div class="field-group">
-        <label for="fac_origen">Origen a Facturar *</label>
-        <select id="fac_origen" class="field-control" onchange="App.actualizarConceptosDependientes('fac_origen', 'fac_concepto')">
-          <option value="">Seleccione origen...</option>
-        </select>
-      </div>
-
-      <!-- Concepto a Facturar (Dependiente INDIRECTO) -->
-      <div class="field-group">
-        <label for="fac_concepto">Concepto a Facturar *</label>
-        <select id="fac_concepto" class="field-control">
-          <option value="">Seleccione primero origen...</option>
-        </select>
-      </div>
-
-      <!-- Equipo (con opción Marcar Todos) -->
-      <div class="field-group">
-        <label for="fac_equipo">Equipo</label>
-        <select id="fac_equipo" class="field-control" onchange="App.renderChecklistFacturacion()">
-          <option value="TODOS">✅ Marcar todos los equipos</option>
-        </select>
-      </div>
-
-      <!-- Valor opcional en lote (si vacío toma Liquidación automática) -->
-      <div class="field-group">
-        <label for="fac_valorOpcional">Valor Fijo Lote (Opcional $ COP)</label>
-        <input type="text" id="fac_valorOpcional" class="field-control" inputmode="numeric" placeholder="Vacío = usar Liquidación" oninput="App.formatearInputCopEnVivo(this)">
-      </div>
+    <h3>💳 Formulario: Facturación y Pagos (Tabla: Pagos)</h3>
+    <!-- Barra de filtro en la parte superior derecha autocompletable por Deportistas y NIF Jugador -->
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-left:auto;">
+      <datalist id="datalistFiltroPagosTop"></datalist>
+      <input type="search" id="pag_filtroTopDeportistaNif" list="datalistFiltroPagosTop" class="field-control" style="height:34px; width:305px; background:#FFFFFF; color:#0F172A;" placeholder="🔍 Filtrar por Deportistas o NIF Jugador..." oninput="App.filtrarDesdeBarraSuperiorPagos(this.value)" onchange="App.filtrarDesdeBarraSuperiorPagos(this.value)">
     </div>
-
-    <!-- Lista de verificación de Deportistas con Seleccionar Todos -->
-    <div class="ps-section-box cyan-tint" style="margin-bottom:14px;">
-      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-        <label style="font-weight:700; font-size:12.5px; display:flex; align-items:center; gap:8px; cursor:pointer;">
-          <input type="checkbox" id="fac_checkTodos" checked onchange="App.toggleSeleccionarTodosFacturacion(this.checked)" style="width:16px; height:16px;">
-          <span>Seleccionar todos los deportistas filtrados (<span id="fac_countSeleccionados">0</span> seleccionados)</span>
-        </label>
-        <input type="search" id="fac_filtroTextoDep" class="field-control" style="height:30px; width:220px;" placeholder="🔍 Filtrar nombre en lista..." oninput="App.renderChecklistFacturacion()">
-      </div>
-
-      <div id="fac_checklistDeportistas" class="checklist-box"></div>
-    </div>
-
-    <!-- 3 Botones Oficiales de Facturación -->
-    <div class="btn-row">
-      <button type="button" class="btn btn-primary" onclick="App.ejecutarBotonFacturar()">
-        ⚡ Facturar (Estado: Facturado)
-      </button>
-      <button type="button" class="btn btn-warning" onclick="App.abrirModalEditarFacturacion()">
-        ✏️ Editar facturación
-      </button>
-      <button type="button" class="btn btn-danger" onclick="App.ejecutarEliminarFacturacion()">
-        🗑️ Eliminar facturación
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== SECCIÓN 2: CONTROL DE PAGOS INDIVIDUAL ==================== -->
-<div class="ps-card">
-  <div class="ps-card-header">
-    <h3>💳 Sección 2. Control de Pagos (Registro y Edición Individual)</h3>
-    <button type="button" class="btn btn-outline btn-sm" onclick="App.limpiarFormularioPago()">🧹 Nuevo Recibo RP</button>
   </div>
 
   <form id="formPagoIndividual" class="ps-card-body" onsubmit="App.guardarPagoIndividual(event)">
     <input type="hidden" id="pag_rowNumber" value="">
-    <!-- Cod equipo oculto y no editable según especificación -->
+    <!-- Cod equipo: no editable y no visible en el formulario (se busca en equiposac por Equipo) -->
     <input type="hidden" id="pag_codEquipo" value="">
 
-    <datalist id="datalistDeportistasPagos"></datalist>
     <datalist id="datalistValoresPagos"></datalist>
 
     <div class="form-grid">
-      <!-- Deportistas -->
+      <!-- 1. Equipo: Lista desplegable equiposac[Equipo] -->
+      <div class="field-group">
+        <label for="pag_equipo">Equipo * (Lista desplegable)</label>
+        <select id="pag_equipo" class="field-control" required onchange="App.alCambiarEquipoPago()">
+          <option value="">Seleccione equipo...</option>
+        </select>
+      </div>
+
+      <!-- 2. Deportistas: Lista desplegable dependiente de Equipo -->
       <div class="field-group span-2">
-        <label for="pag_deportistas">Deportistas * (Autocompletable)</label>
-        <input type="text" id="pag_deportistas" list="datalistDeportistasPagos" class="field-control" required placeholder="Escribe o elige deportista..." oninput="App.alSeleccionarDeportistaPago()" onchange="App.alSeleccionarDeportistaPago()">
+        <label for="pag_deportistas">Deportistas * (Dependiente de Equipo)</label>
+        <select id="pag_deportistas" class="field-control" required onchange="App.alSeleccionarDeportistaPago()">
+          <option value="">Seleccione primero un equipo...</option>
+        </select>
       </div>
 
-      <!-- Equipo -->
+      <!-- 3. NIF Jugador: No editable, relación con Deportistas[NIF Jugador] -->
       <div class="field-group">
-        <label for="pag_equipo">Equipo</label>
-        <input type="text" id="pag_equipo" class="field-control" readonly placeholder="Automático">
-      </div>
-
-      <!-- NIF Jugador -->
-      <div class="field-group">
-        <label for="pag_nif">NIF Jugador</label>
+        <label for="pag_nif">NIF Jugador (Fórmula • No editable)</label>
         <input type="text" id="pag_nif" class="field-control" readonly placeholder="Automático">
       </div>
 
-      <!-- Estado -->
+      <!-- 4. Estado: No editable, relación con Deportistas[Estado] -->
       <div class="field-group">
-        <label for="pag_estado">Estado</label>
+        <label for="pag_estado">Estado (Fórmula • No editable)</label>
         <input type="text" id="pag_estado" class="field-control" readonly placeholder="Automático">
       </div>
 
-      <!-- Cod pago -->
+      <!-- 5. Cod pago: Autonumérico ascendente RP + AAAA-MM-DD, no editable -->
       <div class="field-group">
         <label for="pag_codPago">Cod pago (RP + AAAA-MM-DD)</label>
         <input type="text" id="pag_codPago" class="field-control" readonly placeholder="RP2026-01-01-0001">
       </div>
 
-      <!-- Fecha de Pago -->
+      <!-- 6. Fecha de Pago: Predeterminado fecha actual -->
       <div class="field-group">
         <label for="pag_fechaPago">Fecha de Pago *</label>
-        <input type="date" id="pag_fechaPago" class="field-control" required>
+        <input type="date" id="pag_fechaPago" class="field-control" required onchange="App.alCambiarFechaPago()">
       </div>
 
-      <!-- Origen -->
+      <!-- 7. Origen: Lista desplegable -->
       <div class="field-group">
         <label for="pag_origen">Origen *</label>
         <select id="pag_origen" class="field-control" required onchange="App.actualizarConceptosDependientes('pag_origen', 'pag_concepto'); App.actualizarDescripcionYValorPago()">
@@ -2268,33 +2235,33 @@
         </select>
       </div>
 
-      <!-- Concepto -->
+      <!-- 8. Concepto: Lista desplegable dependiente de Origen -->
       <div class="field-group">
         <label for="pag_concepto">Concepto *</label>
         <select id="pag_concepto" class="field-control" required onchange="App.actualizarDescripcionYValorPago()">
-          <option value="">Seleccione concepto...</option>
+          <option value="">Seleccione primero origen...</option>
         </select>
       </div>
 
-      <!-- Descripción -->
+      <!-- 9. Descripción: No editable, concatena Cod Equipo + Deportistas + Concepto con espacio -->
       <div class="field-group span-2">
-        <label for="pag_descripcion">Descripción (Cod Equipo + Deportista + Concepto)</label>
+        <label for="pag_descripcion">Descripción (Cod Equipo + Deportistas + Concepto)</label>
         <input type="text" id="pag_descripcion" class="field-control" readonly placeholder="Se concatena automáticamente">
       </div>
 
-      <!-- Valor -->
+      <!-- 10. Valor: Moneda COP entero sin decimales, autocompletable -->
       <div class="field-group">
-        <label for="pag_valor">Valor ($ COP sin decimales) *</label>
+        <label for="pag_valor">Valor ($ COP entero sin decimales) *</label>
         <input type="text" id="pag_valor" list="datalistValoresPagos" class="field-control" required inputmode="numeric" placeholder="$ 80.000" oninput="App.formatearInputCopEnVivo(this)">
       </div>
 
-      <!-- Estado de Pago -->
+      <!-- 11. Estado de Pago: Lista desplegable estadopago -->
       <div class="field-group">
         <label for="pag_estadoPago">Estado de Pago *</label>
         <select id="pag_estadoPago" class="field-control" required></select>
       </div>
 
-      <!-- Medios de Pagos -->
+      <!-- 12. Medios de Pagos: Lista desplegable mediosdepagos -->
       <div class="field-group">
         <label for="pag_medioPago">Medios de Pagos</label>
         <select id="pag_medioPago" class="field-control">
@@ -2302,50 +2269,54 @@
         </select>
       </div>
 
-      <!-- N° Transacción -->
+      <!-- 13. N° Transancción: Texto -->
       <div class="field-group">
-        <label for="pag_numTransaccion">N° Transacción</label>
+        <label for="pag_numTransaccion">N° Transancción</label>
         <input type="text" id="pag_numTransaccion" class="field-control" placeholder="Referencia / comprobante">
       </div>
 
-      <!-- Imagen pago (Botón pequeño + subida Drive a Pagos Soportes Fotos) -->
+      <!-- 14. Imagen pago: Botón imagen pequeño -> guarda en carpeta Drive "Pagos Soportes Fotos" -->
       <div class="field-group">
-        <label>Imagen Pago (Celular / PC)</label>
+        <label>Imagen pago (Botón imagen • Drive)</label>
         <div style="display:flex; align-items:center; gap:8px;">
-          <label class="mini-img-btn" for="pag_imagenFile">
+          <label class="mini-img-btn" for="pag_imagenFile" title="Subir imagen desde celular o PC a carpeta Pagos Soportes Fotos">
             <span id="pag_miniThumbBox">📷</span>
-            <span>Subir Soporte</span>
+            <span>Imagen Soporte</span>
           </label>
           <input type="file" id="pag_imagenFile" accept="image/*" style="display:none;" onchange="App.subirSoportePagoSeleccionado(this)">
         </div>
       </div>
 
-      <!-- Soporte de pago (enlace) -->
+      <!-- 15. Soporte de pago: Enlace copiado de la imagen de pago -->
       <div class="field-group span-2">
-        <label for="pag_soportePago">Soporte de Pago (Enlace Drive)</label>
+        <label for="pag_soportePago">Soporte de pago (Enlace de Imagen pago)</label>
         <input type="url" id="pag_soportePago" class="field-control" placeholder="https://drive.google.com/..." oninput="App.actualizarPreviewSoporteLink(this.value)">
       </div>
     </div>
 
+    <!-- Barra oficial de botones: Nuevo, Guardar, Editar, Limpiar + Botón Facturación -->
     <div class="crud-toolbar">
-      <span id="pag_modeBadge" class="mode-indicator">✨ Modo: Nuevo Movimiento RP</span>
-      <div class="btn-row">
+      <span id="pag_modeBadge" class="mode-indicator">✨ Modo: Nuevo Registro RP</span>
+      <div class="btn-row" style="flex-wrap:wrap;">
         <button type="button" class="btn btn-act-nuevo" onclick="App.accionBotonNuevoPago()">✨ Nuevo</button>
         <button type="button" class="btn btn-act-guardar" onclick="App.accionBotonGuardarNuevoPago()">💾 Guardar</button>
         <button type="button" id="pag_btnEditarForm" class="btn btn-act-editar" onclick="App.accionBotonEditarPago()">✏️ Editar</button>
         <button type="button" class="btn btn-act-limpiar" onclick="App.limpiarFormularioPago(true)">🧹 Limpiar</button>
+        <button type="button" class="btn btn-cyan" onclick="App.abrirModalVentanaFacturacion()" style="font-weight:800;">
+          🧾 Facturación
+        </button>
       </div>
     </div>
   </form>
 </div>
 
-<!-- Historial filtrable del Subformulario Pagos -->
+<!-- Historial filtrable de la Tabla Pagos -->
 <div class="ps-card">
   <div class="ps-card-header">
     <h3>📑 Registros en Tabla Pagos (<span id="pag_totalRegistros">0</span>)</h3>
     <div class="btn-row">
-      <button type="button" class="btn btn-cyan btn-sm" onclick="App.navegar('movimientos_pagos')">📅 Ver por Periodos</button>
-      <input type="search" id="pag_buscadorListado" class="field-control" style="height:32px; width:250px;" placeholder="🔍 Buscar recibo, deportista, concepto..." oninput="App.renderTablaRegistrosPagos()">
+      <button type="button" class="btn btn-cyan btn-sm" onclick="App.navegar('movimientos_pagos')">📅 Ver Movimientos y Recibos</button>
+      <input type="search" id="pag_buscadorListado" class="field-control" style="height:32px; width:260px;" placeholder="🔍 Buscar recibo, deportista, NIF, concepto..." oninput="App.renderTablaRegistrosPagos()">
     </div>
   </div>
   <div class="ps-card-body" style="padding:0;">
@@ -2353,29 +2324,30 @@
       <table class="ps-table">
         <thead>
           <tr>
-            <th>Cod Pago</th>
-            <th>Fecha</th>
-            <th>Deportistas</th>
             <th>Equipo</th>
+            <th>Deportistas</th>
+            <th>NIF Jugador</th>
+            <th>Cod pago</th>
+            <th>Fecha de Pago</th>
             <th>Origen</th>
             <th>Concepto</th>
             <th>Valor</th>
-            <th>Estado Pago</th>
-            <th>Medio</th>
+            <th>Estado de Pago</th>
+            <th>Medios de Pagos</th>
             <th>Soporte</th>
             <th>Recibo PDF</th>
             <th>Acciones</th>
           </tr>
         </thead>
         <tbody id="tablaRegistrosPagosBody">
-          <tr><td colspan="12" style="text-align:center; padding:18px;">Cargando pagos...</td></tr>
+          <tr><td colspan="13" style="text-align:center; padding:18px;">Cargando pagos...</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </div>
 
-<!-- ==================== SECCIÓN 3: TARJETAS KPIs + TABLA DINÁMICA CONTROL DE PAGO (A..W) ==================== -->
+<!-- ==================== TABLA DINÁMICA CONTROL DE PAGO (A..W) + TARJETAS KPIs ==================== -->
 <div class="ps-card">
   <div class="ps-card-header">
     <h3>📊 Tabla Dinámica Control de Pago (Columnas A–W) y Tarjetas KPIs</h3>
@@ -2386,7 +2358,6 @@
   </div>
 
   <div class="ps-card-body">
-    <!-- Filtros Tabla Dinámica + Filtros KPI (Deportistas, Equipo, Estado, Fecha de Pago mmmm, Concepto) -->
     <div class="ps-section-box cyan-tint">
       <div class="ps-section-title">
         <span>Filtros Dinámicos (Deportistas, Equipo, Estado, Mes Fecha de Pago mmmm, Concepto)</span>
@@ -2516,7 +2487,6 @@
       </table>
     </div>
 
-    <!-- Leyenda visual mejorada de estados de casillas -->
     <div class="pivot-legend-bar">
       <span><i class="legend-dot ok"></i> Casilla activada: <strong>Pagado</strong> (genera Recibo PDF automático en Drive)</span>
       <span><i class="legend-dot pending"></i> Fondo ámbar suave: <strong>Facturado / Pendiente</strong></span>
@@ -2525,7 +2495,7 @@
   </div>
 </div>
 
-<!-- ==================== PARTE POSTERIOR: HISTORIAL DE PAGO DEL DEPORTISTA (SELECCIONABLE Y CLICABLE) ==================== -->
+<!-- ==================== HISTORIAL DE PAGO DEL DEPORTISTA ==================== -->
 <div class="ps-card" id="cardHistorialDeportista">
   <div class="ps-card-header">
     <h3>🕘 Historial de Pago del Deportista (Seleccionable • Clic en fila para ver detalle)</h3>
@@ -2568,7 +2538,7 @@
             <th>Origen</th>
             <th>Concepto</th>
             <th>Medio de Pago</th>
-            <th>N° Transacción</th>
+            <th>N° Transancción</th>
             <th>Valor ($ COP)</th>
             <th>Estado</th>
             <th>Acciones Individuales</th>
@@ -2579,13 +2549,80 @@
         </tbody>
       </table>
     </div>
-    <small style="display:block; margin-top:8px; color:#475569; font-size:11.5px;">
-      👆 <strong>Interactivo:</strong> Haz clic sobre cualquier movimiento de la tabla para abrir la ficha completa del pago, ver su soporte/recibo PDF, editarlo o eliminarlo.
-    </small>
   </div>
 </div>
 
-<!-- Modal para botón "Editar facturación" en lote -->
+<!-- ==================== VENTANA MODAL EN EL CENTRO DE LA PANTALLA: BOTÓN FACTURACIÓN ==================== -->
+<div id="modalVentanaFacturacion" class="modal-overlay">
+  <div class="modal-box" style="max-width:720px;">
+    <div class="ps-card-header">
+      <h3>🧾 Facturación por Equipos (Tabla Deportistas → Facturación y Pagos)</h3>
+      <button type="button" class="icon-btn" onclick="App.cerrarModalVentanaFacturacion()">✕</button>
+    </div>
+
+    <div class="ps-card-body">
+      <!-- Campos ocultos sincronizados con los nombres del formulario Facturación y Pagos:
+           Deportistas (Matriculado, Lesionado, Selección), NIF Jugador, Estado y Estado de Pago = "Facturado" -->
+      <input type="hidden" id="fac_hiddenDeportistas" value="">
+      <input type="hidden" id="fac_hiddenNifJugador" value="">
+      <input type="hidden" id="fac_hiddenEstado" value="">
+      <input type="hidden" id="fac_hiddenEstadoPago" value="Facturado">
+
+      <!-- 1. Equipo: Lista de casillas de verificación de los equipos + Seleccionar todos -->
+      <div class="ps-section-box cyan-tint" style="margin-bottom:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <label style="font-weight:800; font-size:13px; display:flex; align-items:center; gap:8px; cursor:pointer; color:#03060C;">
+            <input type="checkbox" id="fac_checkTodosEquipos" checked onchange="App.toggleSeleccionarTodosEquiposFacturacion(this.checked)" style="width:17px; height:17px;">
+            <span>Seleccionar todos los Equipos (<span id="fac_countEquiposSel">0</span> equipos • <span id="fac_countDeportistasOcultos">0</span> deportistas elegibles)</span>
+          </label>
+          <input type="search" id="fac_filtroTextoEquipo" class="field-control" style="height:30px; width:210px;" placeholder="🔍 Filtrar equipo..." oninput="App.renderChecklistEquiposFacturacion()">
+        </div>
+
+        <div id="fac_checklistEquipos" class="checklist-box" style="max-height:210px;"></div>
+        <small style="display:block; margin-top:8px; font-size:11.5px; color:#0E7490;">
+          Incluye automáticamente los deportistas de los equipos marcados con estado <strong>Matriculado</strong>, <strong>Lesionado</strong> o <strong>Selección</strong> (con su NIF Jugador, Estado y Estado de Pago = Facturado).
+        </small>
+      </div>
+
+      <!-- 2. Origen y Concepto (dependiente de Origen) -->
+      <div class="form-grid" style="margin-bottom:16px;">
+        <div class="field-group">
+          <label for="fac_origen">Origen *</label>
+          <select id="fac_origen" class="field-control" onchange="App.actualizarConceptosDependientes('fac_origen', 'fac_concepto')">
+            <option value="">Seleccione origen...</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="fac_concepto">Concepto * (Dependiente de Origen)</label>
+          <select id="fac_concepto" class="field-control">
+            <option value="">Seleccione primero origen...</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="fac_valorOpcional">Valor Fijo Opcional ($ COP)</label>
+          <input type="text" id="fac_valorOpcional" class="field-control" inputmode="numeric" placeholder="Vacío = Valor de Liquidación" oninput="App.formatearInputCopEnVivo(this)">
+        </div>
+      </div>
+
+      <div class="btn-row" style="justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <div class="btn-row">
+          <button type="button" class="btn btn-warning btn-sm" onclick="App.abrirModalEditarFacturacion()">✏️ Editar lote</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="App.ejecutarEliminarFacturacion()">🗑️ Eliminar lote</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" onclick="App.cerrarModalVentanaFacturacion()">Cancelar</button>
+          <button type="button" class="btn btn-act-guardar" onclick="App.ejecutarBotonFacturar()">
+            ⚡ Facturar y Pegar en Pagos
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal auxiliar para Editar Facturación en lote -->
 <div id="modalEditarFacturacion" class="modal-overlay">
   <div class="modal-box">
     <div class="ps-card-header">
@@ -2594,7 +2631,7 @@
     </div>
     <div class="ps-card-body">
       <p style="font-size:12.5px; color:#334155; margin-bottom:14px;">
-        Se actualizarán los registros en <strong>Pagos</strong> que coincidan con el Origen, Concepto, Equipo y Deportistas seleccionados en la Sección 1:
+        Se actualizarán los registros en <strong>Pagos</strong> que coincidan con los Equipos, Origen y Concepto seleccionados en la ventana Facturación:
       </p>
       <div class="form-grid">
         <div class="field-group">
@@ -2690,9 +2727,24 @@
       <!-- Origen -->
       <div class="field-group">
         <label for="mov_origen">Origen</label>
-        <select id="mov_origen" class="field-control" onchange="App.cargarMovimientosPagosPeriodo()">
+        <select id="mov_origen" class="field-control" onchange="App.alCambiarOrigenFiltroMovimientos()">
           <option value="">Todos los orígenes</option>
         </select>
+      </div>
+
+      <!-- Concepto (Nuevo filtro solicitado) -->
+      <div class="field-group">
+        <label for="mov_concepto">Concepto</label>
+        <select id="mov_concepto" class="field-control" onchange="App.cargarMovimientosPagosPeriodo()">
+          <option value="">Todos los conceptos</option>
+        </select>
+      </div>
+
+      <!-- Deportistas (Nuevo filtro solicitado) -->
+      <div class="field-group">
+        <label for="mov_deportista">Deportistas</label>
+        <datalist id="datalistDeportistasMov"></datalist>
+        <input type="search" id="mov_deportista" list="datalistDeportistasMov" class="field-control" placeholder="Filtrar por deportista o NIF..." oninput="App.cargarMovimientosPagosPeriodoDebounce()" onchange="App.cargarMovimientosPagosPeriodo()">
       </div>
 
       <!-- Medio de Pago -->
@@ -2713,8 +2765,8 @@
 
       <!-- Buscador rápido -->
       <div class="field-group">
-        <label for="mov_busqueda">Buscar Recibo / Deportista</label>
-        <input type="search" id="mov_busqueda" class="field-control" placeholder="RP, nombre, transacción..." oninput="App.cargarMovimientosPagosPeriodoDebounce()">
+        <label for="mov_busqueda">Buscar Recibo / Transacción</label>
+        <input type="search" id="mov_busqueda" class="field-control" placeholder="RP, referencia..." oninput="App.cargarMovimientosPagosPeriodoDebounce()">
       </div>
     </div>
   </div>
@@ -3348,7 +3400,7 @@
   </div>
 
   <!-- Variables de arranque inyectadas por Apps Script o por PWA Standalone -->
-    <script>
+  <script>
     (function() {
       var configuredUrl = (window.PAYSOCCER_API_URL || "").trim();
       if (!configuredUrl || configuredUrl.indexOf("PEGA_AQUI") !== -1) {
@@ -3696,7 +3748,46 @@
     }
 
     // ==================== ARRANQUE Y NAVEGACIÓN SPA ====================
+    function obtenerLogoAplicacionSrc() {
+      const assets = window.PAYSOCCER_ASSETS || {};
+      const esGas = (typeof google !== 'undefined' && google.script && google.script.run);
+      if (!esGas) return 'icons/icon-192.png';
+      return assets.appIconDataUri || '';
+    }
+
+    function aplicarLogoAplicacionEnEncabezados() {
+      const assets = window.PAYSOCCER_ASSETS || {};
+      const fallbackUri = assets.appIconDataUri || '';
+      const srcPrincipal = obtenerLogoAplicacionSrc() || fallbackUri;
+      if (!srcPrincipal) return;
+
+      const onErrAttr = fallbackUri
+        ? ' onerror="this.onerror=null;this.src=\'' + fallbackUri + '\';"'
+        : '';
+      const imgTag = '<img src="' + escapeHtml(srcPrincipal) + '" alt="Logo PAYSOCCER"' + onErrAttr + ' style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">';
+
+      const authImg = document.getElementById('authCorporateLogoImg');
+      if (authImg) {
+        authImg.onerror = function() {
+          if (fallbackUri && authImg.src !== fallbackUri) authImg.src = fallbackUri;
+        };
+        authImg.src = srcPrincipal;
+      }
+      const sbLogo = document.getElementById('sidebarLogoBox');
+      if (sbLogo) sbLogo.innerHTML = imgTag;
+      const topLogo = document.getElementById('topbarAppLogoBox');
+      if (topLogo) topLogo.innerHTML = imgTag;
+      const instImg = document.getElementById('modalInstallAppIcon');
+      if (instImg) {
+        instImg.onerror = function() {
+          if (fallbackUri && instImg.src !== fallbackUri) instImg.src = fallbackUri;
+        };
+        instImg.src = srcPrincipal;
+      }
+    }
+
     async function inicializarAplicacion() {
+      aplicarLogoAplicacionEnEncabezados();
       const boot = await rpc('apiObtenerBootstrapInicial');
       if (boot && boot.ok) {
         aplicarCatalogosMaestros(boot.catalogos);
@@ -3705,7 +3796,11 @@
       }
 
       const mod = state.moduloActual || 'home';
-      await navegar(mod);
+      if (mod === 'liquidacion' || mod === 'pagos') {
+        await abrirSubpestanaJugadores(mod);
+      } else {
+        await navegar(mod);
+      }
     }
 
     function toggleSidebar() {
@@ -3717,28 +3812,54 @@
       }
     }
 
-    async function navegar(modulo) {
-      state.moduloActual = modulo;
-      document.getElementById('appSidebar').classList.remove('mobile-open');
-
+    function sincronizarMenuLateralActivo(modulo, subtab) {
+      let claveNav = modulo;
+      if (modulo === 'jugadores') {
+        if (subtab === 'liquidacion') claveNav = 'liquidacion';
+        else if (subtab === 'pagos') claveNav = 'pagos';
+        else claveNav = 'jugadores_ficha';
+      }
       document.querySelectorAll('.nav-btn').forEach(function(btn) {
-        btn.classList.toggle('active', btn.getAttribute('data-module') === modulo);
+        btn.classList.toggle('active', btn.getAttribute('data-module') === claveNav);
       });
+    }
 
-      document.querySelectorAll('.module-view').forEach(function(sec) {
-        sec.classList.toggle('active', sec.id === 'view_' + modulo);
-      });
-
+    function actualizarTituloSuperiorFormulario(modulo, subtab) {
       const titulos = {
         home: '🏠 Resumen Ejecutivo (Home)',
-        jugadores: '⚽ Gestión Jugadores, Liquidación y Pagos',
+        jugadores_ficha: '⚽ Formulario: Gestión Deportistas',
+        liquidacion: '📋 Formulario: Liquidación',
+        pagos: '💳 Formulario: Facturación y Pagos',
         movimientos_pagos: '📅 Movimientos de Pagos por Periodos y Recibos PDF',
         dash_deportistas: '📊 Dashboard Gestión Deportistas',
         dash_liquidaciones: '💵 Dashboard Liquidaciones',
         auditoria: '🛡️ Seguridad, Auditoría y Control de Descargas',
         configuracion: '⚙️ Configuración (Ajustes)'
       };
-      document.getElementById('topbarModuleTitle').textContent = titulos[modulo] || '🟢 PAYSOCCER';
+      let k = modulo;
+      if (modulo === 'jugadores') {
+        k = (subtab === 'liquidacion') ? 'liquidacion' : ((subtab === 'pagos') ? 'pagos' : 'jugadores_ficha');
+      }
+      document.getElementById('topbarModuleTitle').textContent = titulos[k] || '🟢 PAYSOCCER';
+    }
+
+    async function navegar(modulo) {
+      if (modulo === 'liquidacion' || modulo === 'pagos' || modulo === 'jugadores_ficha') {
+        const destinoTab = (modulo === 'jugadores_ficha') ? 'ficha' : modulo;
+        await abrirSubpestanaJugadores(destinoTab);
+        return;
+      }
+
+      state.moduloActual = modulo;
+      document.getElementById('appSidebar').classList.remove('mobile-open');
+
+      sincronizarMenuLateralActivo(modulo, state.subpestanaJugadores || 'ficha');
+
+      document.querySelectorAll('.module-view').forEach(function(sec) {
+        sec.classList.toggle('active', sec.id === 'view_' + modulo);
+      });
+
+      actualizarTituloSuperiorFormulario(modulo, state.subpestanaJugadores || 'ficha');
 
       if (modulo === 'home') {
         const res = await rpc('apiObtenerResumenHome');
@@ -3746,6 +3867,13 @@
       } else if (modulo === 'jugadores') {
         await abrirSubpestanaJugadores(state.subpestanaJugadores || 'ficha');
       } else if (modulo === 'movimientos_pagos') {
+        if (!state.jugadores.length) {
+          const jRes = await rpc('apiObtenerJugadores');
+          if (jRes && jRes.ok) {
+            state.jugadores = jRes.jugadores || [];
+            actualizarDatalistsDeportistas();
+          }
+        }
         await cargarMovimientosPagosPeriodo();
       } else if (modulo === 'dash_deportistas') {
         await cargarDashboardDeportistas();
@@ -3759,33 +3887,34 @@
     }
 
     async function irDirectoSubmodulo(subtab) {
-      state.subpestanaJugadores = subtab;
-      await navegar('jugadores');
+      await abrirSubpestanaJugadores(subtab);
     }
 
     async function abrirSubpestanaJugadores(subtab) {
-      state.subpestanaJugadores = subtab;
-      if (state.moduloActual !== 'jugadores') {
-        await navegar('jugadores');
-        return;
-      }
+      const tab = subtab || 'ficha';
+      state.subpestanaJugadores = tab;
+      state.moduloActual = 'jugadores';
+      document.getElementById('appSidebar').classList.remove('mobile-open');
+
+      document.querySelectorAll('.module-view').forEach(function(sec) {
+        sec.classList.toggle('active', sec.id === 'view_jugadores');
+      });
+
+      sincronizarMenuLateralActivo('jugadores', tab);
+      actualizarTituloSuperiorFormulario('jugadores', tab);
 
       ['ficha', 'liquidacion', 'pagos'].forEach(function(k) {
         const card = document.getElementById('subtabCard_' + k);
         const pane = document.getElementById('subpane_' + k);
-        if (card) card.classList.toggle('active', k === subtab);
-        if (pane) pane.classList.toggle('active', k === subtab);
+        if (card) card.classList.toggle('active', k === tab);
+        if (pane) pane.classList.toggle('active', k === tab);
       });
 
-      document.querySelectorAll('.subnav-btn').forEach(function(b) {
-        b.classList.toggle('active', b.getAttribute('data-subtab') === subtab);
-      });
-
-      if (subtab === 'ficha') {
+      if (tab === 'ficha') {
         await cargarModuloJugadores();
-      } else if (subtab === 'liquidacion') {
+      } else if (tab === 'liquidacion') {
         await cargarModuloLiquidacion();
-      } else if (subtab === 'pagos') {
+      } else if (tab === 'pagos') {
         await cargarModuloPagos();
       }
     }
@@ -3798,26 +3927,34 @@
     }
 
     // ==================== CATÁLOGOS MAESTROS Y POBLADO DE COMBOS ====================
+    function obtenerTodosLosConceptosCatalogo(cat) {
+      const todosConceptos = [];
+      const mapa = (cat && cat.conceptosPorOrigen) || {};
+      Object.keys(mapa).forEach(function(ori) {
+        (mapa[ori] || []).forEach(function(c) {
+          if (todosConceptos.indexOf(c) === -1) todosConceptos.push(c);
+        });
+      });
+      return todosConceptos;
+    }
+
     function aplicarCatalogosMaestros(cat) {
       if (!cat) return;
       state.catalogos = cat;
 
-      // Personalizar marca y colores corporativos si vienen definidos
+      // Mantener siempre el Logo Oficial de la Aplicación PAYSOCCER en el encabezado del aplicativo (NO el de Área Chica)
+      aplicarLogoAplicacionEnEncabezados();
+
       if (cat.club) {
-        document.getElementById('sidebarClubName').textContent = cat.club.nombre || 'PAYSOCCER';
         const welcome = document.getElementById('homeWelcomeClub');
         if (welcome) welcome.textContent = '⚽ ' + (cat.club.nombre || 'PAYSOCCER');
-        if (cat.club.logoUrl) {
-          const imgHtml = '<img src="' + escapeHtml(cat.club.logoUrl) + '" alt="Logo Club">';
-          document.getElementById('sidebarLogoBox').innerHTML = imgHtml;
-          document.getElementById('authLogoCircle').innerHTML = imgHtml;
-        }
       }
 
-      // Poblar combo Equipos en Jugadores, Facturación, Tabla Dinámica y Movimientos
+      // Poblar combo Equipos en Gestión Deportistas, Liquidación, Facturación y Pagos, Tabla Dinámica y Movimientos
       const eqNombres = (cat.equipos || []).map(function(e) { return e.equipo; });
       poblarSelect('jug_equipo', eqNombres, 'Seleccione equipo...');
-      poblarSelectConTodos('fac_equipo', eqNombres, 'TODOS', '✅ Marcar todos los equipos');
+      poblarSelect('liq_equipo', eqNombres, 'Seleccione equipo...');
+      poblarSelect('pag_equipo', eqNombres, 'Seleccione equipo...');
       poblarSelect('piv_fEquipo', eqNombres, 'Todos los equipos');
       poblarSelect('mov_equipo', eqNombres, 'Todos los equipos');
 
@@ -3828,19 +3965,15 @@
       // Poblar Motivación Descuento en Liquidación
       poblarSelect('liq_motivacion', cat.descuentos || [], 'Sin descuento / Seleccione...');
 
-      // Poblar Origenes (conceptos[#HEADERS]) en Facturación, Pagos y Movimientos
+      // Poblar Orígenes en ventana Facturación, formulario Facturación y Pagos y Movimientos
       poblarSelect('fac_origen', cat.origenes || [], 'Seleccione origen...');
       poblarSelect('pag_origen', cat.origenes || [], 'Seleccione origen...');
       poblarSelect('mov_origen', cat.origenes || [], 'Todos los orígenes');
 
-      // Poblar todos los conceptos para KPI filtro en Tabla Dinámica
-      const todosConceptos = [];
-      Object.keys(cat.conceptosPorOrigen || {}).forEach(function(ori) {
-        (cat.conceptosPorOrigen[ori] || []).forEach(function(c) {
-          if (todosConceptos.indexOf(c) === -1) todosConceptos.push(c);
-        });
-      });
+      // Poblar todos los conceptos para KPI Tabla Dinámica y filtro Concepto en Movimientos y Recibos
+      const todosConceptos = obtenerTodosLosConceptosCatalogo(cat);
       poblarSelect('piv_fConceptoKpi', todosConceptos, 'Todos los conceptos');
+      poblarSelect('mov_concepto', todosConceptos, 'Todos los conceptos');
 
       // Poblar Estados de Pago y Medios de Pago
       poblarSelect('pag_estadoPago', cat.estadosPago || [], null, 'Facturado');
@@ -3870,24 +4003,89 @@
       }
     }
 
-    function poblarSelectConTodos(selectId, items, valorTodos, textoTodos) {
-      const sel = document.getElementById(selectId);
-      if (!sel) return;
-      let html = '<option value="' + escapeHtml(valorTodos) + '">' + escapeHtml(textoTodos) + '</option>';
-      (items || []).forEach(function(item) {
-        html += '<option value="' + escapeHtml(item) + '">' + escapeHtml(item) + '</option>';
-      });
-      sel.innerHTML = html;
-    }
-
     function actualizarConceptosDependientes(idOrigen, idConcepto, valorSeleccionar) {
-      const ori = document.getElementById(idOrigen).value;
+      const elOri = document.getElementById(idOrigen);
+      const elCon = document.getElementById(idConcepto);
+      if (!elOri || !elCon) return;
+      const ori = elOri.value;
       const mapa = (state.catalogos && state.catalogos.conceptosPorOrigen) || {};
       const lista = mapa[ori] || [];
       poblarSelect(idConcepto, lista, lista.length ? 'Seleccione concepto...' : 'Seleccione primero origen...');
       if (valorSeleccionar) {
-        document.getElementById(idConcepto).value = valorSeleccionar;
+        for (let i = 0; i < elCon.options.length; i++) {
+          if (normalizarTexto(elCon.options[i].value) === normalizarTexto(valorSeleccionar)) {
+            elCon.selectedIndex = i;
+            break;
+          }
+        }
       }
+    }
+
+    /**
+     * Pobla una lista desplegable <select> de Deportistas dependiente del Equipo seleccionado.
+     */
+    function poblarDeportistasPorEquipo(selectDepId, equipoNombre, deportistaSeleccionar) {
+      const sel = document.getElementById(selectDepId);
+      if (!sel) return;
+      const eqKey = normalizarTexto(equipoNombre);
+      if (!eqKey) {
+        sel.innerHTML = '<option value="">Seleccione primero un equipo...</option>';
+        return;
+      }
+
+      const delEquipo = (state.jugadores || []).filter(function(j) {
+        return normalizarTexto(j.equipo) === eqKey;
+      }).sort(function(a, b) {
+        return a.deportistas.localeCompare(b.deportistas, 'es');
+      });
+
+      // Si estamos cargando en edición un deportista cuyo equipo cambió históricamente, incluirlo para no perder selección
+      if (deportistaSeleccionar) {
+        const yaEsta = delEquipo.some(function(x) { return normalizarTexto(x.deportistas) === normalizarTexto(deportistaSeleccionar); });
+        if (!yaEsta) {
+          const extra = (state.jugadores || []).find(function(x) { return normalizarTexto(x.deportistas) === normalizarTexto(deportistaSeleccionar); });
+          if (extra) delEquipo.unshift(extra);
+          else delEquipo.unshift({ deportistas: deportistaSeleccionar, nif: '' });
+        }
+      }
+
+      if (!delEquipo.length) {
+        sel.innerHTML = '<option value="">Sin deportistas registrados en este equipo</option>';
+        return;
+      }
+
+      sel.innerHTML = '<option value="">Seleccione deportista (' + delEquipo.length + ')...</option>' +
+        delEquipo.map(function(j) {
+          const nifTxt = j.nif ? (' — NIF: ' + j.nif) : '';
+          return '<option value="' + escapeHtml(j.deportistas) + '">' + escapeHtml(j.deportistas + nifTxt) + '</option>';
+        }).join('');
+
+      if (deportistaSeleccionar) {
+        for (let i = 0; i < sel.options.length; i++) {
+          if (normalizarTexto(sel.options[i].value) === normalizarTexto(deportistaSeleccionar)) {
+            sel.selectedIndex = i;
+            break;
+          }
+        }
+      }
+    }
+
+    /**
+     * Busca un deportista por coincidencia exacta de Nombre Completo, NIF Jugador o formato "Nombre — NIF".
+     */
+    function buscarJugadorPorTextoDeportistaONif(textoRaw) {
+      const raw = String(textoRaw || '').trim();
+      if (!raw) return null;
+      const partePrincipal = raw.split('—')[0].trim();
+      const norm = normalizarTexto(partePrincipal);
+      const soloDigitos = raw.replace(/\D/g, '');
+
+      return (state.jugadores || []).find(function(j) {
+        if (normalizarTexto(j.deportistas) === norm) return true;
+        if (String(j.nif || '').trim() === raw.trim()) return true;
+        if (soloDigitos.length >= 6 && String(j.nif || '').trim() === soloDigitos) return true;
+        return false;
+      }) || null;
     }
 
     // ==================== 1. VISTA HOME ====================
@@ -3945,7 +4143,7 @@
       return '<span class="badge ' + cls + '">' + escapeHtml(estado || 'Pendiente') + '</span>';
     }
 
-    // ==================== 2. GESTIÓN JUGADORES ====================
+    // ==================== 2. FORMULARIO GESTIÓN DEPORTISTAS ====================
     async function cargarModuloJugadores() {
       const res = await rpc('apiObtenerJugadores');
       if (res && res.ok) {
@@ -3953,21 +4151,36 @@
         state.siguienteCodigoJugador = res.siguienteCodigo || 'AC0001';
         actualizarDatalistsDeportistas();
         if (!document.getElementById('jug_rowNumber').value) {
-          limpiarFormularioJugador();
+          limpiarFormularioJugador(false);
         }
         renderTablaJugadores();
       }
     }
 
     function actualizarDatalistsDeportistas() {
-      const opciones = state.jugadores.map(function(j) {
-        return '<option value="' + escapeHtml(j.deportistas) + '">' + escapeHtml(j.codigo + ' • ' + j.equipo) + '</option>';
+      const opcionesAutocompletar = (state.jugadores || []).map(function(j) {
+        const valorCompuesto = j.deportistas + (j.nif ? (' — ' + j.nif) : '');
+        return '<option value="' + escapeHtml(valorCompuesto) + '">' + escapeHtml((j.equipo || '') + ' • ' + (j.codigo || '')) + '</option>';
       }).join('');
-      const dl1 = document.getElementById('datalistDeportistasLiq');
-      const dl2 = document.getElementById('datalistDeportistasPagos');
-      if (dl1) dl1.innerHTML = opciones;
-      if (dl2) dl2.innerHTML = opciones;
+
+      ['datalistFiltroJugadoresTop', 'datalistFiltroLiqTop', 'datalistFiltroPagosTop', 'datalistDeportistasMov'].forEach(function(idDl) {
+        const dl = document.getElementById(idDl);
+        if (dl) dl.innerHTML = opcionesAutocompletar;
+      });
       renderSelectorHistorialDeportistas();
+    }
+
+    function filtrarYCargarDesdeBarraJugador(valor) {
+      const limpio = String(valor || '').split('—')[0].trim();
+      const buscadorTabla = document.getElementById('jug_buscadorTabla');
+      if (buscadorTabla) {
+        buscadorTabla.value = limpio;
+        renderTablaJugadores();
+      }
+      const jug = buscarJugadorPorTextoDeportistaONif(valor);
+      if (jug) {
+        editarJugador(jug.rowNumber);
+      }
     }
 
     function actualizarIndicadorModoJugador(esEdicion, etiquetaExtra) {
@@ -3998,7 +4211,16 @@
         document.getElementById('jug_estado').value = 'Matriculado';
       }
       actualizarIndicadorModoJugador(false);
-      if (mostrarAviso) toast('🧹 Formulario de jugador limpio y listo para nuevo ingreso.');
+      if (mostrarAviso) {
+        const fTop = document.getElementById('jug_filtroTopDeportistaNif');
+        if (fTop) fTop.value = '';
+        const fTab = document.getElementById('jug_buscadorTabla');
+        if (fTab) {
+          fTab.value = '';
+          renderTablaJugadores();
+        }
+        toast('🧹 Formulario Gestión Deportistas limpio y listo para nuevo ingreso.');
+      }
     }
 
     function accionBotonNuevoJugador() {
@@ -4305,7 +4527,7 @@
       }
     }
 
-    // ==================== 3. SUBFORMULARIO 1: LIQUIDACIÓN ====================
+    // ==================== 3. FORMULARIO: LIQUIDACIÓN (Tabla Valores) ====================
     async function cargarModuloLiquidacion() {
       if (!state.jugadores.length) {
         const jRes = await rpc('apiObtenerJugadores');
@@ -4313,6 +4535,8 @@
           state.jugadores = jRes.jugadores || [];
           actualizarDatalistsDeportistas();
         }
+      } else {
+        actualizarDatalistsDeportistas();
       }
       const res = await rpc('apiObtenerLiquidaciones');
       if (res && res.ok) {
@@ -4415,20 +4639,98 @@
       if (btnEd) btnEd.classList.toggle('active-edit-pulse', !!esEdicion);
     }
 
+    function alCambiarEquipoLiquidacion(deportistaSeleccionar) {
+      const eq = document.getElementById('liq_equipo').value;
+      poblarDeportistasPorEquipo('liq_deportistas', eq, deportistaSeleccionar || '');
+      if (!deportistaSeleccionar) {
+        document.getElementById('liq_codigo').value = '';
+        document.getElementById('liq_nif').value = '';
+        document.getElementById('liq_estado').value = '';
+      } else {
+        alSeleccionarDeportistaLiquidacion();
+      }
+    }
+
+    function alSeleccionarDeportistaLiquidacion() {
+      const depSel = document.getElementById('liq_deportistas').value;
+      const val = normalizarTexto(depSel);
+      const jug = state.jugadores.find(function(j) { return normalizarTexto(j.deportistas) === val; });
+      if (jug) {
+        document.getElementById('liq_codigo').value = jug.codigo || '';
+        document.getElementById('liq_nif').value = jug.nif || '';
+        document.getElementById('liq_estado').value = jug.estado || '';
+        if (!document.getElementById('liq_equipo').value && jug.equipo) {
+          seleccionarOpcionCaseInsensitive('liq_equipo', jug.equipo);
+        }
+      } else if (!depSel) {
+        document.getElementById('liq_codigo').value = '';
+        document.getElementById('liq_nif').value = '';
+        document.getElementById('liq_estado').value = '';
+      }
+    }
+
+    function seleccionarOpcionCaseInsensitive(selectId, valorBuscado) {
+      const sel = document.getElementById(selectId);
+      if (!sel || !valorBuscado) return;
+      const target = normalizarTexto(valorBuscado);
+      for (let i = 0; i < sel.options.length; i++) {
+        if (normalizarTexto(sel.options[i].value) === target) {
+          sel.selectedIndex = i;
+          return;
+        }
+      }
+    }
+
+    function filtrarDesdeBarraSuperiorLiquidacion(valorRaw) {
+      const limpio = String(valorRaw || '').split('—')[0].trim();
+      const buscador = document.getElementById('liq_buscadorTabla');
+      if (buscador) {
+        buscador.value = limpio;
+        renderTablaLiquidaciones();
+      }
+      const jug = buscarJugadorPorTextoDeportistaONif(valorRaw);
+      if (!jug) return;
+
+      const liqExistente = (state.liquidaciones || []).find(function(l) {
+        return normalizarTexto(l.deportistas) === normalizarTexto(jug.deportistas);
+      });
+
+      if (liqExistente) {
+        editarLiquidacion(liqExistente.rowNumber);
+      } else {
+        limpiarFormularioLiquidacion(false);
+        seleccionarOpcionCaseInsensitive('liq_equipo', jug.equipo || '');
+        alCambiarEquipoLiquidacion(jug.deportistas);
+      }
+    }
+
     function limpiarFormularioLiquidacion(mostrarAviso) {
       const form = document.getElementById('formLiquidacion');
       if (form) form.reset();
       document.getElementById('liq_rowNumber').value = '';
+      poblarDeportistasPorEquipo('liq_deportistas', '', '');
+      document.getElementById('liq_codigo').value = '';
+      document.getElementById('liq_nif').value = '';
+      document.getElementById('liq_estado').value = '';
       document.getElementById('liq_vrPagarMatricula').value = '$ 0';
       document.getElementById('liq_vrPagarMensualidad').value = '$ 0';
       actualizarIndicadorModoLiquidacion(false);
-      if (mostrarAviso) toast('🧹 Subformulario de Liquidación limpio.');
+      if (mostrarAviso) {
+        const fTop = document.getElementById('liq_filtroTopDeportistaNif');
+        if (fTop) fTop.value = '';
+        const fTab = document.getElementById('liq_buscadorTabla');
+        if (fTab) {
+          fTab.value = '';
+          renderTablaLiquidaciones();
+        }
+        toast('🧹 Formulario Liquidación limpio.');
+      }
     }
 
     function accionBotonNuevoLiquidacion() {
       limpiarFormularioLiquidacion(false);
-      const inpDep = document.getElementById('liq_deportistas');
-      if (inpDep) inpDep.focus();
+      const selEq = document.getElementById('liq_equipo');
+      if (selEq) selEq.focus();
       toast('✨ Modo Nueva Liquidación activado.');
     }
 
@@ -4459,17 +4761,6 @@
       guardarLiquidacion(null);
     }
 
-    function alSeleccionarDeportistaLiquidacion() {
-      const val = normalizarTexto(document.getElementById('liq_deportistas').value);
-      const jug = state.jugadores.find(function(j) { return normalizarTexto(j.deportistas) === val; });
-      if (jug) {
-        document.getElementById('liq_codigo').value = jug.codigo || '';
-        document.getElementById('liq_nif').value = jug.nif || '';
-        document.getElementById('liq_equipo').value = jug.equipo || '';
-        document.getElementById('liq_estado').value = jug.estado || '';
-      }
-    }
-
     function recalcularTotalesLiquidacion() {
       const vrMat = parseCopInt(document.getElementById('liq_vrMatricula').value);
       const descMat = parseCopInt(document.getElementById('liq_descMatricula').value);
@@ -4484,6 +4775,7 @@
       if (ev && ev.preventDefault) ev.preventDefault();
       const payload = {
         rowNumber: document.getElementById('liq_rowNumber').value,
+        equipo: document.getElementById('liq_equipo').value,
         deportistas: document.getElementById('liq_deportistas').value.trim(),
         vrMatricula: parseCopInt(document.getElementById('liq_vrMatricula').value),
         descuentoMatricula: parseCopInt(document.getElementById('liq_descMatricula').value),
@@ -4522,21 +4814,22 @@
       const q = normalizarTexto(document.getElementById('liq_buscadorTabla').value);
       const lista = state.liquidaciones.filter(function(l) {
         if (!q) return true;
-        return normalizarTexto(l.deportistas + ' ' + l.equipo + ' ' + l.estado + ' ' + l.codigo + ' ' + l.motivacionDescuento).indexOf(q) !== -1;
+        return normalizarTexto(l.deportistas + ' ' + (l.nif || '') + ' ' + l.equipo + ' ' + l.estado + ' ' + l.codigo + ' ' + l.motivacionDescuento).indexOf(q) !== -1;
       });
 
       document.getElementById('liq_totalCount').textContent = lista.length;
       const tbody = document.getElementById('tablaLiquidacionesBody');
       if (!lista.length) {
-        tbody.innerHTML = '<tr><td colspan="12" style="text-align:center; padding:18px;">No hay liquidaciones registradas.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="13" style="text-align:center; padding:18px;">No hay liquidaciones registradas.</td></tr>';
         return;
       }
 
       tbody.innerHTML = lista.map(function(l) {
         return '<tr>' +
-          '<td><strong>' + escapeHtml(l.codigo) + '</strong></td>' +
-          '<td><strong>' + escapeHtml(l.deportistas) + '</strong></td>' +
           '<td>' + escapeHtml(l.equipo) + '</td>' +
+          '<td><strong>' + escapeHtml(l.deportistas) + '</strong></td>' +
+          '<td><strong>' + escapeHtml(l.codigo) + '</strong></td>' +
+          '<td>' + escapeHtml(l.nif || '') + '</td>' +
           '<td>' + escapeHtml(l.estado) + '</td>' +
           '<td>' + formatCop(l.vrMatricula) + '</td>' +
           '<td>' + formatCop(l.descuentoMatricula) + '</td>' +
@@ -4560,11 +4853,11 @@
       if (!l) return;
 
       document.getElementById('liq_rowNumber').value = l.rowNumber;
-      document.getElementById('liq_deportistas').value = l.deportistas;
-      document.getElementById('liq_codigo').value = l.codigo;
-      document.getElementById('liq_nif').value = l.nif;
-      document.getElementById('liq_equipo').value = l.equipo;
-      document.getElementById('liq_estado').value = l.estado;
+      seleccionarOpcionCaseInsensitive('liq_equipo', l.equipo || '');
+      alCambiarEquipoLiquidacion(l.deportistas);
+      document.getElementById('liq_codigo').value = l.codigo || '';
+      document.getElementById('liq_nif').value = l.nif || '';
+      document.getElementById('liq_estado').value = l.estado || '';
       document.getElementById('liq_vrMatricula').value = formatCop(l.vrMatricula);
       document.getElementById('liq_descMatricula').value = formatCop(l.descuentoMatricula);
       document.getElementById('liq_vrPagarMatricula').value = formatCop(l.vrPagarMatricula);
@@ -4600,7 +4893,7 @@
       }
     }
 
-    // ==================== 4. SUBFORMULARIO 2: PAGOS + TABLA DINÁMICA ====================
+    // ==================== 4. FORMULARIO: FACTURACIÓN Y PAGOS (Tabla Pagos) ====================
     async function cargarModuloPagos() {
       if (!document.getElementById('piv_anio').value) {
         document.getElementById('piv_anio').value = new Date().getFullYear();
@@ -4611,6 +4904,8 @@
           state.jugadores = jRes.jugadores || [];
           actualizarDatalistsDeportistas();
         }
+      } else {
+        actualizarDatalistsDeportistas();
       }
       if (!state.liquidaciones.length) {
         const lRes = await rpc('apiObtenerLiquidaciones');
@@ -4637,86 +4932,152 @@
         }).join('');
       }
 
-      if (!document.getElementById('pag_rowNumber').value) {
+      if (!document.getElementById('pag_rowNumber').value && !document.getElementById('pag_deportistas').value) {
         limpiarFormularioPago(false);
       }
-      renderChecklistFacturacion();
+      renderChecklistEquiposFacturacion();
       renderTablaRegistrosPagos();
       renderTablaDinamicaControlPagos();
       renderSelectorHistorialDeportistas();
       renderHistorialPagosDeportista();
     }
 
-    function renderChecklistFacturacion() {
-      const eqSel = document.getElementById('fac_equipo').value;
-      const texto = normalizarTexto(document.getElementById('fac_filtroTextoDep').value);
-      const checkAll = document.getElementById('fac_checkTodos').checked;
+    // --- Ventana Modal Central del Botón "Facturación" ---
+    function abrirModalVentanaFacturacion() {
+      renderChecklistEquiposFacturacion();
+      document.getElementById('modalVentanaFacturacion').classList.add('open');
+    }
 
-      const filtrados = state.deportistasFacturables.filter(function(j) {
-        if (eqSel && eqSel !== 'TODOS' && normalizarTexto(j.equipo) !== normalizarTexto(eqSel)) return false;
-        if (texto && normalizarTexto(j.deportistas).indexOf(texto) === -1) return false;
-        return true;
+    function cerrarModalVentanaFacturacion() {
+      document.getElementById('modalVentanaFacturacion').classList.remove('open');
+    }
+
+    function renderChecklistEquiposFacturacion() {
+      const cont = document.getElementById('fac_checklistEquipos');
+      if (!cont) return;
+      const texto = normalizarTexto((document.getElementById('fac_filtroTextoEquipo') && document.getElementById('fac_filtroTextoEquipo').value) || '');
+      const checkAllEl = document.getElementById('fac_checkTodosEquipos');
+      const checkAll = checkAllEl ? checkAllEl.checked : true;
+
+      // Recordar selección actual si ya había casillas renderizadas
+      const previosChecks = document.querySelectorAll('.fac-eq-check');
+      const setMarcadosPrevios = {};
+      let usarPrevios = false;
+      if (previosChecks.length > 0) {
+        usarPrevios = true;
+        previosChecks.forEach(function(ch) {
+          if (ch.checked) setMarcadosPrevios[normalizarTexto(ch.value)] = true;
+        });
+      }
+
+      const listaEquipos = ((state.catalogos && state.catalogos.equipos) || []).map(function(e) { return e.equipo; });
+      const equiposFiltrados = listaEquipos.filter(function(eq) {
+        if (!texto) return true;
+        return normalizarTexto(eq).indexOf(texto) !== -1;
       });
 
-      const cont = document.getElementById('fac_checklistDeportistas');
-      if (!filtrados.length) {
-        cont.innerHTML = '<div style="grid-column:1/-1; padding:10px; color:#64748B;">No hay deportistas activos/lesionados/selección para este filtro.</div>';
-        actualizarConteoChecklistFacturacion();
+      if (!equiposFiltrados.length) {
+        cont.innerHTML = '<div style="grid-column:1/-1; padding:10px; color:#64748B;">No hay equipos que coincidan con el filtro.</div>';
+        sincronizarCamposOcultosFacturacion();
         return;
       }
 
-      cont.innerHTML = filtrados.map(function(j) {
+      // Contar deportistas elegibles (Matriculado, Lesionado, Selección) por equipo
+      const conteoPorEq = {};
+      (state.deportistasFacturables || []).forEach(function(j) {
+        const k = normalizarTexto(j.equipo);
+        conteoPorEq[k] = (conteoPorEq[k] || 0) + 1;
+      });
+
+      cont.innerHTML = equiposFiltrados.map(function(eq) {
+        const k = normalizarTexto(eq);
+        const cant = conteoPorEq[k] || 0;
+        const isChecked = usarPrevios ? !!setMarcadosPrevios[k] : checkAll;
         return '<label class="check-item">' +
-          '<input type="checkbox" class="fac-dep-check" value="' + escapeHtml(j.deportistas) + '" ' + (checkAll ? 'checked' : '') + ' onchange="App.actualizarConteoChecklistFacturacion()">' +
-          '<span>' + escapeHtml(j.deportistas) + ' <small style="color:#64748B;">(' + escapeHtml(j.estado) + ')</small></span>' +
+          '<input type="checkbox" class="fac-eq-check" value="' + escapeHtml(eq) + '" ' + (isChecked ? 'checked' : '') + ' onchange="App.sincronizarCamposOcultosFacturacion()">' +
+          '<span>' + escapeHtml(eq) + ' <small style="color:#0E7490;">(' + cant + ')</small></span>' +
           '</label>';
       }).join('');
 
-      actualizarConteoChecklistFacturacion();
+      sincronizarCamposOcultosFacturacion();
     }
 
-    function toggleSeleccionarTodosFacturacion(checked) {
-      document.querySelectorAll('.fac-dep-check').forEach(function(ch) {
+    function toggleSeleccionarTodosEquiposFacturacion(checked) {
+      document.querySelectorAll('.fac-eq-check').forEach(function(ch) {
         ch.checked = !!checked;
       });
-      actualizarConteoChecklistFacturacion();
+      sincronizarCamposOcultosFacturacion();
     }
 
-    function actualizarConteoChecklistFacturacion() {
-      const seleccionados = obtenerDeportistasSeleccionadosFacturacion();
-      document.getElementById('fac_countSeleccionados').textContent = seleccionados.length;
-    }
-
-    function obtenerDeportistasSeleccionadosFacturacion() {
+    function obtenerEquiposSeleccionadosFacturacion() {
       const arr = [];
-      document.querySelectorAll('.fac-dep-check:checked').forEach(function(ch) {
+      document.querySelectorAll('.fac-eq-check:checked').forEach(function(ch) {
         arr.push(ch.value);
       });
       return arr;
     }
 
+    /**
+     * Sincroniza los campos ocultos del botón Facturación:
+     * Deportistas (Matriculado, Lesionado, Selección de los equipos marcados),
+     * NIF Jugador, Estado y Estado de Pago = "Facturado".
+     */
+    function sincronizarCamposOcultosFacturacion() {
+      const equiposSel = obtenerEquiposSeleccionadosFacturacion();
+      const setEq = {};
+      equiposSel.forEach(function(e) { setEq[normalizarTexto(e)] = true; });
+
+      const elegibles = (state.deportistasFacturables || []).filter(function(j) {
+        return !!setEq[normalizarTexto(j.equipo)];
+      });
+
+      const elEqCount = document.getElementById('fac_countEquiposSel');
+      const elDepCount = document.getElementById('fac_countDeportistasOcultos');
+      if (elEqCount) elEqCount.textContent = equiposSel.length;
+      if (elDepCount) elDepCount.textContent = elegibles.length;
+
+      const hDep = document.getElementById('fac_hiddenDeportistas');
+      const hNif = document.getElementById('fac_hiddenNifJugador');
+      const hEst = document.getElementById('fac_hiddenEstado');
+      const hEstPago = document.getElementById('fac_hiddenEstadoPago');
+
+      if (hDep) hDep.value = JSON.stringify(elegibles.map(function(j) { return j.deportistas; }));
+      if (hNif) hNif.value = JSON.stringify(elegibles.map(function(j) { return j.nif; }));
+      if (hEst) hEst.value = JSON.stringify(elegibles.map(function(j) { return j.estado; }));
+      if (hEstPago) hEstPago.value = 'Facturado';
+
+      return elegibles;
+    }
+
     async function ejecutarBotonFacturar() {
       const origen = document.getElementById('fac_origen').value;
       const concepto = document.getElementById('fac_concepto').value;
-      const deportistas = obtenerDeportistasSeleccionadosFacturacion();
+      const equipos = obtenerEquiposSeleccionadosFacturacion();
+      const elegibles = sincronizarCamposOcultosFacturacion();
       const valorOpcional = document.getElementById('fac_valorOpcional').value;
 
-      if (!origen || !concepto) {
-        toast('Selecciona Origen y Concepto a facturar.', true);
+      if (!equipos.length) {
+        toast('Marca al menos un Equipo en la lista de casillas de verificación.', true);
         return;
       }
-      if (!deportistas.length) {
-        toast('Marca al menos un deportista en la lista de verificación.', true);
+      if (!origen || !concepto) {
+        toast('Selecciona Origen y Concepto en la ventana de Facturación.', true);
+        return;
+      }
+      if (!elegibles.length) {
+        toast('Los equipos seleccionados no tienen deportistas con estado Matriculado, Lesionado o Selección.', true);
         return;
       }
 
-      mostrarOverlayEnProceso('Generando facturación masiva y validando no duplicados...');
+      cerrarModalVentanaFacturacion();
+      mostrarOverlayEnProceso('Copiando y facturando ' + elegibles.length + ' deportista(s) en Facturación y Pagos...');
       try {
         const res = await rpc('apiEjecutarFacturacionMasiva', {
+          equipos: equipos,
+          deportistas: elegibles.map(function(j) { return j.deportistas; }),
           origen: origen,
           concepto: concepto,
-          equipo: document.getElementById('fac_equipo').value,
-          deportistas: deportistas,
+          estadoPago: 'Facturado',
           valorFijo: valorOpcional ? parseCopInt(valorOpcional) : 0,
           filtrosTabla: leerFiltrosTablaDinamicaUI()
         });
@@ -4724,12 +5085,28 @@
         if (res && res.ok) {
           aplicarRespuestaModuloPagos(res);
           document.getElementById('fac_valorOpcional').value = '';
+
+          // Reflejar los datos recopilados del filtro de Facturación en el formulario Facturación y Pagos
+          if (res.registroMuestra) {
+            const m = res.registroMuestra;
+            document.getElementById('pag_rowNumber').value = m.rowNumber || '';
+            seleccionarOpcionCaseInsensitive('pag_equipo', m.equipo || '');
+            alCambiarEquipoPago(m.deportistas);
+            document.getElementById('pag_nif').value = m.nif || '';
+            document.getElementById('pag_estado').value = m.estado || '';
+            document.getElementById('pag_codPago').value = m.codPago || '';
+            document.getElementById('pag_fechaPago').value = m.fechaPago || hoyIsoLocal();
+            seleccionarOpcionCaseInsensitive('pag_origen', m.origen || '');
+            actualizarConceptosDependientes('pag_origen', 'pag_concepto', m.concepto || '');
+            document.getElementById('pag_descripcion').value = m.descripcion || '';
+            document.getElementById('pag_valor').value = formatCop(m.valor || 0);
+            seleccionarOpcionCaseInsensitive('pag_estadoPago', m.estadoPago || 'Facturado');
+            actualizarIndicadorModoPago(true, m.codPago + ' • Lote Facturado');
+          }
+
           mostrarOverlayGuardadoCorrectamente(res.detalle || res.mensaje);
         } else {
           ocultarOverlayEstado();
-          if (res && res.codigoError === 'DUPLICADO') {
-            alert('⚠️ Facturación Duplicada Bloqueada\n\n' + (res.mensaje || 'Los conceptos seleccionados ya fueron facturados para esos deportistas.'));
-          }
           toast((res && res.mensaje) || 'No se pudo completar la facturación.', true);
         }
       } catch (e) {
@@ -4741,9 +5118,10 @@
       const origen = document.getElementById('fac_origen').value;
       const concepto = document.getElementById('fac_concepto').value;
       if (!origen && !concepto) {
-        toast('Selecciona al menos Origen o Concepto en la Sección 1 para filtrar la facturación a editar.', true);
+        toast('Selecciona al menos Origen o Concepto en la ventana Facturación para editar el lote.', true);
         return;
       }
+      cerrarModalVentanaFacturacion();
       document.getElementById('pag_buscadorListado').value = concepto || origen;
       renderTablaRegistrosPagos();
       document.getElementById('modalEditarFacturacion').classList.add('open');
@@ -4754,11 +5132,12 @@
     }
 
     async function confirmarEditarFacturacion() {
+      const elegibles = sincronizarCamposOcultosFacturacion();
       const filtro = {
         origen: document.getElementById('fac_origen').value,
         concepto: document.getElementById('fac_concepto').value,
-        equipo: document.getElementById('fac_equipo').value,
-        deportistas: obtenerDeportistasSeleccionadosFacturacion()
+        equipos: obtenerEquiposSeleccionadosFacturacion(),
+        deportistas: elegibles.map(function(j) { return j.deportistas; })
       };
       const cambios = {
         estadoPago: document.getElementById('editFac_estadoPago').value,
@@ -4793,22 +5172,28 @@
     async function ejecutarEliminarFacturacion() {
       const origen = document.getElementById('fac_origen').value;
       const concepto = document.getElementById('fac_concepto').value;
-      const equipo = document.getElementById('fac_equipo').value;
-      const deportistas = obtenerDeportistasSeleccionadosFacturacion();
+      const equipos = obtenerEquiposSeleccionadosFacturacion();
+      const elegibles = sincronizarCamposOcultosFacturacion();
 
       if (!origen || !concepto) {
-        toast('Selecciona Origen y Concepto a facturar para evitar eliminaciones accidentales.', true);
+        toast('Selecciona Origen y Concepto para evitar eliminaciones accidentales.', true);
         return;
       }
 
-      if (!confirm('¿Confirmas ELIMINAR la facturación de "' + concepto + '" para los deportistas filtrados (' + deportistas.length + ' seleccionados)?')) {
+      if (!confirm('¿Confirmas ELIMINAR la facturación de "' + concepto + '" para los equipos seleccionados (' + equipos.length + ' equipos)?')) {
         return;
       }
 
+      cerrarModalVentanaFacturacion();
       mostrarOverlayEnProceso('Eliminando facturación seleccionada y registrando en Auditoría...');
       try {
         const res = await rpc('apiEliminarFacturacionMasiva', {
-          filtro: { origen: origen, concepto: concepto, equipo: equipo, deportistas: deportistas },
+          filtro: {
+            origen: origen,
+            concepto: concepto,
+            equipos: equipos,
+            deportistas: elegibles.map(function(j) { return j.deportistas; })
+          },
           filtrosTabla: leerFiltrosTablaDinamicaUI()
         });
         ocultarOverlayEstado();
@@ -4823,7 +5208,7 @@
       }
     }
 
-    // --- Sección 2: Control de Pagos Individual (4 Botones Animados: Nuevo, Guardar, Editar, Limpiar) ---
+    // --- Controles del Formulario Facturación y Pagos (Nuevo, Guardar, Editar, Limpiar) ---
     function actualizarIndicadorModoPago(esEdicion, etiquetaExtra) {
       const badge = document.getElementById('pag_modeBadge');
       const btnEd = document.getElementById('pag_btnEditarForm');
@@ -4831,9 +5216,50 @@
         badge.classList.toggle('editing', !!esEdicion);
         badge.textContent = esEdicion
           ? ('✏️ Editando Movimiento: ' + (etiquetaExtra || 'RP'))
-          : '✨ Modo: Nuevo Movimiento RP';
+          : '✨ Modo: Nuevo Registro RP';
       }
       if (btnEd) btnEd.classList.toggle('active-edit-pulse', !!esEdicion);
+    }
+
+    function alCambiarEquipoPago(deportistaSeleccionar) {
+      const eq = document.getElementById('pag_equipo').value;
+      const eqMap = (state.catalogos && state.catalogos.equiposMap) || {};
+      const infoEq = eqMap[normalizarTexto(eq)] || {};
+      document.getElementById('pag_codEquipo').value = infoEq.codEquipo || '';
+
+      poblarDeportistasPorEquipo('pag_deportistas', eq, deportistaSeleccionar || '');
+      if (!deportistaSeleccionar) {
+        document.getElementById('pag_nif').value = '';
+        document.getElementById('pag_estado').value = '';
+        actualizarDescripcionYValorPago();
+      } else {
+        alSeleccionarDeportistaPago();
+      }
+    }
+
+    function alCambiarFechaPago() {
+      const rowNum = document.getElementById('pag_rowNumber').value;
+      if (rowNum) return;
+      const f = document.getElementById('pag_fechaPago').value || hoyIsoLocal();
+      const base = state.siguienteCodPago || ('RP' + f + '-0001');
+      const m = base.match(/-(\d+)$/);
+      const seq = m ? m[1] : '0001';
+      document.getElementById('pag_codPago').value = 'RP' + f + '-' + seq;
+    }
+
+    function filtrarDesdeBarraSuperiorPagos(valorRaw) {
+      const limpio = String(valorRaw || '').split('—')[0].trim();
+      const buscadorListado = document.getElementById('pag_buscadorListado');
+      if (buscadorListado) {
+        buscadorListado.value = limpio;
+        renderTablaRegistrosPagos();
+      }
+      const jug = buscarJugadorPorTextoDeportistaONif(valorRaw);
+      if (!jug) return;
+
+      seleccionarOpcionCaseInsensitive('pag_equipo', jug.equipo || '');
+      alCambiarEquipoPago(jug.deportistas);
+      seleccionarDeportistaHistorial(jug.deportistas, false);
     }
 
     function limpiarFormularioPago(mostrarAviso) {
@@ -4841,6 +5267,10 @@
       if (form) form.reset();
       document.getElementById('pag_rowNumber').value = '';
       document.getElementById('pag_codEquipo').value = '';
+      poblarDeportistasPorEquipo('pag_deportistas', '', '');
+      document.getElementById('pag_nif').value = '';
+      document.getElementById('pag_estado').value = '';
+      document.getElementById('pag_descripcion').value = '';
       document.getElementById('pag_codPago').value = state.siguienteCodPago || ('RP' + hoyIsoLocal() + '-0001');
       document.getElementById('pag_fechaPago').value = hoyIsoLocal();
       document.getElementById('pag_miniThumbBox').innerHTML = '📷';
@@ -4848,14 +5278,23 @@
         document.getElementById('pag_estadoPago').value = 'Facturado';
       }
       actualizarIndicadorModoPago(false);
-      if (mostrarAviso) toast('🧹 Formulario de Pagos limpio y listo para nuevo recibo.');
+      if (mostrarAviso) {
+        const fTop = document.getElementById('pag_filtroTopDeportistaNif');
+        if (fTop) fTop.value = '';
+        const fList = document.getElementById('pag_buscadorListado');
+        if (fList) {
+          fList.value = '';
+          renderTablaRegistrosPagos();
+        }
+        toast('🧹 Formulario Facturación y Pagos limpio.');
+      }
     }
 
     function accionBotonNuevoPago() {
       limpiarFormularioPago(false);
-      const inpDep = document.getElementById('pag_deportistas');
-      if (inpDep) inpDep.focus();
-      toast('✨ Modo Nuevo Recibo activado (' + document.getElementById('pag_codPago').value + ').');
+      const selEq = document.getElementById('pag_equipo');
+      if (selEq) selEq.focus();
+      toast('✨ Modo Nuevo Registro activado (' + document.getElementById('pag_codPago').value + ').');
     }
 
     function accionBotonGuardarNuevoPago() {
@@ -4867,9 +5306,17 @@
     function accionBotonEditarPago() {
       const rowNum = document.getElementById('pag_rowNumber').value;
       if (!rowNum) {
+        const depSel = normalizarTexto(document.getElementById('pag_deportistas').value);
+        if (depSel) {
+          const movsDep = (state.pagos || []).filter(function(p) { return normalizarTexto(p.deportistas) === depSel; });
+          if (movsDep.length > 0) {
+            editarPagoIndividual(movsDep[movsDep.length - 1].rowNumber);
+            return;
+          }
+        }
         const tb = document.getElementById('tablaRegistrosPagosBody');
         if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        toast('Selecciona con el botón ✏️ un movimiento en el listado o en el Historial del Deportista para editarlo.');
+        toast('Selecciona con el botón ✏️ un movimiento en la tabla inferior para editarlo.');
         return;
       }
       const form = document.getElementById('formPagoIndividual');
@@ -4882,26 +5329,36 @@
       const val = normalizarTexto(rawVal);
       const jug = state.jugadores.find(function(j) { return normalizarTexto(j.deportistas) === val; });
       if (jug) {
-        document.getElementById('pag_equipo').value = jug.equipo || '';
+        if (!document.getElementById('pag_equipo').value && jug.equipo) {
+          seleccionarOpcionCaseInsensitive('pag_equipo', jug.equipo);
+        }
         document.getElementById('pag_nif').value = jug.nif || '';
         document.getElementById('pag_estado').value = jug.estado || '';
-        document.getElementById('pag_codEquipo').value = jug.codEquipo || '';
-        // Sincronizar automáticamente el Historial de Pago del Deportista en la parte posterior
+        document.getElementById('pag_codEquipo').value = jug.codEquipo || document.getElementById('pag_codEquipo').value || '';
         seleccionarDeportistaHistorial(jug.deportistas, false);
+      } else if (!rawVal) {
+        document.getElementById('pag_nif').value = '';
+        document.getElementById('pag_estado').value = '';
       }
       actualizarDescripcionYValorPago();
     }
 
     function actualizarDescripcionYValorPago() {
-      const codEq = document.getElementById('pag_codEquipo').value.trim();
+      const eq = document.getElementById('pag_equipo').value;
+      const eqMap = (state.catalogos && state.catalogos.equiposMap) || {};
+      const infoEq = eqMap[normalizarTexto(eq)] || {};
+      const codEq = (document.getElementById('pag_codEquipo').value || infoEq.codEquipo || '').trim();
+      if (codEq) document.getElementById('pag_codEquipo').value = codEq;
+
       const dep = toProperCase(document.getElementById('pag_deportistas').value);
       const ori = document.getElementById('pag_origen').value;
       const con = document.getElementById('pag_concepto').value;
 
+      // Descripción: concatenar Cod Equipo, Deportistas y Concepto con espacio entre palabra
       document.getElementById('pag_descripcion').value = [codEq, dep, con].filter(Boolean).join(' ');
 
       const campoValor = document.getElementById('pag_valor');
-      if (!campoValor.value && dep) {
+      if (!document.getElementById('pag_rowNumber').value && dep && (ori || con)) {
         const liq = state.liquidaciones.find(function(l) { return normalizarTexto(l.deportistas) === normalizarTexto(dep); });
         if (liq) {
           if (normalizarTexto(ori).indexOf('matricula') === 0 || normalizarTexto(con).indexOf('matricula') === 0) {
@@ -4954,6 +5411,7 @@
       if (ev && ev.preventDefault) ev.preventDefault();
       const payload = {
         rowNumber: document.getElementById('pag_rowNumber').value,
+        equipo: document.getElementById('pag_equipo').value,
         deportistas: document.getElementById('pag_deportistas').value.trim(),
         codPago: document.getElementById('pag_codPago').value.trim(),
         fechaPago: document.getElementById('pag_fechaPago').value,
@@ -4967,7 +5425,7 @@
         filtrosTabla: leerFiltrosTablaDinamicaUI()
       };
 
-      mostrarOverlayEnProceso('Validando duplicados y guardando movimiento en tabla Pagos...');
+      mostrarOverlayEnProceso('Validando duplicados y guardando en tabla Pagos...');
       try {
         const res = await rpc('apiGuardarPagoIndividual', payload);
         if (res && res.ok) {
@@ -4998,13 +5456,13 @@
       const q = normalizarTexto(document.getElementById('pag_buscadorListado').value);
       const lista = state.pagos.filter(function(p) {
         if (!q) return true;
-        return normalizarTexto(p.codPago + ' ' + p.deportistas + ' ' + p.equipo + ' ' + p.origen + ' ' + p.concepto + ' ' + p.estadoPago).indexOf(q) !== -1;
+        return normalizarTexto(p.codPago + ' ' + p.deportistas + ' ' + (p.nif || '') + ' ' + p.equipo + ' ' + p.origen + ' ' + p.concepto + ' ' + p.estadoPago).indexOf(q) !== -1;
       });
 
       document.getElementById('pag_totalRegistros').textContent = lista.length;
       const tbody = document.getElementById('tablaRegistrosPagosBody');
       if (!lista.length) {
-        tbody.innerHTML = '<tr><td colspan="12" style="text-align:center; padding:18px;">Sin registros en Pagos.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="13" style="text-align:center; padding:18px;">Sin registros en Pagos.</td></tr>';
         return;
       }
 
@@ -5021,10 +5479,11 @@
         const depEsc = escapeHtml(p.deportistas).replace(/'/g, "\\'");
 
         return '<tr>' +
+          '<td>' + escapeHtml(p.equipo) + '</td>' +
+          '<td><strong style="cursor:pointer; color:#0E7490; text-decoration:underline dotted;" title="Ver historial completo del deportista" onclick="App.seleccionarDeportistaHistorial(\'' + depEsc + '\', true)">' + escapeHtml(p.deportistas) + '</strong></td>' +
+          '<td>' + escapeHtml(p.nif || '') + '</td>' +
           '<td><strong>' + escapeHtml(p.codPago) + '</strong></td>' +
           '<td>' + escapeHtml(p.fechaPagoDisplay || '') + '</td>' +
-          '<td><strong style="cursor:pointer; color:#0E7490; text-decoration:underline dotted;" title="Ver historial completo del deportista" onclick="App.seleccionarDeportistaHistorial(\'' + depEsc + '\', true)">' + escapeHtml(p.deportistas) + '</strong></td>' +
-          '<td>' + escapeHtml(p.equipo) + '</td>' +
           '<td>' + escapeHtml(p.origen) + '</td>' +
           '<td>' + escapeHtml(p.concepto) + '</td>' +
           '<td style="font-weight:700;">' + formatCop(p.valor) + '</td>' +
@@ -5047,19 +5506,19 @@
       if (!p) return;
 
       document.getElementById('pag_rowNumber').value = p.rowNumber;
-      document.getElementById('pag_deportistas').value = p.deportistas;
-      document.getElementById('pag_equipo').value = p.equipo;
-      document.getElementById('pag_nif').value = p.nif;
-      document.getElementById('pag_estado').value = p.estado;
+      seleccionarOpcionCaseInsensitive('pag_equipo', p.equipo || '');
+      alCambiarEquipoPago(p.deportistas);
+      document.getElementById('pag_nif').value = p.nif || '';
+      document.getElementById('pag_estado').value = p.estado || '';
       document.getElementById('pag_codEquipo').value = p.codEquipo || '';
       document.getElementById('pag_codPago').value = p.codPago;
       document.getElementById('pag_fechaPago').value = p.fechaPago || hoyIsoLocal();
-      document.getElementById('pag_origen').value = p.origen || '';
+      seleccionarOpcionCaseInsensitive('pag_origen', p.origen || '');
       actualizarConceptosDependientes('pag_origen', 'pag_concepto', p.concepto || '');
       document.getElementById('pag_descripcion').value = p.descripcion || '';
       document.getElementById('pag_valor').value = formatCop(p.valor);
-      document.getElementById('pag_estadoPago').value = p.estadoPago || 'Facturado';
-      document.getElementById('pag_medioPago').value = p.medioPago || '';
+      seleccionarOpcionCaseInsensitive('pag_estadoPago', p.estadoPago || 'Facturado');
+      seleccionarOpcionCaseInsensitive('pag_medioPago', p.medioPago || '');
       document.getElementById('pag_numTransaccion').value = p.numTransaccion || '';
       document.getElementById('pag_soportePago').value = p.soportePago || '';
       actualizarPreviewSoporteLink(p.soportePago || '');
@@ -5669,6 +6128,18 @@
       cargarMovimientosPagosPeriodo();
     }
 
+    function alCambiarOrigenFiltroMovimientos() {
+      const ori = document.getElementById('mov_origen') ? document.getElementById('mov_origen').value : '';
+      const cat = state.catalogos || {};
+      const lista = ori
+        ? ((cat.conceptosPorOrigen && cat.conceptosPorOrigen[ori]) || [])
+        : obtenerTodosLosConceptosCatalogo(cat);
+      poblarSelect('mov_concepto', lista, 'Todos los conceptos');
+      const selCon = document.getElementById('mov_concepto');
+      if (selCon) selCon.value = '';
+      cargarMovimientosPagosPeriodo();
+    }
+
     function cargarMovimientosPagosPeriodoDebounce() {
       clearTimeout(state.timers.mov);
       state.timers.mov = setTimeout(cargarMovimientosPagosPeriodo, 320);
@@ -5682,6 +6153,9 @@
       document.getElementById('mov_fechaHasta').value = '';
       document.getElementById('mov_estadoPago').value = '';
       document.getElementById('mov_origen').value = '';
+      poblarSelect('mov_concepto', obtenerTodosLosConceptosCatalogo(state.catalogos || {}), 'Todos los conceptos');
+      if (document.getElementById('mov_concepto')) document.getElementById('mov_concepto').value = '';
+      if (document.getElementById('mov_deportista')) document.getElementById('mov_deportista').value = '';
       document.getElementById('mov_medioPago').value = '';
       document.getElementById('mov_equipo').value = '';
       document.getElementById('mov_busqueda').value = '';
@@ -5689,12 +6163,15 @@
     }
 
     function leerFiltrosMovimientosUI() {
+      const depRaw = document.getElementById('mov_deportista') ? document.getElementById('mov_deportista').value : '';
       return {
         periodo: document.getElementById('mov_periodo').value,
         fechaDesde: document.getElementById('mov_fechaDesde').value,
         fechaHasta: document.getElementById('mov_fechaHasta').value,
         estadoPago: document.getElementById('mov_estadoPago').value,
         origen: document.getElementById('mov_origen').value,
+        concepto: document.getElementById('mov_concepto') ? document.getElementById('mov_concepto').value : '',
+        deportistas: String(depRaw || '').split('—')[0].trim(),
         medioPago: document.getElementById('mov_medioPago').value,
         equipo: document.getElementById('mov_equipo').value,
         busqueda: document.getElementById('mov_busqueda').value.trim()
@@ -6341,24 +6818,12 @@
     });
 
     // Inicialización al abrir el aplicativo:
-    // 1. Inyectar Logo Corporativo Oficial en pantalla de Login y Sidebar
+    // 1. Inyectar Logo Oficial de la Aplicación PAYSOCCER en Login, Sidebar, Topbar y Modal
     // 2. Inyectar Icono Finanzas + Fútbol en todos los botones de descarga
     // 3. Garantizar que SIEMPRE solicite Correo + PIN de 6 dígitos en cada ingreso
     window.addEventListener('DOMContentLoaded', function() {
       try { sessionStorage.removeItem('paysoccer_user'); } catch (_) {}
-
-      const assets = window.PAYSOCCER_ASSETS || {};
-      if (assets.clubLogoDataUri) {
-        const authImg = document.getElementById('authCorporateLogoImg');
-        if (authImg) authImg.src = assets.clubLogoDataUri;
-        const sbLogo = document.getElementById('sidebarLogoBox');
-        if (sbLogo) sbLogo.innerHTML = '<img src="' + assets.clubLogoDataUri + '" alt="Logo Corporativo">';
-      }
-      if (assets.appIconDataUri) {
-        const instImg = document.getElementById('modalInstallAppIcon');
-        if (instImg) instImg.src = assets.appIconDataUri;
-      }
-
+      aplicarLogoAplicacionEnEncabezados();
       renderIconosDescargaFinanzasFutbol();
     });
 
@@ -6373,6 +6838,7 @@
       recargarModuloActual: recargarModuloActual,
       formatearInputCopEnVivo: formatearInputCopEnVivo,
       actualizarConceptosDependientes: actualizarConceptosDependientes,
+      filtrarYCargarDesdeBarraJugador: filtrarYCargarDesdeBarraJugador,
       limpiarFormularioJugador: limpiarFormularioJugador,
       accionBotonNuevoJugador: accionBotonNuevoJugador,
       accionBotonGuardarNuevoJugador: accionBotonGuardarNuevoJugador,
@@ -6386,6 +6852,8 @@
       renderTablaJugadores: renderTablaJugadores,
       editarJugador: editarJugador,
       eliminarJugador: eliminarJugador,
+      alCambiarEquipoLiquidacion: alCambiarEquipoLiquidacion,
+      filtrarDesdeBarraSuperiorLiquidacion: filtrarDesdeBarraSuperiorLiquidacion,
       limpiarFormularioLiquidacion: limpiarFormularioLiquidacion,
       accionBotonNuevoLiquidacion: accionBotonNuevoLiquidacion,
       accionBotonGuardarNuevaLiquidacion: accionBotonGuardarNuevaLiquidacion,
@@ -6399,14 +6867,22 @@
       exportarTablaLiquidacionEstadosCsv: exportarTablaLiquidacionEstadosCsv,
       editarLiquidacion: editarLiquidacion,
       eliminarLiquidacion: eliminarLiquidacion,
-      renderChecklistFacturacion: renderChecklistFacturacion,
-      toggleSeleccionarTodosFacturacion: toggleSeleccionarTodosFacturacion,
-      actualizarConteoChecklistFacturacion: actualizarConteoChecklistFacturacion,
+      abrirModalVentanaFacturacion: abrirModalVentanaFacturacion,
+      cerrarModalVentanaFacturacion: cerrarModalVentanaFacturacion,
+      renderChecklistEquiposFacturacion: renderChecklistEquiposFacturacion,
+      toggleSeleccionarTodosEquiposFacturacion: toggleSeleccionarTodosEquiposFacturacion,
+      sincronizarCamposOcultosFacturacion: sincronizarCamposOcultosFacturacion,
+      renderChecklistFacturacion: renderChecklistEquiposFacturacion,
+      toggleSeleccionarTodosFacturacion: toggleSeleccionarTodosEquiposFacturacion,
+      actualizarConteoChecklistFacturacion: sincronizarCamposOcultosFacturacion,
       ejecutarBotonFacturar: ejecutarBotonFacturar,
       abrirModalEditarFacturacion: abrirModalEditarFacturacion,
       cerrarModalEditarFacturacion: cerrarModalEditarFacturacion,
       confirmarEditarFacturacion: confirmarEditarFacturacion,
       ejecutarEliminarFacturacion: ejecutarEliminarFacturacion,
+      alCambiarEquipoPago: alCambiarEquipoPago,
+      alCambiarFechaPago: alCambiarFechaPago,
+      filtrarDesdeBarraSuperiorPagos: filtrarDesdeBarraSuperiorPagos,
       limpiarFormularioPago: limpiarFormularioPago,
       accionBotonNuevoPago: accionBotonNuevoPago,
       accionBotonGuardarNuevoPago: accionBotonGuardarNuevoPago,
@@ -6429,6 +6905,7 @@
       cerrarDetalleHistorialModal: cerrarDetalleHistorialModal,
       exportarHistorialDeportistaCsv: exportarHistorialDeportistaCsv,
       alCambiarSelectorPeriodoMovimientos: alCambiarSelectorPeriodoMovimientos,
+      alCambiarOrigenFiltroMovimientos: alCambiarOrigenFiltroMovimientos,
       cargarMovimientosPagosPeriodo: cargarMovimientosPagosPeriodo,
       cargarMovimientosPagosPeriodoDebounce: cargarMovimientosPagosPeriodoDebounce,
       limpiarFiltrosMovimientosPeriodo: limpiarFiltrosMovimientosPeriodo,
