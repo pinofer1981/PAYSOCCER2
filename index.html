@@ -998,26 +998,35 @@
 
   .toast-container {
     position: fixed;
-    bottom: 20px;
-    right: 20px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     z-index: 9800;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+    max-width: 92vw;
   }
 
   .toast {
     background: var(--ps-header-bg);
     color: #FFFFFF;
-    border-left: 4px solid var(--ps-accent-cyan);
-    padding: 12px 16px;
-    border-radius: 10px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
-    font-size: 13px;
-    max-width: 360px;
+    border: 2px solid var(--ps-cyan-strong);
+    border-left: 6px solid var(--ps-accent-cyan);
+    padding: 15px 22px;
+    border-radius: 14px;
+    box-shadow: 0 18px 42px rgba(3, 6, 12, 0.45);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    max-width: 440px;
+    pointer-events: auto;
   }
 
   .toast.error {
+    border-color: var(--ps-danger);
     border-left-color: var(--ps-danger);
   }
 
@@ -1496,6 +1505,11 @@
           <span class="nav-label">Facturación y Pagos</span>
         </button>
 
+        <button type="button" class="nav-btn" data-module="tabla_control_pagos" onclick="App.navegar('tabla_control_pagos')">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Tabla de Control de Pagos</span>
+        </button>
+
         <button type="button" class="nav-btn" data-module="movimientos_pagos" onclick="App.navegar('movimientos_pagos')">
           <span class="nav-icon">📅</span>
           <span class="nav-label">Movimientos y Recibos</span>
@@ -1786,7 +1800,7 @@
           <!-- Col J: Edad -->
           <div class="field-group">
             <label for="jug_edad">Edad (Fórmula automática)</label>
-            <input type="text" id="jug_edad" class="field-control" readonly placeholder="0 años">
+            <input type="text" id="jug_edad" class="field-control" readonly tabindex="-1" placeholder="0 años">
           </div>
 
           <!-- Col K: Dorsal -->
@@ -1813,7 +1827,7 @@
           <!-- Col R: Deportistas -->
           <div class="field-group span-2">
             <label for="jug_deportistas">Deportistas (Fórmula Nombre Completo)</label>
-            <input type="text" id="jug_deportistas" class="field-control" readonly placeholder="Se concatena automáticamente: Nombre + Apellidos">
+            <input type="text" id="jug_deportistas" class="field-control" readonly tabindex="-1" placeholder="Se concatena automáticamente: Nombre + Apellidos">
           </div>
         </div>
       </div>
@@ -1831,24 +1845,13 @@
             <input type="text" id="jug_acudiente" class="field-control" placeholder="Nombre del acudiente">
           </div>
 
-          <!-- Col L: Whatsaap (10 dígitos numéricos compatible con columna DOUBLE) -->
+          <!-- Col L: Whatsaap (Numérico: prefijo editable con bandera + 10 dígitos numéricos) -->
           <div class="field-group">
-            <label for="jug_whatsappNumero">Whatsaap (10 dígitos numéricos)</label>
-            <div class="whatsapp-combo">
-              <select id="jug_whatsappPrefijo" class="field-control whatsapp-prefix">
-                <option value="+57" selected>🇨🇴 +57</option>
-                <option value="+58">🇻🇪 +58</option>
-                <option value="+1">🇺🇸 +1</option>
-                <option value="+593">🇪🇨 +593</option>
-                <option value="+507">🇵🇦 +507</option>
-                <option value="+51">🇵🇪 +51</option>
-                <option value="+52">🇲🇽 +52</option>
-                <option value="+54">🇦🇷 +54</option>
-                <option value="+55">🇧🇷 +55</option>
-                <option value="+56">🇨🇱 +56</option>
-                <option value="+34">🇪🇸 +34</option>
-              </select>
-              <input type="text" id="jug_whatsappNumero" class="field-control" inputmode="numeric" maxlength="10" placeholder="3001234567" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+            <label for="jug_whatsappNumero">Whatsaap (Prefijo + 10 dígitos numéricos)</label>
+            <div class="whatsapp-combo" style="display:flex; align-items:center; gap:6px;">
+              <span id="jug_whatsappFlag" style="font-size:20px; line-height:1; min-width:26px; text-align:center;" title="País del prefijo">🇨🇴</span>
+              <input type="text" id="jug_whatsappPrefijo" class="field-control whatsapp-prefix" style="width:76px; text-align:center; font-weight:700;" value="+57" maxlength="6" placeholder="+57" oninput="App.actualizarBanderaWhatsapp(this.value)">
+              <input type="text" id="jug_whatsappNumero" class="field-control" inputmode="numeric" pattern="\d{10}" maxlength="10" placeholder="3001234567" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
             </div>
           </div>
 
@@ -1861,13 +1864,13 @@
           <!-- Col S: Entrenador -->
           <div class="field-group">
             <label for="jug_entrenador">Entrenador (Fórmula por Equipo)</label>
-            <input type="text" id="jug_entrenador" class="field-control" readonly placeholder="Se asigna según Equipo">
+            <input type="text" id="jug_entrenador" class="field-control" readonly tabindex="-1" placeholder="Se asigna según Equipo">
           </div>
 
           <!-- Col U: Cod Equipo -->
           <div class="field-group">
             <label for="jug_codEquipo">Cod Equipo (Fórmula automática)</label>
-            <input type="text" id="jug_codEquipo" class="field-control" readonly placeholder="Automático">
+            <input type="text" id="jug_codEquipo" class="field-control" readonly tabindex="-1" placeholder="Automático">
           </div>
         </div>
       </div>
@@ -1882,7 +1885,7 @@
           <!-- Col T: Estado Equipo -->
           <div class="field-group">
             <label for="jug_estadoEquipo">Estado Equipo (Fórmula automática)</label>
-            <input type="text" id="jug_estadoEquipo" class="field-control" readonly placeholder="Cupos Disponibles / Agotados">
+            <input type="text" id="jug_estadoEquipo" class="field-control" readonly tabindex="-1" placeholder="Cupos Disponibles / Agotados">
           </div>
 
           <!-- Col P: Fecha de Terminación -->
@@ -1894,7 +1897,7 @@
           <!-- Col Q: Tiempo de Permanencia -->
           <div class="field-group">
             <label for="jug_tiempoPermanencia">Tiempo de Permanencia (Fórmula)</label>
-            <input type="text" id="jug_tiempoPermanencia" class="field-control" readonly placeholder="0 meses">
+            <input type="text" id="jug_tiempoPermanencia" class="field-control" readonly tabindex="-1" placeholder="0 meses">
           </div>
 
           <!-- Col W: Observaciones -->
@@ -1987,7 +1990,7 @@
       <div class="form-grid">
         <!-- 1. Equipo: Lista desplegable equiposac[Equipo] -->
         <div class="field-group">
-          <label for="liq_equipo">Equipo * (Lista desplegable)</label>
+          <label for="liq_equipo">Equipo *</label>
           <select id="liq_equipo" class="field-control" required onchange="App.alCambiarEquipoLiquidacion()">
             <option value="">Seleccione equipo...</option>
           </select>
@@ -1995,7 +1998,7 @@
 
         <!-- 2. Deportistas: Lista desplegable dependiente de Equipo -->
         <div class="field-group span-2">
-          <label for="liq_deportistas">Deportistas * (Dependiente de Equipo)</label>
+          <label for="liq_deportistas">Deportistas *</label>
           <select id="liq_deportistas" class="field-control" required onchange="App.alSeleccionarDeportistaLiquidacion()">
             <option value="">Seleccione primero un equipo...</option>
           </select>
@@ -2003,20 +2006,20 @@
 
         <!-- 3. Codigo: No editable, relación con Deportistas[Codigo] -->
         <div class="field-group">
-          <label for="liq_codigo">Codigo (No editable)</label>
-          <input type="text" id="liq_codigo" class="field-control" readonly placeholder="AC0000">
+          <label for="liq_codigo">Codigo</label>
+          <input type="text" id="liq_codigo" class="field-control" readonly tabindex="-1" placeholder="AC0000">
         </div>
 
         <!-- 4. NIF Jugador: No editable, fórmula relación con Deportistas[NIF Jugador] -->
         <div class="field-group">
-          <label for="liq_nif">NIF Jugador (Fórmula • No editable)</label>
-          <input type="text" id="liq_nif" class="field-control" readonly placeholder="Automático">
+          <label for="liq_nif">NIF Jugador</label>
+          <input type="text" id="liq_nif" class="field-control" readonly tabindex="-1" placeholder="Automático">
         </div>
 
         <!-- 5. Estado: No editable, fórmula relación con Deportistas[Estado] -->
         <div class="field-group">
-          <label for="liq_estado">Estado (Fórmula • No editable)</label>
-          <input type="text" id="liq_estado" class="field-control" readonly placeholder="Automático">
+          <label for="liq_estado">Estado</label>
+          <input type="text" id="liq_estado" class="field-control" readonly tabindex="-1" placeholder="Automático">
         </div>
       </div>
     </div>
@@ -2028,38 +2031,38 @@
       <div class="form-grid">
         <!-- 6. Vr Matricula -->
         <div class="field-group">
-          <label for="liq_vrMatricula">Vr Matricula ($ COP)</label>
+          <label for="liq_vrMatricula">Vr Matricula</label>
           <input type="text" id="liq_vrMatricula" list="datalistVrMatricula" class="field-control" inputmode="numeric" placeholder="$ 100.000" oninput="App.formatearInputCopEnVivo(this); App.recalcularTotalesLiquidacion()">
         </div>
 
         <!-- 7. Descuento Matricula -->
         <div class="field-group">
-          <label for="liq_descMatricula">Descuento Matricula ($ COP)</label>
+          <label for="liq_descMatricula">Descuento Matricula</label>
           <input type="text" id="liq_descMatricula" list="datalistDescMatricula" class="field-control" inputmode="numeric" placeholder="$ 0" oninput="App.formatearInputCopEnVivo(this); App.recalcularTotalesLiquidacion()">
         </div>
 
         <!-- 8. Vr. A pagar Matricula -->
         <div class="field-group">
-          <label for="liq_vrPagarMatricula">Vr. A pagar Matricula (Fórmula)</label>
-          <input type="text" id="liq_vrPagarMatricula" class="field-control" readonly value="$ 0" style="font-weight:700; color:#03060C;">
+          <label for="liq_vrPagarMatricula">Vr. A pagar Matricula</label>
+          <input type="text" id="liq_vrPagarMatricula" class="field-control" readonly tabindex="-1" value="$ 0" style="font-weight:700; color:#03060C;">
         </div>
 
         <!-- 9. Vr Mensualidad -->
         <div class="field-group">
-          <label for="liq_vrMensualidad">Vr Mensualidad ($ COP)</label>
+          <label for="liq_vrMensualidad">Vr Mensualidad</label>
           <input type="text" id="liq_vrMensualidad" list="datalistVrMensualidad" class="field-control" inputmode="numeric" placeholder="$ 80.000" oninput="App.formatearInputCopEnVivo(this); App.recalcularTotalesLiquidacion()">
         </div>
 
         <!-- 10. Descuento Mensualidad -->
         <div class="field-group">
-          <label for="liq_descMensualidad">Descuento Mensualidad ($ COP)</label>
+          <label for="liq_descMensualidad">Descuento Mensualidad</label>
           <input type="text" id="liq_descMensualidad" list="datalistDescMensualidad" class="field-control" inputmode="numeric" placeholder="$ 0" oninput="App.formatearInputCopEnVivo(this); App.recalcularTotalesLiquidacion()">
         </div>
 
         <!-- 11. Vr. A pagar Mensualidad -->
         <div class="field-group">
-          <label for="liq_vrPagarMensualidad">Vr. A pagar Mensualidad (Fórmula)</label>
-          <input type="text" id="liq_vrPagarMensualidad" class="field-control" readonly value="$ 0" style="font-weight:700; color:#03060C;">
+          <label for="liq_vrPagarMensualidad">Vr. A pagar Mensualidad</label>
+          <input type="text" id="liq_vrPagarMensualidad" class="field-control" readonly tabindex="-1" value="$ 0" style="font-weight:700; color:#03060C;">
         </div>
 
         <!-- 12. Motivación Descuento -->
@@ -2189,7 +2192,7 @@
     <div class="form-grid">
       <!-- 1. Equipo: Lista desplegable equiposac[Equipo] -->
       <div class="field-group">
-        <label for="pag_equipo">Equipo * (Lista desplegable)</label>
+        <label for="pag_equipo">Equipo *</label>
         <select id="pag_equipo" class="field-control" required onchange="App.alCambiarEquipoPago()">
           <option value="">Seleccione equipo...</option>
         </select>
@@ -2197,7 +2200,7 @@
 
       <!-- 2. Deportistas: Lista desplegable dependiente de Equipo -->
       <div class="field-group span-2">
-        <label for="pag_deportistas">Deportistas * (Dependiente de Equipo)</label>
+        <label for="pag_deportistas">Deportistas *</label>
         <select id="pag_deportistas" class="field-control" required onchange="App.alSeleccionarDeportistaPago()">
           <option value="">Seleccione primero un equipo...</option>
         </select>
@@ -2205,20 +2208,20 @@
 
       <!-- 3. NIF Jugador: No editable, relación con Deportistas[NIF Jugador] -->
       <div class="field-group">
-        <label for="pag_nif">NIF Jugador (Fórmula • No editable)</label>
-        <input type="text" id="pag_nif" class="field-control" readonly placeholder="Automático">
+        <label for="pag_nif">NIF Jugador</label>
+        <input type="text" id="pag_nif" class="field-control" readonly tabindex="-1" placeholder="Automático">
       </div>
 
       <!-- 4. Estado: No editable, relación con Deportistas[Estado] -->
       <div class="field-group">
-        <label for="pag_estado">Estado (Fórmula • No editable)</label>
-        <input type="text" id="pag_estado" class="field-control" readonly placeholder="Automático">
+        <label for="pag_estado">Estado</label>
+        <input type="text" id="pag_estado" class="field-control" readonly tabindex="-1" placeholder="Automático">
       </div>
 
       <!-- 5. Cod pago: Autonumérico ascendente RP + AAAA-MM-DD, no editable -->
       <div class="field-group">
-        <label for="pag_codPago">Cod pago (RP + AAAA-MM-DD)</label>
-        <input type="text" id="pag_codPago" class="field-control" readonly placeholder="RP2026-01-01-0001">
+        <label for="pag_codPago">Cod pago</label>
+        <input type="text" id="pag_codPago" class="field-control" readonly tabindex="-1" placeholder="RP2026-01-01-0001">
       </div>
 
       <!-- 6. Fecha de Pago: Predeterminado fecha actual -->
@@ -2245,13 +2248,13 @@
 
       <!-- 9. Descripción: No editable, concatena Cod Equipo + Deportistas + Concepto con espacio -->
       <div class="field-group span-2">
-        <label for="pag_descripcion">Descripción (Cod Equipo + Deportistas + Concepto)</label>
-        <input type="text" id="pag_descripcion" class="field-control" readonly placeholder="Se concatena automáticamente">
+        <label for="pag_descripcion">Descripción</label>
+        <input type="text" id="pag_descripcion" class="field-control" readonly tabindex="-1" placeholder="Se concatena automáticamente">
       </div>
 
       <!-- 10. Valor: Moneda COP entero sin decimales, autocompletable -->
       <div class="field-group">
-        <label for="pag_valor">Valor ($ COP entero sin decimales) *</label>
+        <label for="pag_valor">Valor *</label>
         <input type="text" id="pag_valor" list="datalistValoresPagos" class="field-control" required inputmode="numeric" placeholder="$ 80.000" oninput="App.formatearInputCopEnVivo(this)">
       </div>
 
@@ -2277,7 +2280,7 @@
 
       <!-- 14. Imagen pago: Botón imagen pequeño -> guarda en carpeta Drive "Pagos Soportes Fotos" -->
       <div class="field-group">
-        <label>Imagen pago (Botón imagen • Drive)</label>
+        <label>Imagen pago</label>
         <div style="display:flex; align-items:center; gap:8px;">
           <label class="mini-img-btn" for="pag_imagenFile" title="Subir imagen desde celular o PC a carpeta Pagos Soportes Fotos">
             <span id="pag_miniThumbBox">📷</span>
@@ -2289,7 +2292,7 @@
 
       <!-- 15. Soporte de pago: Enlace copiado de la imagen de pago -->
       <div class="field-group span-2">
-        <label for="pag_soportePago">Soporte de pago (Enlace de Imagen pago)</label>
+        <label for="pag_soportePago">Soporte de pago</label>
         <input type="url" id="pag_soportePago" class="field-control" placeholder="https://drive.google.com/..." oninput="App.actualizarPreviewSoporteLink(this.value)">
       </div>
     </div>
@@ -2314,9 +2317,12 @@
 <div class="ps-card">
   <div class="ps-card-header">
     <h3>📑 Registros en Tabla Pagos (<span id="pag_totalRegistros">0</span>)</h3>
-    <div class="btn-row">
+    <div class="btn-row" style="flex-wrap:wrap;">
+      <button type="button" class="btn btn-warning btn-sm" onclick="App.abrirModalCambioEstadoPagos()">🔄 Cambio de estado</button>
+      <button type="button" class="btn btn-danger btn-sm" onclick="App.abrirModalCobranzaMora()">📲 Cobranza</button>
+      <button type="button" class="btn btn-cyan btn-sm" onclick="App.navegar('tabla_control_pagos')">📊 Tabla de Control de Pagos</button>
       <button type="button" class="btn btn-cyan btn-sm" onclick="App.navegar('movimientos_pagos')">📅 Ver Movimientos y Recibos</button>
-      <input type="search" id="pag_buscadorListado" class="field-control" style="height:32px; width:260px;" placeholder="🔍 Buscar recibo, deportista, NIF, concepto..." oninput="App.renderTablaRegistrosPagos()">
+      <input type="search" id="pag_buscadorListado" class="field-control" style="height:32px; width:240px;" placeholder="🔍 Buscar recibo, deportista, NIF, concepto..." oninput="App.renderTablaRegistrosPagos()">
     </div>
   </div>
   <div class="ps-card-body" style="padding:0;">
@@ -2347,13 +2353,263 @@
   </div>
 </div>
 
-<!-- ==================== TABLA DINÁMICA CONTROL DE PAGO (A..W) + TARJETAS KPIs ==================== -->
+<!-- ==================== HISTORIAL DE PAGO DEL DEPORTISTA ==================== -->
+<div class="ps-card" id="cardHistorialDeportista">
+  <div class="ps-card-header">
+    <h3>🕘 Historial de Pago del Deportista (Seleccionable • Clic en fila para ver detalle)</h3>
+    <div class="btn-row" style="flex-wrap:wrap;">
+      <button type="button" class="btn btn-download-fs btn-sm" onclick="App.descargarHistorialDeportistaPdf()">
+        <span class="fs-dl-svg"></span>
+        <span>Descargar historial de Pago (PDF)</span>
+      </button>
+      <button type="button" class="btn btn-download-fs btn-sm" onclick="App.exportarHistorialDeportistaCsv()">
+        <span class="fs-dl-svg"></span>
+        <span>Descargar Historial CSV</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="ps-card-body">
+    <div class="ps-section-box cyan-tint" style="margin-bottom:14px;">
+      <div class="form-grid">
+        <div class="field-group span-2">
+          <label for="hist_selectorDeportista">⚽ Seleccionar Deportista para Consultar Historial</label>
+          <select id="hist_selectorDeportista" class="field-control" onchange="App.renderHistorialPagosDeportista()">
+            <option value="">Seleccione un deportista...</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label>Total Pagado ($ COP)</label>
+          <input type="text" id="hist_resumenPagado" class="field-control" readonly tabindex="-1" value="$ 0" style="font-weight:800; color:#059669;">
+        </div>
+
+        <div class="field-group">
+          <label>Pendiente / Facturado ($ COP)</label>
+          <input type="text" id="hist_resumenPendiente" class="field-control" readonly tabindex="-1" value="$ 0" style="font-weight:800; color:#DC2626;">
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="max-height:360px;">
+      <table class="ps-table">
+        <thead>
+          <tr>
+            <th>Cod Pago</th>
+            <th>Fecha</th>
+            <th>Origen</th>
+            <th>Concepto</th>
+            <th>Medio de Pago</th>
+            <th>N° Transancción</th>
+            <th>Valor ($ COP)</th>
+            <th>Estado</th>
+            <th>Acciones Individuales</th>
+          </tr>
+        </thead>
+        <tbody id="hist_tablaDeportistaBody">
+          <tr><td colspan="9" style="text-align:center; padding:20px; color:#64748B;">Selecciona un deportista arriba (o haz clic sobre su nombre en la Tabla de Control de Pagos) para consultar su historial completo de pagos.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VENTANA MODAL EN EL CENTRO DE LA PANTALLA: BOTÓN FACTURACIÓN ==================== -->
+<div id="modalVentanaFacturacion" class="modal-overlay">
+  <div class="modal-box" style="max-width:740px;">
+    <div class="ps-card-header">
+      <h3>🧾 Facturación por Equipos (Tabla Deportistas → Facturación y Pagos)</h3>
+      <button type="button" class="icon-btn" onclick="App.cerrarModalVentanaFacturacion()">✕</button>
+    </div>
+
+    <div class="ps-card-body">
+      <input type="hidden" id="fac_hiddenDeportistas" value="">
+      <input type="hidden" id="fac_hiddenNifJugador" value="">
+      <input type="hidden" id="fac_hiddenEstado" value="">
+      <input type="hidden" id="fac_hiddenEstadoPago" value="Facturado">
+
+      <!-- 1. Equipo: Lista de casillas de verificación + botones dinámicos Seleccionar todo / Deseleccionar todo -->
+      <div class="ps-section-box cyan-tint" style="margin-bottom:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <label style="font-weight:800; font-size:13px; display:flex; align-items:center; gap:8px; cursor:pointer; color:#03060C;">
+            <input type="checkbox" id="fac_checkTodosEquipos" checked onchange="App.toggleSeleccionarTodosEquiposFacturacion(this.checked)" style="width:17px; height:17px;">
+            <span>Equipos (<span id="fac_countEquiposSel">0</span> seleccionados • <span id="fac_countDeportistasOcultos">0</span> deportistas elegibles)</span>
+          </label>
+          <div class="btn-row" style="gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-cyan btn-sm" onclick="App.toggleSeleccionarTodosEquiposFacturacion(true)">☑️ Seleccionar todo</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="App.toggleSeleccionarTodosEquiposFacturacion(false)">☐ Deseleccionar todo</button>
+            <input type="search" id="fac_filtroTextoEquipo" class="field-control" style="height:30px; width:180px;" placeholder="🔍 Filtrar equipo..." oninput="App.renderChecklistEquiposFacturacion()">
+          </div>
+        </div>
+
+        <div id="fac_checklistEquipos" class="checklist-box" style="max-height:210px;"></div>
+        <small style="display:block; margin-top:8px; font-size:11.5px; color:#0E7490;">
+          Incluye automáticamente los deportistas de los equipos marcados con estado <strong>Matriculado</strong>, <strong>Lesionado</strong> o <strong>Selección</strong> (con su NIF Jugador, Estado y Estado de Pago = Facturado).
+        </small>
+      </div>
+
+      <!-- 2. Origen y Concepto (dependiente de Origen) -->
+      <div class="form-grid" style="margin-bottom:16px;">
+        <div class="field-group">
+          <label for="fac_origen">Origen *</label>
+          <select id="fac_origen" class="field-control" onchange="App.actualizarConceptosDependientes('fac_origen', 'fac_concepto')">
+            <option value="">Seleccione origen...</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="fac_concepto">Concepto * (Dependiente de Origen)</label>
+          <select id="fac_concepto" class="field-control">
+            <option value="">Seleccione primero origen...</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="fac_valorOpcional">Valor Fijo Opcional ($ COP)</label>
+          <input type="text" id="fac_valorOpcional" class="field-control" inputmode="numeric" placeholder="Vacío = Valor de Liquidación" oninput="App.formatearInputCopEnVivo(this)">
+        </div>
+      </div>
+
+      <div class="btn-row" style="justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <div class="btn-row">
+          <button type="button" class="btn btn-warning btn-sm" onclick="App.abrirModalEditarFacturacion()">✏️ Editar lote</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="App.ejecutarEliminarFacturacion()">🗑️ Eliminar lote</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" onclick="App.cerrarModalVentanaFacturacion()">Cancelar</button>
+          <button type="button" class="btn btn-act-guardar" onclick="App.ejecutarBotonFacturar()">
+            ⚡ Facturar y Pegar en Pagos
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal auxiliar para Editar Facturación en lote -->
+<div id="modalEditarFacturacion" class="modal-overlay">
+  <div class="modal-box">
+    <div class="ps-card-header">
+      <h3>✏️ Editar Facturación Filtrada</h3>
+      <button type="button" class="icon-btn" onclick="App.cerrarModalEditarFacturacion()">✕</button>
+    </div>
+    <div class="ps-card-body">
+      <p style="font-size:12.5px; color:#334155; margin-bottom:14px;">
+        Se actualizarán los registros en <strong>Pagos</strong> que coincidan con los Equipos, Origen y Concepto seleccionados en la ventana Facturación:
+      </p>
+      <div class="form-grid">
+        <div class="field-group">
+          <label for="editFac_estadoPago">Nuevo Estado de Pago</label>
+          <select id="editFac_estadoPago" class="field-control">
+            <option value="">(Sin cambio)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="editFac_valor">Nuevo Valor ($ COP)</label>
+          <input type="text" id="editFac_valor" class="field-control" inputmode="numeric" placeholder="Dejar vacío para no cambiar" oninput="App.formatearInputCopEnVivo(this)">
+        </div>
+        <div class="field-group">
+          <label for="editFac_fecha">Nueva Fecha de Pago</label>
+          <input type="date" id="editFac_fecha" class="field-control">
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:flex-end; margin-top:18px;">
+        <button type="button" class="btn btn-outline" onclick="App.cerrarModalEditarFacturacion()">Cancelar</button>
+        <button type="button" class="btn btn-primary" onclick="App.confirmarEditarFacturacion()">💾 Aplicar Cambios</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Cambio de Estado Masivo (Botón Cambio de estado) -->
+<div id="modalCambioEstadoPagos" class="modal-overlay">
+  <div class="modal-box" style="max-width:560px;">
+    <div class="ps-card-header">
+      <h3>🔄 Cambio de Estado de Pago Masivo</h3>
+      <button type="button" class="icon-btn" onclick="App.cerrarModalCambioEstadoPagos()">✕</button>
+    </div>
+    <div class="ps-card-body">
+      <div class="ps-section-box cyan-tint" style="margin-bottom:14px;">
+        <label style="font-weight:800; font-size:13px; display:block; margin-bottom:8px; color:#03060C;">
+          1. Marca los Estados de Pago actuales que deseas cambiar:
+        </label>
+        <div id="camEst_checklistOrigen" class="checklist-box" style="max-height:170px;"></div>
+        <small style="display:block; margin-top:6px; color:#0E7490;">
+          Registros afectados: <strong id="camEst_countAfectados">0</strong>
+        </small>
+      </div>
+
+      <div class="field-group" style="margin-bottom:16px;">
+        <label for="camEst_nuevoEstado">2. Pasar todos los señalados al Estado de Pago: *</label>
+        <select id="camEst_nuevoEstado" class="field-control"></select>
+      </div>
+
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" onclick="App.cerrarModalCambioEstadoPagos()">Cancelar</button>
+        <button type="button" class="btn btn-act-guardar" onclick="App.confirmarCambioEstadoPagosMasivo()">⚡ Aplicar Cambio de Estado</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Cobranza Mora (Botón Cobranza) -->
+<div id="modalCobranzaMora" class="modal-overlay">
+  <div class="modal-box" style="max-width:780px;">
+    <div class="ps-card-header">
+      <h3>📲 Cobranza a Deportistas en Estado "Mora"</h3>
+      <button type="button" class="icon-btn" onclick="App.cerrarModalCobranzaMora()">✕</button>
+    </div>
+    <div class="ps-card-body">
+      <div class="ps-section-box cyan-tint" style="margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <div>
+          <strong style="font-size:13.5px; color:#03060C;">Deportistas en Mora: <span id="cob_totalDeudores">0</span></strong>
+          <span style="display:block; font-size:12px; color:#DC2626; font-weight:700;">Total Cartera en Mora: <span id="cob_totalValorMora">$ 0</span></span>
+        </div>
+        <button type="button" class="btn btn-act-guardar" onclick="App.ejecutarEnvioCobranzaMora()">
+          📲 Enviar Recordatorios de Cobro
+        </button>
+      </div>
+
+      <div class="table-wrap" style="max-height:340px;">
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th>Deportista</th>
+              <th>Acudiente</th>
+              <th>WhatsApp</th>
+              <th>Valor Mora</th>
+              <th>Acción Directa</th>
+            </tr>
+          </thead>
+          <tbody id="cob_tablaDeudoresBody">
+            <tr><td colspan="5" style="text-align:center; padding:18px;">Cargando deportistas en mora...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+        </section>
+
+        <!-- 2B. TABLA DE CONTROL DE PAGO INDEPENDIENTE (A..W + KPIs) -->
+        <section id="view_tabla_control_pagos" class="module-view">
+          <!-- ==========================================================================
+     View_TablaControlPagos.html — Módulo Independiente: Tabla de Control de Pago
+     (Columnas A..W + Tarjetas KPIs + Descarga Informe PDF a Drive "Informes de Pagos")
+     ========================================================================== -->
 <div class="ps-card">
   <div class="ps-card-header">
-    <h3>📊 Tabla Dinámica Control de Pago (Columnas A–W) y Tarjetas KPIs</h3>
-    <div style="display:flex; align-items:center; gap:8px;">
+    <h3>📊 Tabla de Control de Pago (Columnas A–W) y Tarjetas KPIs</h3>
+    <div class="btn-row" style="align-items:center; flex-wrap:wrap;">
       <label style="font-size:12px; color:#ECFEFF;">Año Control:</label>
       <input type="number" id="piv_anio" class="field-control" style="width:92px; height:32px;" min="2020" max="2035" onchange="App.solicitarFiltroTablaDinamica()">
+      <button type="button" class="btn btn-download-fs btn-sm" onclick="App.descargarInformeTablaControlPdf()">
+        <span class="fs-dl-svg"></span>
+        <span>Descargar Informe</span>
+      </button>
     </div>
   </div>
 
@@ -2482,7 +2738,7 @@
           </tr>
         </thead>
         <tbody id="tablaDinamicaControlBody">
-          <tr><td colspan="23" style="text-align:center; padding:22px;">Cargando Tabla Dinámica Control de Pagos...</td></tr>
+          <tr><td colspan="23" style="text-align:center; padding:22px;">Cargando Tabla de Control de Pago...</td></tr>
         </tbody>
       </table>
     </div>
@@ -2493,170 +2749,6 @@
       <span><i class="legend-dot locked"></i> Casilla bloqueada: <strong>Mes previo a Fecha de Ingreso</strong></span>
     </div>
   </div>
-</div>
-
-<!-- ==================== HISTORIAL DE PAGO DEL DEPORTISTA ==================== -->
-<div class="ps-card" id="cardHistorialDeportista">
-  <div class="ps-card-header">
-    <h3>🕘 Historial de Pago del Deportista (Seleccionable • Clic en fila para ver detalle)</h3>
-    <div class="btn-row">
-      <button type="button" class="btn btn-download-fs btn-sm" onclick="App.exportarHistorialDeportistaCsv()">
-        <span class="fs-dl-svg"></span>
-        <span>Descargar Historial CSV</span>
-      </button>
-    </div>
-  </div>
-
-  <div class="ps-card-body">
-    <div class="ps-section-box cyan-tint" style="margin-bottom:14px;">
-      <div class="form-grid">
-        <div class="field-group span-2">
-          <label for="hist_selectorDeportista">⚽ Seleccionar Deportista para Consultar Historial</label>
-          <select id="hist_selectorDeportista" class="field-control" onchange="App.renderHistorialPagosDeportista()">
-            <option value="">Seleccione un deportista...</option>
-          </select>
-        </div>
-
-        <div class="field-group">
-          <label>Total Pagado ($ COP)</label>
-          <input type="text" id="hist_resumenPagado" class="field-control" readonly value="$ 0" style="font-weight:800; color:#059669;">
-        </div>
-
-        <div class="field-group">
-          <label>Pendiente / Facturado ($ COP)</label>
-          <input type="text" id="hist_resumenPendiente" class="field-control" readonly value="$ 0" style="font-weight:800; color:#DC2626;">
-        </div>
-      </div>
-    </div>
-
-    <div class="table-wrap" style="max-height:360px;">
-      <table class="ps-table">
-        <thead>
-          <tr>
-            <th>Cod Pago</th>
-            <th>Fecha</th>
-            <th>Origen</th>
-            <th>Concepto</th>
-            <th>Medio de Pago</th>
-            <th>N° Transancción</th>
-            <th>Valor ($ COP)</th>
-            <th>Estado</th>
-            <th>Acciones Individuales</th>
-          </tr>
-        </thead>
-        <tbody id="hist_tablaDeportistaBody">
-          <tr><td colspan="9" style="text-align:center; padding:20px; color:#64748B;">Selecciona un deportista arriba (o haz clic sobre su nombre en la Tabla Dinámica) para consultar su historial completo de pagos.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== VENTANA MODAL EN EL CENTRO DE LA PANTALLA: BOTÓN FACTURACIÓN ==================== -->
-<div id="modalVentanaFacturacion" class="modal-overlay">
-  <div class="modal-box" style="max-width:720px;">
-    <div class="ps-card-header">
-      <h3>🧾 Facturación por Equipos (Tabla Deportistas → Facturación y Pagos)</h3>
-      <button type="button" class="icon-btn" onclick="App.cerrarModalVentanaFacturacion()">✕</button>
-    </div>
-
-    <div class="ps-card-body">
-      <!-- Campos ocultos sincronizados con los nombres del formulario Facturación y Pagos:
-           Deportistas (Matriculado, Lesionado, Selección), NIF Jugador, Estado y Estado de Pago = "Facturado" -->
-      <input type="hidden" id="fac_hiddenDeportistas" value="">
-      <input type="hidden" id="fac_hiddenNifJugador" value="">
-      <input type="hidden" id="fac_hiddenEstado" value="">
-      <input type="hidden" id="fac_hiddenEstadoPago" value="Facturado">
-
-      <!-- 1. Equipo: Lista de casillas de verificación de los equipos + Seleccionar todos -->
-      <div class="ps-section-box cyan-tint" style="margin-bottom:14px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <label style="font-weight:800; font-size:13px; display:flex; align-items:center; gap:8px; cursor:pointer; color:#03060C;">
-            <input type="checkbox" id="fac_checkTodosEquipos" checked onchange="App.toggleSeleccionarTodosEquiposFacturacion(this.checked)" style="width:17px; height:17px;">
-            <span>Seleccionar todos los Equipos (<span id="fac_countEquiposSel">0</span> equipos • <span id="fac_countDeportistasOcultos">0</span> deportistas elegibles)</span>
-          </label>
-          <input type="search" id="fac_filtroTextoEquipo" class="field-control" style="height:30px; width:210px;" placeholder="🔍 Filtrar equipo..." oninput="App.renderChecklistEquiposFacturacion()">
-        </div>
-
-        <div id="fac_checklistEquipos" class="checklist-box" style="max-height:210px;"></div>
-        <small style="display:block; margin-top:8px; font-size:11.5px; color:#0E7490;">
-          Incluye automáticamente los deportistas de los equipos marcados con estado <strong>Matriculado</strong>, <strong>Lesionado</strong> o <strong>Selección</strong> (con su NIF Jugador, Estado y Estado de Pago = Facturado).
-        </small>
-      </div>
-
-      <!-- 2. Origen y Concepto (dependiente de Origen) -->
-      <div class="form-grid" style="margin-bottom:16px;">
-        <div class="field-group">
-          <label for="fac_origen">Origen *</label>
-          <select id="fac_origen" class="field-control" onchange="App.actualizarConceptosDependientes('fac_origen', 'fac_concepto')">
-            <option value="">Seleccione origen...</option>
-          </select>
-        </div>
-
-        <div class="field-group">
-          <label for="fac_concepto">Concepto * (Dependiente de Origen)</label>
-          <select id="fac_concepto" class="field-control">
-            <option value="">Seleccione primero origen...</option>
-          </select>
-        </div>
-
-        <div class="field-group">
-          <label for="fac_valorOpcional">Valor Fijo Opcional ($ COP)</label>
-          <input type="text" id="fac_valorOpcional" class="field-control" inputmode="numeric" placeholder="Vacío = Valor de Liquidación" oninput="App.formatearInputCopEnVivo(this)">
-        </div>
-      </div>
-
-      <div class="btn-row" style="justify-content:space-between; flex-wrap:wrap; gap:8px;">
-        <div class="btn-row">
-          <button type="button" class="btn btn-warning btn-sm" onclick="App.abrirModalEditarFacturacion()">✏️ Editar lote</button>
-          <button type="button" class="btn btn-danger btn-sm" onclick="App.ejecutarEliminarFacturacion()">🗑️ Eliminar lote</button>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-outline" onclick="App.cerrarModalVentanaFacturacion()">Cancelar</button>
-          <button type="button" class="btn btn-act-guardar" onclick="App.ejecutarBotonFacturar()">
-            ⚡ Facturar y Pegar en Pagos
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Modal auxiliar para Editar Facturación en lote -->
-<div id="modalEditarFacturacion" class="modal-overlay">
-  <div class="modal-box">
-    <div class="ps-card-header">
-      <h3>✏️ Editar Facturación Filtrada</h3>
-      <button type="button" class="icon-btn" onclick="App.cerrarModalEditarFacturacion()">✕</button>
-    </div>
-    <div class="ps-card-body">
-      <p style="font-size:12.5px; color:#334155; margin-bottom:14px;">
-        Se actualizarán los registros en <strong>Pagos</strong> que coincidan con los Equipos, Origen y Concepto seleccionados en la ventana Facturación:
-      </p>
-      <div class="form-grid">
-        <div class="field-group">
-          <label for="editFac_estadoPago">Nuevo Estado de Pago</label>
-          <select id="editFac_estadoPago" class="field-control">
-            <option value="">(Sin cambio)</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label for="editFac_valor">Nuevo Valor ($ COP)</label>
-          <input type="text" id="editFac_valor" class="field-control" inputmode="numeric" placeholder="Dejar vacío para no cambiar" oninput="App.formatearInputCopEnVivo(this)">
-        </div>
-        <div class="field-group">
-          <label for="editFac_fecha">Nueva Fecha de Pago</label>
-          <input type="date" id="editFac_fecha" class="field-control">
-        </div>
-      </div>
-      <div class="btn-row" style="justify-content:flex-end; margin-top:18px;">
-        <button type="button" class="btn btn-outline" onclick="App.cerrarModalEditarFacturacion()">Cancelar</button>
-        <button type="button" class="btn btn-primary" onclick="App.confirmarEditarFacturacion()">💾 Aplicar Cambios</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 </div>
 
         </section>
@@ -2671,9 +2763,16 @@
 <div class="ps-card">
   <div class="ps-card-header">
     <h3>📅 Movimientos de Pagos por Periodos de Tiempo y Recibos PDF</h3>
-    <div class="btn-row">
+    <div class="btn-row" style="flex-wrap:wrap;">
       <button type="button" class="btn btn-cyan btn-sm" onclick="App.generarRecibosPdfFaltantesPeriodo()">
         📄 Generar Recibos PDF Faltantes (Pagados)
+      </button>
+      <button type="button" class="btn btn-download-fs btn-sm" onclick="App.descargarInformeMovimientosPdf(false)">
+        <span class="fs-dl-svg"></span>
+        <span>Descargar Informe</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="App.descargarInformeMovimientosPdf(true)">
+        ☁️ Subir a Drive
       </button>
       <button type="button" class="btn btn-download-fs btn-sm" onclick="App.exportarMovimientosPeriodoCsv()">
         <span class="fs-dl-svg"></span>
@@ -2878,7 +2977,17 @@
 <div class="ps-card">
   <div class="ps-card-header">
     <h3>📊 Filtros — Dashboard Gestión Deportistas</h3>
-    <button type="button" class="btn btn-outline btn-sm" onclick="App.limpiarFiltrosDashDeportistas()">Restablecer</button>
+    <div class="btn-row" style="flex-wrap:wrap;">
+      <button type="button" class="btn btn-download-fs btn-sm" onclick="App.descargarJugadoresPdf()">
+        <span class="fs-dl-svg"></span>
+        <span>Descargar Jugadores (PDF)</span>
+      </button>
+      <button type="button" class="btn btn-download-fs btn-sm" onclick="App.exportarJugadoresCsv()">
+        <span class="fs-dl-svg"></span>
+        <span>Descargar Jugadores (CSV)</span>
+      </button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="App.limpiarFiltrosDashDeportistas()">Restablecer</button>
+    </div>
   </div>
 
   <div class="ps-card-body">
@@ -3558,6 +3667,36 @@
       return s;
     }
 
+    function descargarPdfDesdeBase64(base64Data, filename) {
+      if (!base64Data) return;
+      const binStr = atob(base64Data);
+      const bytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename || 'informe_paysoccer.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+    }
+
+    function actualizarBanderaWhatsapp(prefijo) {
+      const flagEl = document.getElementById('jug_whatsappFlag');
+      if (!flagEl) return;
+      const d = String(prefijo || '').replace(/\D/g, '');
+      const mapaBanderas = {
+        '57': '🇨🇴', '1': '🇺🇸', '34': '🇪🇸', '52': '🇲🇽',
+        '54': '🇦🇷', '55': '🇧🇷', '56': '🇨🇱', '51': '🇵🇪',
+        '593': '🇪🇨', '58': '🇻🇪', '507': '🇵🇦', '591': '🇧🇴',
+        '595': '🇵🇾', '598': '🇺🇾', '506': '🇨🇷', '44': '🇬🇧',
+        '33': '🇫🇷', '49': '🇩🇪', '39': '🇮🇹'
+      };
+      flagEl.textContent = mapaBanderas[d] || '🌐';
+    }
+
     /**
      * Detecta la plataforma exacta del usuario para compatibilidad y registro en Auditoría.
      */
@@ -3830,6 +3969,7 @@
         jugadores_ficha: '⚽ Formulario: Gestión Deportistas',
         liquidacion: '📋 Formulario: Liquidación',
         pagos: '💳 Formulario: Facturación y Pagos',
+        tabla_control_pagos: '📊 Tabla de Control de Pago (A–W) y KPIs',
         movimientos_pagos: '📅 Movimientos de Pagos por Periodos y Recibos PDF',
         dash_deportistas: '📊 Dashboard Gestión Deportistas',
         dash_liquidaciones: '💵 Dashboard Liquidaciones',
@@ -3866,6 +4006,8 @@
         if (res && res.ok) renderHome(res.home);
       } else if (modulo === 'jugadores') {
         await abrirSubpestanaJugadores(state.subpestanaJugadores || 'ficha');
+      } else if (modulo === 'tabla_control_pagos') {
+        await cargarModuloPagos();
       } else if (modulo === 'movimientos_pagos') {
         if (!state.jugadores.length) {
           const jRes = await rpc('apiObtenerJugadores');
@@ -3988,17 +4130,20 @@
       const sel = document.getElementById(selectId);
       if (!sel) return;
       const valorPrevio = sel.value;
+      const ordenados = (items || []).slice().sort(function(a, b) {
+        return String(a || '').localeCompare(String(b || ''), 'es', { sensitivity: 'base', numeric: true });
+      });
       let html = '';
       if (placeholder !== null && placeholder !== undefined) {
         html += '<option value="">' + escapeHtml(placeholder) + '</option>';
       }
-      (items || []).forEach(function(item) {
+      ordenados.forEach(function(item) {
         html += '<option value="' + escapeHtml(item) + '">' + escapeHtml(item) + '</option>';
       });
       sel.innerHTML = html;
-      if (valorPrevio && items.indexOf(valorPrevio) !== -1) {
+      if (valorPrevio && ordenados.indexOf(valorPrevio) !== -1) {
         sel.value = valorPrevio;
-      } else if (defaultValue && items.indexOf(defaultValue) !== -1) {
+      } else if (defaultValue && ordenados.indexOf(defaultValue) !== -1) {
         sel.value = defaultValue;
       }
     }
@@ -4203,6 +4348,7 @@
       document.getElementById('jug_fechaIngreso').value = hoyIsoLocal();
       document.getElementById('jug_genero').value = 'Masculino';
       document.getElementById('jug_whatsappPrefijo').value = '+57';
+      actualizarBanderaWhatsapp('+57');
       document.getElementById('jug_avatarPreview').innerHTML = '👤';
       document.getElementById('jug_tiempoPermanencia').value = '0 meses';
       const fotoStatus = document.getElementById('jug_fotoStatus');
@@ -4493,6 +4639,7 @@
       document.getElementById('jug_estado').value = j.estado || '';
       document.getElementById('jug_acudiente').value = j.acudiente || '';
       document.getElementById('jug_whatsappPrefijo').value = j.whatsappPrefijo || '+57';
+      actualizarBanderaWhatsapp(j.whatsappPrefijo || '+57');
       document.getElementById('jug_whatsappNumero').value = j.whatsappNumero || '';
       document.getElementById('jug_correo').value = j.correo || '';
       document.getElementById('jug_entrenador').value = j.entrenador || '';
@@ -4970,7 +5117,9 @@
         });
       }
 
-      const listaEquipos = ((state.catalogos && state.catalogos.equipos) || []).map(function(e) { return e.equipo; });
+      const listaEquipos = ((state.catalogos && state.catalogos.equipos) || []).map(function(e) { return e.equipo; }).sort(function(a, b) {
+        return String(a || '').localeCompare(String(b || ''), 'es', { sensitivity: 'base', numeric: true });
+      });
       const equiposFiltrados = listaEquipos.filter(function(eq) {
         if (!texto) return true;
         return normalizarTexto(eq).indexOf(texto) !== -1;
@@ -5003,6 +5152,8 @@
     }
 
     function toggleSeleccionarTodosEquiposFacturacion(checked) {
+      const chkAll = document.getElementById('fac_checkTodosEquipos');
+      if (chkAll) chkAll.checked = !!checked;
       document.querySelectorAll('.fac-eq-check').forEach(function(ch) {
         ch.checked = !!checked;
       });
@@ -5547,6 +5698,136 @@
       }
     }
 
+    // --- Botón Cambio de Estado Masivo (Registros en Tabla Pagos) ---
+    function abrirModalCambioEstadoPagos() {
+      const estados = ((state.catalogos && state.catalogos.estadosPago) || []).slice().sort(function(a, b) {
+        return String(a).localeCompare(String(b), 'es', { sensitivity: 'base' });
+      });
+      const cont = document.getElementById('camEst_checklistOrigen');
+      if (cont) {
+        cont.innerHTML = estados.map(function(est) {
+          const cnt = (state.pagos || []).filter(function(p) { return normalizarTexto(p.estadoPago) === normalizarTexto(est); }).length;
+          return '<label class="check-item">' +
+            '<input type="checkbox" class="camest-chk" value="' + escapeHtml(est) + '" onchange="App.actualizarConteoCambioEstado()">' +
+            '<span>' + escapeHtml(est) + ' <small style="color:#0E7490;">(' + cnt + ')</small></span>' +
+            '</label>';
+        }).join('');
+      }
+      poblarSelect('camEst_nuevoEstado', estados, 'Seleccione nuevo estado...');
+      actualizarConteoCambioEstado();
+      document.getElementById('modalCambioEstadoPagos').classList.add('open');
+    }
+
+    function cerrarModalCambioEstadoPagos() {
+      document.getElementById('modalCambioEstadoPagos').classList.remove('open');
+    }
+
+    function actualizarConteoCambioEstado() {
+      const marcados = [];
+      document.querySelectorAll('.camest-chk:checked').forEach(function(c) { marcados.push(normalizarTexto(c.value)); });
+      const total = (state.pagos || []).filter(function(p) {
+        return marcados.indexOf(normalizarTexto(p.estadoPago)) !== -1;
+      }).length;
+      const el = document.getElementById('camEst_countAfectados');
+      if (el) el.textContent = total;
+    }
+
+    async function confirmarCambioEstadoPagosMasivo() {
+      const estadosFiltro = [];
+      document.querySelectorAll('.camest-chk:checked').forEach(function(c) { estadosFiltro.push(c.value); });
+      const nuevoEstado = document.getElementById('camEst_nuevoEstado').value;
+      if (!estadosFiltro.length) {
+        toast('Marca al menos un Estado de Pago en la lista.', true);
+        return;
+      }
+      if (!nuevoEstado) {
+        toast('Selecciona el Estado de Pago al cual deseas pasar los registros.', true);
+        return;
+      }
+      cerrarModalCambioEstadoPagos();
+      mostrarOverlayEnProceso('Actualizando Estado de Pago en todos los registros señalados...');
+      try {
+        const res = await rpc('apiCambiarEstadoPagosMasivo', {
+          estadosFiltro: estadosFiltro,
+          nuevoEstado: nuevoEstado,
+          filtrosTabla: leerFiltrosTablaDinamicaUI()
+        });
+        if (res && res.ok) {
+          aplicarRespuestaModuloPagos(res);
+          mostrarOverlayGuardadoCorrectamente(res.detalle || res.mensaje);
+        } else {
+          ocultarOverlayEstado();
+          toast((res && res.mensaje) || 'No se pudo cambiar el estado.', true);
+        }
+      } catch (e) {
+        ocultarOverlayEstado();
+      }
+    }
+
+    // --- Botón Cobranza Mora (Registros en Tabla Pagos) ---
+    async function abrirModalCobranzaMora() {
+      const res = await rpc('apiObtenerCobranzaMora');
+      if (!res || !res.ok) return;
+      state.deudoresMora = res.deudores || [];
+      document.getElementById('cob_totalDeudores').textContent = res.totalDeportistasMora || 0;
+      document.getElementById('cob_totalValorMora').textContent = formatCop(res.totalCarteraMora || 0);
+
+      const tbody = document.getElementById('cob_tablaDeudoresBody');
+      if (!state.deudoresMora.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:18px;">🎉 ¡No hay deportistas en estado "Mora"!</td></tr>';
+      } else {
+        tbody.innerHTML = state.deudoresMora.map(function(d) {
+          const btnWa = d.whatsappUrl
+            ? '<a class="btn btn-act-guardar btn-sm" href="' + escapeHtml(d.whatsappUrl) + '" target="_blank" rel="noopener">📲 WhatsApp</a>'
+            : '<span style="color:#94A3B8;">Sin WhatsApp</span>';
+          return '<tr>' +
+            '<td><strong>' + escapeHtml(d.deportistas) + '</strong><br><small style="color:#64748B;">' + escapeHtml(d.equipo) + '</small></td>' +
+            '<td>' + escapeHtml(d.acudiente) + '</td>' +
+            '<td>' + escapeHtml(d.whatsapp || '—') + '</td>' +
+            '<td style="font-weight:800; color:#DC2626;">' + escapeHtml(d.totalMoraCop) + '</td>' +
+            '<td>' + btnWa + '</td>' +
+            '</tr>';
+        }).join('');
+      }
+      document.getElementById('modalCobranzaMora').classList.add('open');
+    }
+
+    function cerrarModalCobranzaMora() {
+      document.getElementById('modalCobranzaMora').classList.remove('open');
+    }
+
+    async function ejecutarEnvioCobranzaMora() {
+      const lista = state.deudoresMora || [];
+      if (!lista.length) {
+        toast('No hay deportistas en estado Mora para cobrar.', true);
+        return;
+      }
+      // Abrir enlaces de WhatsApp disponibles (respetando bloqueo de popups en el primero y registrando envío)
+      const conWa = lista.filter(function(d) { return !!d.whatsappUrl; });
+      if (conWa.length > 0) {
+        window.open(conWa[0].whatsappUrl, '_blank', 'noopener');
+      }
+      const res = await rpc('apiRegistrarCobranzaEfectuada', lista.length, 'Recordatorios de cobro generados para ' + lista.length + ' deportista(s) en Mora.');
+      cerrarModalCobranzaMora();
+      mostrarOverlayGuardadoCorrectamente((res && res.mensaje) || 'Se efectuado los respectivos recordatorios de cobros');
+    }
+
+    async function descargarInformeTablaControlPdf() {
+      mostrarOverlayEnProceso('Generando Informe PDF y guardando en carpeta Drive "Informes de Pagos"...');
+      try {
+        const res = await rpc('apiGenerarInformeTablaControlPdf', leerFiltrosTablaDinamicaUI());
+        ocultarOverlayEstado();
+        if (res && res.ok) {
+          if (res.pdfBase64) descargarPdfDesdeBase64(res.pdfBase64, res.nombrePdf);
+          toast(res.mensaje);
+        } else {
+          toast((res && res.mensaje) || 'No se pudo generar el informe.', true);
+        }
+      } catch (e) {
+        ocultarOverlayEstado();
+      }
+    }
+
     // --- Sección 3: Tabla Dinámica Control de Pagos (A..W) y KPIs ---
     function leerFiltrosTablaDinamicaUI() {
       return {
@@ -5876,6 +6157,28 @@
       descargarCsvCliente('historial_pagos_' + safeName + '.csv', headers, rows, 'Historial Deportista');
     }
 
+    async function descargarHistorialDeportistaPdf() {
+      const sel = document.getElementById('hist_selectorDeportista');
+      const dep = sel ? sel.value : '';
+      if (!dep) {
+        toast('Selecciona primero un deportista en el Historial de Pagos.', true);
+        return;
+      }
+      mostrarOverlayEnProceso('Generando Historial de Pago en PDF...');
+      try {
+        const res = await rpc('apiGenerarHistorialDeportistaPdf', dep);
+        ocultarOverlayEstado();
+        if (res && res.ok && res.pdfBase64) {
+          descargarPdfDesdeBase64(res.pdfBase64, res.nombrePdf);
+          toast(res.mensaje);
+        } else {
+          toast((res && res.mensaje) || 'No se pudo generar el PDF.', true);
+        }
+      } catch (e) {
+        ocultarOverlayEstado();
+      }
+    }
+
     // ==================== 5. DASHBOARD GESTIÓN DEPORTISTAS ====================
     function cargarDashboardDeportistasDebounce() {
       clearTimeout(state.timers.dd);
@@ -5904,6 +6207,7 @@
 
       const res = await rpc('apiObtenerDashboardDeportistas', filtros);
       if (!res || !res.ok) return;
+      state.dashDeportistasActual = res;
 
       // Actualizar opciones de filtros preservando selección
       if (res.opcionesFiltros) {
@@ -5958,6 +6262,44 @@
           }
         }
       });
+    }
+
+    async function descargarJugadoresPdf() {
+      const filtros = {
+        equipo: document.getElementById('dd_equipo').value,
+        estadoEquipo: document.getElementById('dd_estadoEquipo').value,
+        deportistas: document.getElementById('dd_deportista').value.trim(),
+        estado: document.getElementById('dd_estado').value,
+        rangoIngreso: document.getElementById('dd_rangoIngreso').value,
+        rangoTerminacion: document.getElementById('dd_rangoTerminacion').value
+      };
+      mostrarOverlayEnProceso('Generando Informe Ejecutivo de Jugadores en PDF...');
+      try {
+        const res = await rpc('apiGenerarInformeJugadoresPdf', filtros);
+        ocultarOverlayEstado();
+        if (res && res.ok && res.pdfBase64) {
+          descargarPdfDesdeBase64(res.pdfBase64, res.nombrePdf);
+          toast(res.mensaje);
+        } else {
+          toast((res && res.mensaje) || 'No se pudo generar el PDF.', true);
+        }
+      } catch (e) {
+        ocultarOverlayEstado();
+      }
+    }
+
+    function exportarJugadoresCsv() {
+      const d = state.dashDeportistasActual;
+      const lista = (d && d.tabla) || [];
+      if (!lista.length) {
+        toast('No hay deportistas en el filtro actual para exportar.', true);
+        return;
+      }
+      const headers = ['Equipo', 'Deportistas', 'Estado', 'Edad'];
+      const rows = lista.map(function(j) {
+        return [j.equipo, j.deportistas, j.estado, j.edad];
+      });
+      descargarCsvCliente('informe_ejecutivo_jugadores.csv', headers, rows, 'Dashboard Gestión Deportistas');
     }
 
     // ==================== 6. DASHBOARD LIQUIDACIONES ====================
@@ -6387,6 +6729,26 @@
           mostrarOverlayGuardadoCorrectamente(res.mensaje);
         } else {
           ocultarOverlayEstado();
+        }
+      } catch (e) {
+        ocultarOverlayEstado();
+      }
+    }
+
+    async function descargarInformeMovimientosPdf(subirADrive) {
+      mostrarOverlayEnProceso(subirADrive
+        ? 'Generando Informe de Flujos de Pagos y subiendo a Drive...'
+        : 'Generando Informe Ejecutivo de Movimientos en PDF...');
+      try {
+        const res = await rpc('apiGenerarInformeMovimientosPdf', leerFiltrosMovimientosUI(), !!subirADrive);
+        ocultarOverlayEstado();
+        if (res && res.ok) {
+          if (!subirADrive && res.pdfBase64) {
+            descargarPdfDesdeBase64(res.pdfBase64, res.nombrePdf);
+          }
+          toast(res.mensaje);
+        } else {
+          toast((res && res.mensaje) || 'No se pudo generar el informe.', true);
         }
       } catch (e) {
         ocultarOverlayEstado();
@@ -6825,6 +7187,9 @@
       try { sessionStorage.removeItem('paysoccer_user'); } catch (_) {}
       aplicarLogoAplicacionEnEncabezados();
       renderIconosDescargaFinanzasFutbol();
+      document.querySelectorAll('input[readonly], textarea[readonly]').forEach(function(el) {
+        el.setAttribute('tabindex', '-1');
+      });
     });
 
     return {
@@ -6838,6 +7203,7 @@
       recargarModuloActual: recargarModuloActual,
       formatearInputCopEnVivo: formatearInputCopEnVivo,
       actualizarConceptosDependientes: actualizarConceptosDependientes,
+      actualizarBanderaWhatsapp: actualizarBanderaWhatsapp,
       filtrarYCargarDesdeBarraJugador: filtrarYCargarDesdeBarraJugador,
       limpiarFormularioJugador: limpiarFormularioJugador,
       accionBotonNuevoJugador: accionBotonNuevoJugador,
@@ -6895,6 +7261,14 @@
       renderTablaRegistrosPagos: renderTablaRegistrosPagos,
       editarPagoIndividual: editarPagoIndividual,
       eliminarPagoIndividual: eliminarPagoIndividual,
+      abrirModalCambioEstadoPagos: abrirModalCambioEstadoPagos,
+      cerrarModalCambioEstadoPagos: cerrarModalCambioEstadoPagos,
+      actualizarConteoCambioEstado: actualizarConteoCambioEstado,
+      confirmarCambioEstadoPagosMasivo: confirmarCambioEstadoPagosMasivo,
+      abrirModalCobranzaMora: abrirModalCobranzaMora,
+      cerrarModalCobranzaMora: cerrarModalCobranzaMora,
+      ejecutarEnvioCobranzaMora: ejecutarEnvioCobranzaMora,
+      descargarInformeTablaControlPdf: descargarInformeTablaControlPdf,
       solicitarFiltroTablaDinamica: solicitarFiltroTablaDinamica,
       solicitarFiltroTablaDinamicaDebounce: solicitarFiltroTablaDinamicaDebounce,
       limpiarFiltrosTablaDinamica: limpiarFiltrosTablaDinamica,
@@ -6904,6 +7278,7 @@
       abrirDetalleMovimientoHistorial: abrirDetalleMovimientoHistorial,
       cerrarDetalleHistorialModal: cerrarDetalleHistorialModal,
       exportarHistorialDeportistaCsv: exportarHistorialDeportistaCsv,
+      descargarHistorialDeportistaPdf: descargarHistorialDeportistaPdf,
       alCambiarSelectorPeriodoMovimientos: alCambiarSelectorPeriodoMovimientos,
       alCambiarOrigenFiltroMovimientos: alCambiarOrigenFiltroMovimientos,
       cargarMovimientosPagosPeriodo: cargarMovimientosPagosPeriodo,
@@ -6915,10 +7290,13 @@
       cerrarModalReciboPdf: cerrarModalReciboPdf,
       imprimirReciboActual: imprimirReciboActual,
       generarRecibosPdfFaltantesPeriodo: generarRecibosPdfFaltantesPeriodo,
+      descargarInformeMovimientosPdf: descargarInformeMovimientosPdf,
       exportarMovimientosPeriodoCsv: exportarMovimientosPeriodoCsv,
       cargarDashboardDeportistas: cargarDashboardDeportistas,
       cargarDashboardDeportistasDebounce: cargarDashboardDeportistasDebounce,
       limpiarFiltrosDashDeportistas: limpiarFiltrosDashDeportistas,
+      descargarJugadoresPdf: descargarJugadoresPdf,
+      exportarJugadoresCsv: exportarJugadoresCsv,
       cargarDashboardLiquidaciones: cargarDashboardLiquidaciones,
       cargarDashboardLiquidacionesDebounce: cargarDashboardLiquidacionesDebounce,
       limpiarFiltrosDashLiquidaciones: limpiarFiltrosDashLiquidaciones,
