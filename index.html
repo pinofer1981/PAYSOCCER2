@@ -1826,8 +1826,8 @@
 
           <!-- Col R: Deportistas -->
           <div class="field-group span-2">
-            <label for="jug_deportistas">Deportistas (Fórmula Nombre Completo)</label>
-            <input type="text" id="jug_deportistas" class="field-control" readonly tabindex="-1" placeholder="Se concatena automáticamente: Nombre + Apellidos">
+            <label for="jug_deportistas"><strong>Deportistas</strong> (Nombre Propio)</label>
+            <input type="text" id="jug_deportistas" class="field-control" readonly tabindex="-1" style="font-weight:800; color:#03060C;" placeholder="Se concatena automáticamente: Nombre + Apellidos">
           </div>
         </div>
       </div>
@@ -2442,10 +2442,22 @@
           </div>
         </div>
 
-        <div id="fac_checklistEquipos" class="checklist-box" style="max-height:210px;"></div>
-        <small style="display:block; margin-top:8px; font-size:11.5px; color:#0E7490;">
-          Incluye automáticamente los deportistas de los equipos marcados con estado <strong>Matriculado</strong>, <strong>Lesionado</strong> o <strong>Selección</strong> (con su NIF Jugador, Estado y Estado de Pago = Facturado).
+        <div id="fac_checklistEquipos" class="checklist-box" style="max-height:165px;"></div>
+        <small style="display:block; margin-top:6px; font-size:11.5px; color:#0E7490;">
+          Incluye automáticamente los deportistas con estado <strong>Matriculado</strong>, <strong>Lesionado</strong> o <strong>Selección</strong>.
         </small>
+      </div>
+
+      <!-- 1B. Deportistas pertenecientes a los Equipos seleccionados (Seleccionables individualmente) -->
+      <div class="ps-section-box" style="margin-bottom:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <strong style="font-size:12.5px; color:#03060C;">⚽ Deportistas de los Equipos Seleccionados (<span id="fac_countDeportistasMarcados">0</span> marcados)</strong>
+          <div class="btn-row" style="gap:6px;">
+            <button type="button" class="btn btn-cyan btn-sm" onclick="App.toggleTodosDeportistasFacturacion(true)">☑️ Todos</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="App.toggleTodosDeportistasFacturacion(false)">☐ Ninguno</button>
+          </div>
+        </div>
+        <div id="fac_checklistDeportistas" class="checklist-box" style="max-height:150px;"></div>
       </div>
 
       <!-- 2. Origen y Concepto (dependiente de Origen) -->
@@ -2466,7 +2478,7 @@
 
         <div class="field-group">
           <label for="fac_valorOpcional">Valor Fijo Opcional ($ COP)</label>
-          <input type="text" id="fac_valorOpcional" class="field-control" inputmode="numeric" placeholder="Vacío = Valor de Liquidación" oninput="App.formatearInputCopEnVivo(this)">
+          <input type="text" id="fac_valorOpcional" class="field-control" inputmode="numeric" placeholder="Vacío = Liquidación (resta descuentos)" oninput="App.formatearInputCopEnVivo(this)">
         </div>
       </div>
 
@@ -4351,6 +4363,7 @@
       actualizarBanderaWhatsapp('+57');
       document.getElementById('jug_avatarPreview').innerHTML = '👤';
       document.getElementById('jug_tiempoPermanencia').value = '0 meses';
+      aplicarEstiloEstadoEquipoJugador('', '');
       const fotoStatus = document.getElementById('jug_fotoStatus');
       if (fotoStatus) fotoStatus.textContent = 'Se guarda automáticamente en carpeta Drive "fotos jugadores".';
       if (state.catalogos && state.catalogos.estadosJugador && state.catalogos.estadosJugador.indexOf('Matriculado') !== -1) {
@@ -4412,6 +4425,39 @@
       document.getElementById('jug_deportistas').value = full;
     }
 
+    function aplicarEstiloEstadoEquipoJugador(cuposRaw, textoFallback) {
+      const el = document.getElementById('jug_estadoEquipo');
+      if (!el) return;
+      if (cuposRaw === undefined || cuposRaw === null || cuposRaw === '') {
+        el.value = textoFallback || '';
+        el.style.backgroundColor = '';
+        el.style.color = '';
+        el.style.fontWeight = '';
+        return;
+      }
+      const n = Number(cuposRaw);
+      if (isNaN(n)) {
+        el.value = textoFallback || '';
+        return;
+      }
+      if (n <= 0) {
+        el.value = 'Cupos Agotados';
+        el.style.backgroundColor = 'rgba(239, 68, 68, 0.30)';
+        el.style.color = 'rgba(185, 28, 28, 0.90)';
+        el.style.fontWeight = '800';
+      } else if (n === 1 || n === 2) {
+        el.value = 'Por Agotar';
+        el.style.backgroundColor = 'rgba(249, 115, 22, 0.30)';
+        el.style.color = 'rgba(194, 65, 12, 0.90)';
+        el.style.fontWeight = '800';
+      } else {
+        el.value = 'Cupos Disponibles';
+        el.style.backgroundColor = 'rgba(34, 197, 94, 0.30)';
+        el.style.color = 'rgba(21, 128, 61, 0.90)';
+        el.style.fontWeight = '800';
+      }
+    }
+
     function alCambiarEquipoJugador() {
       const eq = document.getElementById('jug_equipo').value;
       const key = normalizarTexto(eq);
@@ -4420,9 +4466,9 @@
       const infoEq = eqMap[key] || {};
       const infoCt = ctMap[key] || {};
 
-      document.getElementById('jug_codEquipo').value = infoEq.codEquipo || '';
-      document.getElementById('jug_estadoEquipo').value = infoEq.estadoEquipo || '';
+      document.getElementById('jug_codEquipo').value = infoCt.codEquipo || infoEq.codEquipo || '';
       document.getElementById('jug_entrenador').value = infoCt.entrenador || infoEq.entrenador || '';
+      aplicarEstiloEstadoEquipoJugador(infoEq.cuposDisponibles, infoCt.estadoEquipo || infoEq.estadoEquipo || '');
     }
 
     function recalcularEdadYPermanenciaCliente() {
@@ -4430,7 +4476,7 @@
       if (fnac) {
         const dNac = new Date(fnac + 'T12:00:00');
         const diff = (Date.now() - dNac.getTime()) / (365.2425 * 86400 * 1000);
-        document.getElementById('jug_edad').value = diff >= 0 ? (Math.round(diff * 10) / 10) + ' años' : '0 años';
+        document.getElementById('jug_edad').value = diff >= 0 ? diff.toFixed(1) : '0.0';
       } else {
         document.getElementById('jug_edad').value = '';
       }
@@ -4632,7 +4678,7 @@
       document.getElementById('jug_equipo').value = j.equipo;
       document.getElementById('jug_codEquipo').value = j.codEquipo || '';
       document.getElementById('jug_fechaNacimiento').value = j.fechaNacimiento || '';
-      document.getElementById('jug_edad').value = j.edad ? (j.edad + ' años') : '';
+      document.getElementById('jug_edad').value = (j.edad !== '' && !isNaN(Number(j.edad))) ? Number(j.edad).toFixed(1) : '';
       document.getElementById('jug_genero').value = j.genero || 'Masculino';
       document.getElementById('jug_dorsal').value = j.dorsal || '';
       document.getElementById('jug_fechaIngreso').value = j.fechaIngreso || '';
@@ -4643,7 +4689,8 @@
       document.getElementById('jug_whatsappNumero').value = j.whatsappNumero || '';
       document.getElementById('jug_correo').value = j.correo || '';
       document.getElementById('jug_entrenador').value = j.entrenador || '';
-      document.getElementById('jug_estadoEquipo').value = j.estadoEquipo || '';
+      const infoEqEd = ((state.catalogos && state.catalogos.equiposMap) || {})[normalizarTexto(j.equipo || '')] || {};
+      aplicarEstiloEstadoEquipoJugador(infoEqEd.cuposDisponibles, j.estadoEquipo || '');
       document.getElementById('jug_fechaTerminacion').value = j.fechaTerminacion || '';
       document.getElementById('jug_tiempoPermanencia').value = j.tiempoPermanencia || '';
       document.getElementById('jug_observaciones').value = j.observaciones || '';
@@ -5173,6 +5220,58 @@
      * Deportistas (Matriculado, Lesionado, Selección de los equipos marcados),
      * NIF Jugador, Estado y Estado de Pago = "Facturado".
      */
+    function renderChecklistDeportistasFacturacion(elegibles) {
+      const cont = document.getElementById('fac_checklistDeportistas');
+      if (!cont) return;
+      const prevChecks = document.querySelectorAll('.fac-dep-check');
+      const setPrev = {};
+      let usarPrev = false;
+      if (prevChecks.length > 0) {
+        usarPrev = true;
+        prevChecks.forEach(function(ch) {
+          if (ch.checked) setPrev[normalizarTexto(ch.value)] = true;
+        });
+      }
+
+      if (!elegibles.length) {
+        cont.innerHTML = '<div style="grid-column:1/-1; padding:8px; color:#64748B;">Marca uno o más equipos arriba para ver sus deportistas elegibles.</div>';
+        actualizarConteoDeportistasFacturacion();
+        return;
+      }
+
+      const ordenados = elegibles.slice().sort(function(a, b) {
+        return String(a.deportistas || '').localeCompare(String(b.deportistas || ''), 'es', { sensitivity: 'base' });
+      });
+
+      cont.innerHTML = ordenados.map(function(j) {
+        const checked = usarPrev ? (setPrev[normalizarTexto(j.deportistas)] !== false) : true;
+        return '<label class="check-item">' +
+          '<input type="checkbox" class="fac-dep-check" value="' + escapeHtml(j.deportistas) + '" ' + (checked ? 'checked' : '') + ' onchange="App.actualizarConteoDeportistasFacturacion()">' +
+          '<span>' + escapeHtml(j.deportistas) + ' <small style="color:#0E7490;">(' + escapeHtml(j.equipo) + ')</small></span>' +
+          '</label>';
+      }).join('');
+      actualizarConteoDeportistasFacturacion();
+    }
+
+    function toggleTodosDeportistasFacturacion(checked) {
+      document.querySelectorAll('.fac-dep-check').forEach(function(ch) {
+        ch.checked = !!checked;
+      });
+      actualizarConteoDeportistasFacturacion();
+    }
+
+    function actualizarConteoDeportistasFacturacion() {
+      const marcados = [];
+      document.querySelectorAll('.fac-dep-check:checked').forEach(function(ch) {
+        marcados.push(ch.value);
+      });
+      const el = document.getElementById('fac_countDeportistasMarcados');
+      if (el) el.textContent = marcados.length;
+      const hDep = document.getElementById('fac_hiddenDeportistas');
+      if (hDep) hDep.value = JSON.stringify(marcados);
+      return marcados;
+    }
+
     function sincronizarCamposOcultosFacturacion() {
       const equiposSel = obtenerEquiposSeleccionadosFacturacion();
       const setEq = {};
@@ -5187,16 +5286,15 @@
       if (elEqCount) elEqCount.textContent = equiposSel.length;
       if (elDepCount) elDepCount.textContent = elegibles.length;
 
-      const hDep = document.getElementById('fac_hiddenDeportistas');
       const hNif = document.getElementById('fac_hiddenNifJugador');
       const hEst = document.getElementById('fac_hiddenEstado');
       const hEstPago = document.getElementById('fac_hiddenEstadoPago');
 
-      if (hDep) hDep.value = JSON.stringify(elegibles.map(function(j) { return j.deportistas; }));
       if (hNif) hNif.value = JSON.stringify(elegibles.map(function(j) { return j.nif; }));
       if (hEst) hEst.value = JSON.stringify(elegibles.map(function(j) { return j.estado; }));
       if (hEstPago) hEstPago.value = 'Facturado';
 
+      renderChecklistDeportistasFacturacion(elegibles);
       return elegibles;
     }
 
@@ -5204,7 +5302,8 @@
       const origen = document.getElementById('fac_origen').value;
       const concepto = document.getElementById('fac_concepto').value;
       const equipos = obtenerEquiposSeleccionadosFacturacion();
-      const elegibles = sincronizarCamposOcultosFacturacion();
+      sincronizarCamposOcultosFacturacion();
+      const deportistasMarcados = actualizarConteoDeportistasFacturacion();
       const valorOpcional = document.getElementById('fac_valorOpcional').value;
 
       if (!equipos.length) {
@@ -5215,17 +5314,17 @@
         toast('Selecciona Origen y Concepto en la ventana de Facturación.', true);
         return;
       }
-      if (!elegibles.length) {
-        toast('Los equipos seleccionados no tienen deportistas con estado Matriculado, Lesionado o Selección.', true);
+      if (!deportistasMarcados.length) {
+        toast('Marca al menos un Deportista elegible para facturar.', true);
         return;
       }
 
       cerrarModalVentanaFacturacion();
-      mostrarOverlayEnProceso('Copiando y facturando ' + elegibles.length + ' deportista(s) en Facturación y Pagos...');
+      mostrarOverlayEnProceso('Copiando y facturando ' + deportistasMarcados.length + ' deportista(s) en Facturación y Pagos...');
       try {
         const res = await rpc('apiEjecutarFacturacionMasiva', {
           equipos: equipos,
-          deportistas: elegibles.map(function(j) { return j.deportistas; }),
+          deportistas: deportistasMarcados,
           origen: origen,
           concepto: concepto,
           estadoPago: 'Facturado',
@@ -5510,13 +5609,22 @@
 
       const campoValor = document.getElementById('pag_valor');
       if (!document.getElementById('pag_rowNumber').value && dep && (ori || con)) {
-        const liq = state.liquidaciones.find(function(l) { return normalizarTexto(l.deportistas) === normalizarTexto(dep); });
-        if (liq) {
-          if (normalizarTexto(ori).indexOf('matricula') === 0 || normalizarTexto(con).indexOf('matricula') === 0) {
-            if (liq.vrPagarMatricula > 0) campoValor.value = formatCop(liq.vrPagarMatricula);
-          } else if (normalizarTexto(ori).indexOf('mensualidad') === 0 || normalizarTexto(con).indexOf('mensualidad') === 0) {
-            if (liq.vrPagarMensualidad > 0) campoValor.value = formatCop(liq.vrPagarMensualidad);
+        const oriNorm = normalizarTexto(ori);
+        if (oriNorm.indexOf('matricula') === 0 || oriNorm.indexOf('mensualidad') === 0) {
+          const liq = state.liquidaciones.find(function(l) { return normalizarTexto(l.deportistas) === normalizarTexto(dep); });
+          if (liq) {
+            if (oriNorm.indexOf('matricula') === 0) {
+              campoValor.value = liq.vrPagarMatricula > 0 ? formatCop(liq.vrPagarMatricula) : '';
+            } else {
+              campoValor.value = liq.vrPagarMensualidad > 0 ? formatCop(liq.vrPagarMensualidad) : '';
+            }
+          } else {
+            campoValor.value = '';
           }
+          campoValor.dataset.autoLiquidado = '1';
+        } else if (campoValor.dataset.autoLiquidado === '1') {
+          campoValor.value = '';
+          campoValor.dataset.autoLiquidado = '';
         }
       }
     }
@@ -7190,6 +7298,14 @@
       document.querySelectorAll('input[readonly], textarea[readonly]').forEach(function(el) {
         el.setAttribute('tabindex', '-1');
       });
+      // Protección adicional en entorno web contra inspección / clonación de plantilla
+      if (!(typeof google !== 'undefined' && google.script && google.script.run)) {
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || (e.ctrlKey && (e.key === 'u' || e.key === 'U'))) {
+            e.preventDefault();
+          }
+        });
+      }
     });
 
     return {
@@ -7237,6 +7353,8 @@
       cerrarModalVentanaFacturacion: cerrarModalVentanaFacturacion,
       renderChecklistEquiposFacturacion: renderChecklistEquiposFacturacion,
       toggleSeleccionarTodosEquiposFacturacion: toggleSeleccionarTodosEquiposFacturacion,
+      toggleTodosDeportistasFacturacion: toggleTodosDeportistasFacturacion,
+      actualizarConteoDeportistasFacturacion: actualizarConteoDeportistasFacturacion,
       sincronizarCamposOcultosFacturacion: sincronizarCamposOcultosFacturacion,
       renderChecklistFacturacion: renderChecklistEquiposFacturacion,
       toggleSeleccionarTodosFacturacion: toggleSeleccionarTodosEquiposFacturacion,
