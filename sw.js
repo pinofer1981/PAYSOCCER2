@@ -1,4 +1,4 @@
-const CACHE_NAME = 'paysoccer-shell-v6';
+const CACHE_NAME = 'paysoccer-shell-v7';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -13,7 +13,11 @@ const SHELL_ASSETS = [
 self.addEventListener('install', function(event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function(cache) {
-      return cache.addAll(SHELL_ASSETS);
+      return Promise.allSettled(
+        SHELL_ASSETS.map(function(assetUrl) {
+          return cache.add(assetUrl);
+        })
+      );
     })
   );
   self.skipWaiting();
@@ -35,10 +39,12 @@ self.addEventListener('fetch', function(event) {
   event.respondWith(
     fetch(event.request)
       .then(function(networkResponse) {
-        const clone = networkResponse.clone();
-        caches.open(CACHE_NAME).then(function(cache) {
-          cache.put(event.request, clone);
-        });
+        if (networkResponse && networkResponse.ok) {
+          const clone = networkResponse.clone();
+          caches.open(CACHE_NAME).then(function(cache) {
+            cache.put(event.request, clone);
+          });
+        }
         return networkResponse;
       })
       .catch(function() {

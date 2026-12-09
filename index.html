@@ -12,6 +12,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="icons/favicon.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script>window.PAYSOCCER_API_URL = "https://script.google.com/macros/s/AKfycbzrjvzH3uPmKyFDnPvEf7vbRMUp7onU5yqgYW5AndmmRLfmEzIlWV8PYUoXcDia6nR6rA/exec";</script>
   <script src="config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3818,10 +3819,41 @@
 
   <!-- Variables de arranque inyectadas por Apps Script o por PWA Standalone -->
   <script>
-    window.PAYSOCCER_BOOT = window.PAYSOCCER_BOOT || { initialModule: "home", isWebApp: true, apiEndpointUrl: "" };
-    if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
-      window.addEventListener("load", function() { navigator.serviceWorker.register("./sw.js").catch(function(){}); });
-    }
+    (function() {
+      var DEFAULT_EXEC_URL = "https://script.google.com/macros/s/AKfycbzrjvzH3uPmKyFDnPvEf7vbRMUp7onU5yqgYW5AndmmRLfmEzIlWV8PYUoXcDia6nR6rA/exec";
+      function esValida(u) {
+        if (!u || typeof u !== "string") return false;
+        var s = u.trim();
+        if (!s) return false;
+        if (s.indexOf("PEGA_AQUI") !== -1 || s.indexOf("REEMPLAZA") !== -1 || s.indexOf("TU_URL") !== -1) return false;
+        return /^https?:\/\//i.test(s);
+      }
+      var configuredUrl = "";
+      if (esValida(window.PAYSOCCER_API_URL)) {
+        configuredUrl = String(window.PAYSOCCER_API_URL).trim();
+      } else {
+        try {
+          var lsUrl = localStorage.getItem("paysoccer_api_endpoint") || "";
+          if (esValida(lsUrl)) configuredUrl = lsUrl.trim();
+        } catch (_) {}
+      }
+      if (!configuredUrl) {
+        configuredUrl = DEFAULT_EXEC_URL;
+      }
+      window.PAYSOCCER_API_URL = configuredUrl;
+      window.PAYSOCCER_BOOT = {
+        initialModule: "home",
+        isWebApp: true,
+        apiEndpointUrl: configuredUrl
+      };
+      if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+        window.addEventListener("load", function() {
+          navigator.serviceWorker.register("./sw.js").then(function(reg) {
+            try { reg.update(); } catch (_) {}
+          }).catch(function() {});
+        });
+      }
+    })();
   </script>
   <script>
   /**
@@ -4065,7 +4097,27 @@
           return;
         }
 
-        const apiUrl = (window.PAYSOCCER_BOOT && window.PAYSOCCER_BOOT.apiEndpointUrl) || '';
+        const DEFAULT_EXEC_API_URL = 'https://script.google.com/macros/s/AKfycbzrjvzH3uPmKyFDnPvEf7vbRMUp7onU5yqgYW5AndmmRLfmEzIlWV8PYUoXcDia6nR6rA/exec';
+        const esUrlValida = function(u) {
+          if (!u || typeof u !== 'string') return false;
+          const s = u.trim();
+          if (!s) return false;
+          if (s.indexOf('PEGA_AQUI') !== -1 || s.indexOf('REEMPLAZA') !== -1 || s.indexOf('TU_URL') !== -1) return false;
+          return /^https?:\/\//i.test(s);
+        };
+        const candidatosUrl = [
+          window.PAYSOCCER_BOOT && window.PAYSOCCER_BOOT.apiEndpointUrl,
+          window.PAYSOCCER_API_URL,
+          (function() { try { return localStorage.getItem('paysoccer_api_endpoint'); } catch (_) { return ''; } })(),
+          DEFAULT_EXEC_API_URL
+        ];
+        let apiUrl = '';
+        for (let i = 0; i < candidatosUrl.length; i++) {
+          if (esUrlValida(candidatosUrl[i])) {
+            apiUrl = String(candidatosUrl[i]).trim();
+            break;
+          }
+        }
         if (!apiUrl) {
           setLoading(false);
           reject(new Error('Configura la URL de la API Web App de Apps Script en config.js / index.html.'));
