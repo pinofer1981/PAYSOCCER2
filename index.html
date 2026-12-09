@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#03060C">
+  <meta name="theme-color" content="#0B2249">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="PAYSOCCER">
@@ -27,27 +27,27 @@
 
   <style>
   :root {
-    --ps-header-bg: #03060C;
+    --ps-header-bg: #0B2249;
     --ps-header-fg: #FFFFFF;
     --ps-surface: #FFFFFF;
-    --ps-bg-soft: #F8FAFC;
-    --ps-accent-cyan: #ECFEFF;
-    --ps-accent-border: #A5F3FC;
-    --ps-cyan-strong: #0891B2;
-    --ps-cyan-dark: #0E7490;
-    --ps-pivot-header: #0B4F6C;
+    --ps-bg-soft: #F4F7FC;
+    --ps-accent-cyan: #EFF6FF;
+    --ps-accent-border: #93C5FD;
+    --ps-cyan-strong: #0284C7;
+    --ps-cyan-dark: #153E7E;
+    --ps-pivot-header: #153E7E;
     --ps-pivot-stripe: #E0F2FE;
     --ps-pivot-money: #BAE6FD;
     --ps-text-main: #0F172A;
     --ps-text-muted: #475569;
-    --ps-border: #E2E8F0;
+    --ps-border: #DBE4F0;
     --ps-success: #059669;
     --ps-warning: #D97706;
     --ps-danger: #DC2626;
     --ps-sidebar-w: 268px;
     --ps-sidebar-collapsed-w: 74px;
     --ps-radius: 12px;
-    --ps-shadow: 0 4px 16px rgba(3, 6, 12, 0.06);
+    --ps-shadow: 0 4px 18px rgba(11, 34, 73, 0.08);
   }
 
   * {
@@ -70,7 +70,7 @@
   .auth-backdrop {
     position: fixed;
     inset: 0;
-    background: linear-gradient(135deg, #03060C 0%, #0B253A 60%, #083344 100%);
+    background: linear-gradient(135deg, var(--ps-header-bg) 0%, var(--ps-pivot-header) 58%, var(--ps-cyan-strong) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1372,6 +1372,92 @@
       grid-template-columns: 1fr;
     }
   }
+
+  /* ==================== SECCIÓN 4: DOCUMENTOS DEL DEPORTISTAS & PALETA ==================== */
+  .doc-folder-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #FFFFFF;
+    border: 1.5px solid var(--ps-accent-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .doc-upload-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 10px;
+  }
+
+  .doc-card {
+    background: #FFFFFF;
+    border: 1px solid var(--ps-border);
+    border-left: 4px solid var(--ps-cyan-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    transition: box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .doc-card.uploaded {
+    border-left-color: var(--ps-success);
+    background: #F0FDF4;
+  }
+
+  .doc-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .doc-card-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ps-text-main);
+  }
+
+  .doc-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--ps-accent-cyan);
+    color: var(--ps-cyan-dark);
+    white-space: nowrap;
+  }
+
+  .doc-card.uploaded .doc-badge {
+    background: #DCFCE7;
+    color: #166534;
+  }
+
+  .photo-3x4-box {
+    width: 45px;
+    height: 60px;
+    border-radius: 6px;
+    border: 1.5px dashed var(--ps-cyan-strong);
+    background: var(--ps-accent-cyan);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ps-cyan-dark);
+  }
+
+  .photo-3x4-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 </style>
 
 </head>
@@ -1719,7 +1805,11 @@
       <h3>⚽ Formulario Gestión Deportistas (Tabla: Deportistas)</h3>
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-left:auto;">
         <datalist id="datalistFiltroJugadoresTop"></datalist>
-        <input type="search" id="jug_filtroTopDeportistaNif" list="datalistFiltroJugadoresTop" class="field-control" style="height:34px; width:285px; background:#FFFFFF; color:#0F172A;" placeholder="🔍 Filtrar por Deportistas o NIF Jugador..." oninput="App.filtrarYCargarDesdeBarraJugador(this.value)" onchange="App.filtrarYCargarDesdeBarraJugador(this.value)">
+        <input type="search" id="jug_filtroTopDeportistaNif" list="datalistFiltroJugadoresTop" class="field-control" style="height:34px; width:265px; background:#FFFFFF; color:#0F172A;" placeholder="🔍 Filtrar por Deportistas o NIF Jugador..." oninput="App.filtrarYCargarDesdeBarraJugador(this.value)" onchange="App.filtrarYCargarDesdeBarraJugador(this.value)">
+        <button type="button" class="btn btn-download-fs btn-sm" onclick="App.abrirModalInformeDeportistas()" title="Descargar informe por equipos/campos o enviar a entrenadores">
+          <span class="fs-dl-svg"></span>
+          <span>Descargar Informe</span>
+        </button>
         <button type="button" class="btn btn-outline btn-sm" onclick="App.limpiarFormularioJugador(true)">🧹 Nuevo / Limpiar</button>
       </div>
     </div>
@@ -1908,6 +1998,127 @@
         </div>
       </div>
 
+      <!-- SECCIÓN 4: DOCUMENTOS DEL DEPORTISTAS (Subcarpeta Individual en Drive) -->
+      <div class="ps-section-box cyan-tint">
+        <div class="ps-section-title">
+          <span>4. Documentos del Deportistas</span>
+          <span style="font-size:11.5px; font-weight:600; text-transform:none;">Carpeta Drive: Documentos de Deportistas / [Subcarpeta del Jugador] • Optimización de peso automática</span>
+        </div>
+
+        <!-- Enlace y Botón Directo a la Subcarpeta de Documentos del Jugador Seleccionado -->
+        <div class="doc-folder-bar">
+          <div style="flex:1; min-width:230px;">
+            <label for="jug_carpetaDocumentosUrl" style="display:block; font-size:11.5px; font-weight:700; color:var(--ps-cyan-dark); margin-bottom:3px;">
+              📂 Link Subcarpeta en Drive del Jugador Gestionado
+            </label>
+            <input type="url" id="jug_carpetaDocumentosUrl" class="field-control" readonly tabindex="-1" style="height:34px; font-size:12px;" placeholder="Selecciona o escribe Nombre y Apellidos del deportista para vincular su subcarpeta...">
+          </div>
+          <div style="display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap;">
+            <button type="button" id="jug_btnAbrirCarpetaDocs" class="btn btn-cyan btn-sm" onclick="App.abrirSubcarpetaDocumentosJugador()" style="font-weight:800; height:36px;">
+              📂 Ver Subcarpeta de Documentos del Jugador
+            </button>
+          </div>
+        </div>
+
+        <div class="doc-upload-grid">
+          <!-- 1. NIF / Registro Civil (PDF) -->
+          <div class="doc-card" id="docCard_nif_registro">
+            <div class="doc-card-head">
+              <span class="doc-card-title">1. NIF / Registro Civil</span>
+              <span class="doc-badge" id="docStatus_nif_registro">PDF</span>
+            </div>
+            <input type="file" id="docFile_nif_registro" accept="application/pdf,.pdf" style="font-size:11.5px;" onchange="App.subirDocumentoDeportista('nif_registro', this)">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#475569;">
+              <span id="docInfo_nif_registro">Adjuntar PDF (Celular / Tablet / PC)</span>
+              <a id="docLink_nif_registro" href="#" target="_blank" rel="noopener" style="display:none; font-weight:700; color:var(--ps-cyan-dark);">👁️ Ver PDF</a>
+            </div>
+          </div>
+
+          <!-- 2. Tarjeta de Identidad (PDF) -->
+          <div class="doc-card" id="docCard_tarjeta_identidad">
+            <div class="doc-card-head">
+              <span class="doc-card-title">2. Tarjeta de Identidad</span>
+              <span class="doc-badge" id="docStatus_tarjeta_identidad">PDF</span>
+            </div>
+            <input type="file" id="docFile_tarjeta_identidad" accept="application/pdf,.pdf" style="font-size:11.5px;" onchange="App.subirDocumentoDeportista('tarjeta_identidad', this)">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#475569;">
+              <span id="docInfo_tarjeta_identidad">Adjuntar PDF (Celular / Tablet / PC)</span>
+              <a id="docLink_tarjeta_identidad" href="#" target="_blank" rel="noopener" style="display:none; font-weight:700; color:var(--ps-cyan-dark);">👁️ Ver PDF</a>
+            </div>
+          </div>
+
+          <!-- 3. Certificado EPS (PDF) -->
+          <div class="doc-card" id="docCard_certificado_eps">
+            <div class="doc-card-head">
+              <span class="doc-card-title">3. Certificado EPS</span>
+              <span class="doc-badge" id="docStatus_certificado_eps">PDF</span>
+            </div>
+            <input type="file" id="docFile_certificado_eps" accept="application/pdf,.pdf" style="font-size:11.5px;" onchange="App.subirDocumentoDeportista('certificado_eps', this)">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#475569;">
+              <span id="docInfo_certificado_eps">Adjuntar PDF (Celular / Tablet / PC)</span>
+              <a id="docLink_certificado_eps" href="#" target="_blank" rel="noopener" style="display:none; font-weight:700; color:var(--ps-cyan-dark);">👁️ Ver PDF</a>
+            </div>
+          </div>
+
+          <!-- 4. Certificado de Estudio (PDF) -->
+          <div class="doc-card" id="docCard_certificado_estudio">
+            <div class="doc-card-head">
+              <span class="doc-card-title">4. Certificado de Estudio</span>
+              <span class="doc-badge" id="docStatus_certificado_estudio">PDF</span>
+            </div>
+            <input type="file" id="docFile_certificado_estudio" accept="application/pdf,.pdf" style="font-size:11.5px;" onchange="App.subirDocumentoDeportista('certificado_estudio', this)">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#475569;">
+              <span id="docInfo_certificado_estudio">Adjuntar PDF (Celular / Tablet / PC)</span>
+              <a id="docLink_certificado_estudio" href="#" target="_blank" rel="noopener" style="display:none; font-weight:700; color:var(--ps-cyan-dark);">👁️ Ver PDF</a>
+            </div>
+          </div>
+
+          <!-- 5. Foto (Imagen tamaño 3x4 cm) -->
+          <div class="doc-card" id="docCard_foto_3x4">
+            <div class="doc-card-head">
+              <span class="doc-card-title">5. Foto (Tamaño 3×4 cm)</span>
+              <span class="doc-badge" id="docStatus_foto_3x4">Imagen 3×4</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="photo-3x4-box" id="docPreview_foto_3x4">3×4</div>
+              <div style="flex:1; min-width:0;">
+                <input type="file" id="docFile_foto_3x4" accept="image/*" style="font-size:11.5px; width:100%;" onchange="App.subirDocumentoDeportista('foto_3x4', this)">
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#475569; margin-top:4px;">
+                  <span id="docInfo_foto_3x4">Ajuste automático 3×4 cm</span>
+                  <a id="docLink_foto_3x4" href="#" target="_blank" rel="noopener" style="display:none; font-weight:700; color:var(--ps-cyan-dark);">👁️ Ver</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Formato De Responsabilidad (PDF) -->
+          <div class="doc-card" id="docCard_formato_responsabilidad">
+            <div class="doc-card-head">
+              <span class="doc-card-title">6. Formato De Responsabilidad</span>
+              <span class="doc-badge" id="docStatus_formato_responsabilidad">PDF</span>
+            </div>
+            <input type="file" id="docFile_formato_responsabilidad" accept="application/pdf,.pdf" style="font-size:11.5px;" onchange="App.subirDocumentoDeportista('formato_responsabilidad', this)">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#475569;">
+              <span id="docInfo_formato_responsabilidad">Adjuntar PDF (Celular / Tablet / PC)</span>
+              <a id="docLink_formato_responsabilidad" href="#" target="_blank" rel="noopener" style="display:none; font-weight:700; color:var(--ps-cyan-dark);">👁️ Ver PDF</a>
+            </div>
+          </div>
+
+          <!-- 7. Reglamento (PDF) -->
+          <div class="doc-card" id="docCard_reglamento">
+            <div class="doc-card-head">
+              <span class="doc-card-title">7. Reglamento</span>
+              <span class="doc-badge" id="docStatus_reglamento">PDF</span>
+            </div>
+            <input type="file" id="docFile_reglamento" accept="application/pdf,.pdf" style="font-size:11.5px;" onchange="App.subirDocumentoDeportista('reglamento', this)">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#475569;">
+              <span id="docInfo_reglamento">Adjuntar PDF (Celular / Tablet / PC)</span>
+              <a id="docLink_reglamento" href="#" target="_blank" rel="noopener" style="display:none; font-weight:700; color:var(--ps-cyan-dark);">👁️ Ver PDF</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="crud-toolbar">
         <span id="jug_modeBadge" class="mode-indicator">✨ Modo: Nuevo Registro</span>
         <div class="btn-row">
@@ -1924,7 +2135,11 @@
   <div class="ps-card">
     <div class="ps-card-header">
       <h3>📋 Directorio de Deportistas Registrados (<span id="jug_totalCount">0</span>)</h3>
-      <div style="display:flex; gap:8px; align-items:center;">
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button type="button" class="btn btn-download-fs btn-sm" onclick="App.abrirModalInformeDeportistas()">
+          <span class="fs-dl-svg"></span>
+          <span>Descargar Informe / Enviar a Entrenadores</span>
+        </button>
         <input type="search" id="jug_buscadorTabla" class="field-control" style="height:32px; width:260px;" placeholder="🔍 Buscar NIF, nombre o equipo..." oninput="App.renderTablaJugadores()">
       </div>
     </div>
@@ -1949,6 +2164,60 @@
             <tr><td colspan="10" style="text-align:center; padding:20px;">Cargando deportistas...</td></tr>
           </tbody>
         </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DESCARGA DE INFORME PERSONALIZADO & ENVÍO A ENTRENADORES ==================== -->
+  <div class="modal-backdrop" id="modalInformeDeportistas">
+    <div class="modal-box" style="max-width:780px;">
+      <div class="modal-header">
+        <h3>📥 Informe Personalizado de Deportistas (PDF • CSV • Correo Entrenadores)</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="App.cerrarModalInformeDeportistas()">✕ Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <!-- 1. Filtro de Equipos (Lista de verificación) -->
+        <div class="ps-section-box cyan-tint" style="margin-bottom:12px;">
+          <div class="ps-section-title" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>1. Filtro de Equipos (Lista de Verificación — <strong id="infDep_countEquipos">0</strong> seleccionados)</span>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input type="search" id="infDep_buscarEquipo" class="field-control" style="height:28px; width:175px; font-size:12px;" placeholder="🔍 Filtrar equipo..." oninput="App.renderChecklistEquiposInformeDep()">
+              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:11.5px;" onclick="App.toggleEquiposInformeDep(true)">Marcar todos</button>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:11.5px;" onclick="App.toggleEquiposInformeDep(false)">Desmarcar</button>
+            </div>
+          </div>
+          <div id="infDep_checklistEquipos" class="checklist-box" style="max-height:145px;"></div>
+        </div>
+
+        <!-- 2. Selección de Campos / Columnas a Adicionar -->
+        <div class="ps-section-box" style="margin-bottom:12px;">
+          <div class="ps-section-title" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>2. Escoge los Campos a Adicionar en la Tabla (<strong id="infDep_countCampos">0</strong> columnas)</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:11.5px;" onclick="App.toggleColumnasInformeDep('TODOS')">Todos los campos</button>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:11.5px;" onclick="App.toggleColumnasInformeDep('BASICOS')">Campos básicos</button>
+            </div>
+          </div>
+          <div id="infDep_checklistColumnas" class="checklist-box" style="max-height:175px;"></div>
+        </div>
+
+        <div style="background:var(--ps-accent-cyan); border:1px solid var(--ps-accent-border); border-radius:8px; padding:9px 12px; font-size:12px; color:var(--ps-text-main);">
+          💡 <strong>Nota:</strong> El informe PDF incluye el <strong>Logo Oficial del Club</strong>, Título con el Nombre del Club y Subtítulo del Informe. Al pulsar <strong>Enviar a Entrenadores</strong>, cada entrenador recibe en su correo electrónico (configurado en <em>Cuerpos Técnicos / Entrenadores</em>) la tabla PDF exclusiva de su equipo.
+        </div>
+      </div>
+      <div class="modal-footer" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <button type="button" class="btn btn-cyan" onclick="App.ejecutarInformeDeportistasPersonalizado('ENVIAR_ENTRENADORES')" style="font-weight:800;">
+          📧 Enviar a Entrenadores (Correo)
+        </button>
+        <div class="btn-row">
+          <button type="button" class="btn btn-download-fs" onclick="App.ejecutarInformeDeportistasPersonalizado('CSV')">
+            <span class="fs-dl-svg"></span>
+            <span>Descargar CSV</span>
+          </button>
+          <button type="button" class="btn btn-primary" onclick="App.ejecutarInformeDeportistasPersonalizado('PDF')" style="font-weight:800;">
+            📄 Descargar PDF
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -2252,9 +2521,9 @@
         <input type="text" id="pag_descripcion" class="field-control" readonly tabindex="-1" placeholder="Se concatena automáticamente">
       </div>
 
-      <!-- 10. Valor: Moneda COP entero sin decimales, autocompletable -->
+      <!-- 10. Valor: Automático desde Liquidación para Matriculas/Mensualidades; editable y copiado a Pagos para otros orígenes -->
       <div class="field-group">
-        <label for="pag_valor">Valor *</label>
+        <label for="pag_valor">Valor * <small id="pag_valorHint" style="font-weight:600; color:var(--ps-cyan-dark);"></small></label>
         <input type="text" id="pag_valor" list="datalistValoresPagos" class="field-control" required inputmode="numeric" placeholder="$ 80.000" oninput="App.formatearInputCopEnVivo(this)">
       </div>
 
@@ -3196,7 +3465,11 @@
 <div class="ps-card">
   <div class="ps-card-header">
     <h3>📌 Tabla Liquidación por Estados (Resumen e Interactividad)</h3>
-    <div class="btn-row">
+    <div class="btn-row" style="flex-wrap:wrap;">
+      <button type="button" class="btn btn-download-fs btn-sm" onclick="App.descargarLiquidacionesPdf()">
+        <span class="fs-dl-svg"></span>
+        <span>Descargar Informe PDF</span>
+      </button>
       <button type="button" class="btn btn-download-fs btn-sm" onclick="App.exportarTablaLiquidacionEstadosCsv()">
         <span class="fs-dl-svg"></span>
         <span>Descargar CSV</span>
@@ -3310,16 +3583,39 @@
   </div>
 
   <div class="ps-card-body">
+    <!-- Panel Bloqueo de Hojas de 🟢PAYSOCCER (Sin afectar recolección de datos de App Web) -->
+    <div class="ps-section-box cyan-tint" style="margin-bottom:14px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
+        <div style="flex:1; min-width:260px;">
+          <strong style="font-size:13.5px; color:var(--ps-header-bg); display:block;">
+            🛡️ Bloqueo de Hojas del Archivo 🟢PAYSOCCER (<span id="aud_resumenHojasProtegidas">Verificando...</span>)
+          </strong>
+          <span style="font-size:12px; color:#334155;">
+            Protege todas las pestañas de Google Sheets contra ediciones o borrados manuales de terceros, manteniendo <strong>100% activa la recolección y guardado de datos desde la App Web PAYSOCCER</strong>.
+          </span>
+        </div>
+        <div class="btn-row" style="flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="App.configurarBloqueoHojasPaySoccer(true)" style="font-weight:800;">
+            🔒 Bloquear / Proteger Todas las Hojas
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="App.configurarBloqueoHojasPaySoccer(false)">
+            🔓 Desbloquear (Solo Propietario)
+          </button>
+        </div>
+      </div>
+      <div id="aud_listaEstadoHojas" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;"></div>
+    </div>
+
     <!-- Panel Control de Descargas (Configurable por Propietario) -->
-    <div class="ps-section-box cyan-tint" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
+    <div class="ps-section-box" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-bottom:14px;">
       <div>
-        <strong style="font-size:13.5px; color:#03060C; display:block;">🔒 Política de Control de Descargas y Exportaciones</strong>
+        <strong style="font-size:13.5px; color:var(--ps-header-bg); display:block;">🔒 Política de Control de Descargas y Exportaciones</strong>
         <span style="font-size:12px; color:#334155;">
           Todas las descargas de CSV y Recibos PDF quedan registradas con usuario, fecha, hora y dispositivo (iPhone / Android / PC).
         </span>
       </div>
       <div class="btn-row">
-        <label style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:12.5px; cursor:pointer; background:#FFFFFF; padding:8px 12px; border-radius:8px; border:1px solid #0891B2;">
+        <label style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:12.5px; cursor:pointer; background:#FFFFFF; padding:8px 12px; border-radius:8px; border:1px solid var(--ps-cyan-strong);">
           <input type="checkbox" id="aud_chkSoloPropietario" onchange="App.cambiarPoliticaDescargas(this.checked)" style="width:17px; height:17px;">
           <span>Restringir descargas solo al Propietario</span>
         </label>
@@ -3433,7 +3729,7 @@
 <div class="ps-card">
   <div class="ps-card-header">
     <h3>⚙️ Cuadro de Controles de Configuración (Hoja: Configuracion)</h3>
-    <span style="font-size:12px; color:#ECFEFF;">Selecciona cualquiera de los 11 módulos en orden oficial</span>
+    <span style="font-size:12px; color:#EFF6FF;">Selecciona cualquiera de los 12 módulos (incluye Colores Corporativos)</span>
   </div>
   <div class="ps-card-body">
     <div id="cfg_navBotones" class="btn-row" style="margin-bottom:16px;"></div>
@@ -3522,31 +3818,10 @@
 
   <!-- Variables de arranque inyectadas por Apps Script o por PWA Standalone -->
   <script>
-    (function() {
-      var configuredUrl = (window.PAYSOCCER_API_URL || "").trim();
-      if (!configuredUrl || configuredUrl.indexOf("PEGA_AQUI") !== -1) {
-        configuredUrl = localStorage.getItem("paysoccer_api_endpoint") || "";
-      }
-      window.PAYSOCCER_BOOT = {
-        initialModule: "home",
-        isWebApp: true,
-        apiEndpointUrl: configuredUrl
-      };
-      if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
-        window.addEventListener("load", function() {
-          navigator.serviceWorker.register("sw.js").catch(function() {});
-        });
-      }
-      window.addEventListener("DOMContentLoaded", function() {
-        if (!window.PAYSOCCER_BOOT.apiEndpointUrl) {
-          var errBox = document.getElementById("authErrorMsg");
-          if (errBox) {
-            errBox.innerHTML = "⚙️ <strong>Configuración inicial requerida:</strong> Abre el archivo <code>config.js</code> y pega tu URL <code>/exec</code> de Google Apps Script en <code>PAYSOCCER_API_URL</code>.";
-            errBox.style.display = "block";
-          }
-        }
-      });
-    })();
+    window.PAYSOCCER_BOOT = window.PAYSOCCER_BOOT || { initialModule: "home", isWebApp: true, apiEndpointUrl: "" };
+    if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+      window.addEventListener("load", function() { navigator.serviceWorker.register("./sw.js").catch(function(){}); });
+    }
   </script>
   <script>
   /**
@@ -4092,11 +4367,30 @@
       return todosConceptos;
     }
 
+    function aplicarColoresCorporativos(colores) {
+      if (!colores) return;
+      const root = document.documentElement;
+      const esHex = function(v) { return /^#[0-9A-Fa-f]{6}$/.test(String(v || '').trim()); };
+      const c1 = esHex(colores.color1 || colores.primario) ? (colores.color1 || colores.primario) : '#0B2249';
+      const c2 = esHex(colores.color2 || colores.secundario) ? (colores.color2 || colores.secundario) : '#153E7E';
+      const c3 = esHex(colores.color3 || colores.terciario) ? (colores.color3 || colores.terciario) : '#0284C7';
+      const c4 = esHex(colores.color4 || colores.superficie) ? (colores.color4 || colores.superficie) : '#EFF6FF';
+
+      root.style.setProperty('--ps-header-bg', c1);
+      root.style.setProperty('--ps-pivot-header', c2);
+      root.style.setProperty('--ps-cyan-dark', c2);
+      root.style.setProperty('--ps-cyan-strong', c3);
+      root.style.setProperty('--ps-accent-cyan', c4);
+    }
+
     function aplicarCatalogosMaestros(cat) {
       if (!cat) return;
       state.catalogos = cat;
 
-      // Mantener siempre el Logo Oficial de la Aplicación PAYSOCCER en el encabezado del aplicativo (NO el de Área Chica)
+      // Aplicar paleta institucional desde tabla colorescorporativos (con valores predeterminados profesionales del Club)
+      aplicarColoresCorporativos(cat.colores);
+
+      // Mantener siempre el Logo Oficial de la Aplicación PAYSOCCER en el encabezado del aplicativo
       aplicarLogoAplicacionEnEncabezados();
 
       if (cat.club) {
@@ -4352,6 +4646,428 @@
       if (btnEd) btnEd.classList.toggle('active-edit-pulse', !!esEdicion);
     }
 
+    const CAMPOS_DOCUMENTOS_DEPORTISTA = [
+      { clave: 'nif_registro',            badgeDefault: 'PDF',        infoDefault: 'Adjuntar PDF (Celular / Tablet / PC)' },
+      { clave: 'tarjeta_identidad',       badgeDefault: 'PDF',        infoDefault: 'Adjuntar PDF (Celular / Tablet / PC)' },
+      { clave: 'certificado_eps',         badgeDefault: 'PDF',        infoDefault: 'Adjuntar PDF (Celular / Tablet / PC)' },
+      { clave: 'certificado_estudio',     badgeDefault: 'PDF',        infoDefault: 'Adjuntar PDF (Celular / Tablet / PC)' },
+      { clave: 'foto_3x4',                badgeDefault: 'Imagen 3×4', infoDefault: 'Ajuste automático 3×4 cm' },
+      { clave: 'formato_responsabilidad', badgeDefault: 'PDF',        infoDefault: 'Adjuntar PDF (Celular / Tablet / PC)' },
+      { clave: 'reglamento',              badgeDefault: 'PDF',        infoDefault: 'Adjuntar PDF (Celular / Tablet / PC)' }
+    ];
+
+    const COLUMNAS_INFORME_DEPORTISTAS = [
+      { key: 'codigo',                  label: 'Codigo',                basica: true },
+      { key: 'nif',                     label: 'NIF Jugador',           basica: true },
+      { key: 'deportistas',             label: 'Deportistas',           basica: true },
+      { key: 'nombre',                  label: 'Nombre',                basica: false },
+      { key: 'apellidos',               label: 'Apellidos',             basica: false },
+      { key: 'equipo',                  label: 'Equipo',                basica: true },
+      { key: 'codEquipo',               label: 'Cod Equipo',            basica: false },
+      { key: 'estado',                  label: 'Estado',                basica: true },
+      { key: 'estadoEquipo',            label: 'Estado Equipo',         basica: false },
+      { key: 'fechaNacimientoDisplay',  label: 'Fecha Nacimiento',      basica: false },
+      { key: 'edad',                    label: 'Edad',                  basica: true },
+      { key: 'dorsal',                  label: 'Dorsal',                basica: false },
+      { key: 'genero',                  label: 'Genero',                basica: false },
+      { key: 'fechaIngresoDisplay',     label: 'Fecha de Ingreso',      basica: false },
+      { key: 'fechaTerminacionDisplay', label: 'Fecha de Terminación',  basica: false },
+      { key: 'tiempoPermanencia',       label: 'Tiempo de Permanencia', basica: false },
+      { key: 'acudiente',               label: 'Acudiente',             basica: true },
+      { key: 'whatsapp',                label: 'Whatsaap',              basica: true },
+      { key: 'correo',                  label: 'Correo electronico',    basica: false },
+      { key: 'entrenador',              label: 'Entrenador',            basica: false },
+      { key: 'observaciones',           label: 'Observaciones',         basica: false }
+    ];
+
+    function resetearTarjetasDocumentosJugador() {
+      const inpFolder = document.getElementById('jug_carpetaDocumentosUrl');
+      if (inpFolder) inpFolder.value = '';
+      const prev3x4 = document.getElementById('docPreview_foto_3x4');
+      if (prev3x4) prev3x4.innerHTML = '3×4';
+
+      CAMPOS_DOCUMENTOS_DEPORTISTA.forEach(function(d) {
+        const card = document.getElementById('docCard_' + d.clave);
+        const st = document.getElementById('docStatus_' + d.clave);
+        const info = document.getElementById('docInfo_' + d.clave);
+        const lnk = document.getElementById('docLink_' + d.clave);
+        const fileInp = document.getElementById('docFile_' + d.clave);
+        if (card) card.classList.remove('uploaded');
+        if (st) st.textContent = d.badgeDefault;
+        if (info) info.textContent = d.infoDefault;
+        if (lnk) {
+          lnk.href = '#';
+          lnk.style.display = 'none';
+        }
+        if (fileInp) fileInp.value = '';
+      });
+    }
+
+    function pintarArchivosDocumentosJugador(carpetaUrl, archivos) {
+      resetearTarjetasDocumentosJugador();
+      const inpFolder = document.getElementById('jug_carpetaDocumentosUrl');
+      if (inpFolder) inpFolder.value = carpetaUrl || '';
+
+      (archivos || []).forEach(function(a) {
+        if (!a.campoClave) return;
+        const card = document.getElementById('docCard_' + a.campoClave);
+        const st = document.getElementById('docStatus_' + a.campoClave);
+        const info = document.getElementById('docInfo_' + a.campoClave);
+        const lnk = document.getElementById('docLink_' + a.campoClave);
+        if (card) card.classList.add('uploaded');
+        if (st) st.textContent = '✅ Adjuntado (' + (a.sizeKb || 1) + ' KB)';
+        if (info) info.textContent = a.nombre || 'Guardado en Drive';
+        if (lnk && a.url) {
+          lnk.href = a.url;
+          lnk.style.display = 'inline';
+        }
+        if (a.campoClave === 'foto_3x4' && a.fileId) {
+          const prev3x4 = document.getElementById('docPreview_foto_3x4');
+          if (prev3x4) {
+            prev3x4.innerHTML = '<img src="https://drive.google.com/thumbnail?id=' + escapeHtml(a.fileId) + '&sz=w300" alt="3x4">';
+          }
+        }
+      });
+    }
+
+    async function cargarEstadoDocumentosJugador(nombreDeportista) {
+      const dep = toProperCase(nombreDeportista || '');
+      if (!dep) {
+        resetearTarjetasDocumentosJugador();
+        return;
+      }
+      try {
+        const res = await rpc('apiObtenerCarpetaDocumentosJugador', dep, false);
+        if (res && res.ok) {
+          pintarArchivosDocumentosJugador(res.carpetaUrl || '', res.archivos || []);
+        }
+      } catch (_) {}
+    }
+
+    async function abrirSubcarpetaDocumentosJugador() {
+      const dep = toProperCase(document.getElementById('jug_deportistas').value || '');
+      if (!dep) {
+        toast('Selecciona un deportista o ingresa Nombre y Apellidos para abrir su subcarpeta de documentos.', true);
+        return;
+      }
+      let urlActual = (document.getElementById('jug_carpetaDocumentosUrl').value || '').trim();
+      if (urlActual && urlActual.indexOf('http') === 0) {
+        window.open(urlActual, '_blank', 'noopener');
+        return;
+      }
+      toast('Preparando subcarpeta de "' + dep + '" en Google Drive...');
+      try {
+        const res = await rpc('apiObtenerCarpetaDocumentosJugador', dep, true);
+        if (res && res.ok && res.carpetaUrl) {
+          pintarArchivosDocumentosJugador(res.carpetaUrl, res.archivos || []);
+          window.open(res.carpetaUrl, '_blank', 'noopener');
+        } else {
+          toast((res && res.mensaje) || 'No fue posible abrir la subcarpeta del jugador.', true);
+        }
+      } catch (e) {
+        toast('Error abriendo subcarpeta: ' + e.message, true);
+      }
+    }
+
+    /**
+     * Recorta centrada y comprime una imagen exactamente en proporción 3x4 cm (354 x 472 px JPEG liviano).
+     */
+    function recortarYComprimirFoto3x4(file) {
+      return new Promise(function(resolve, reject) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            const targetW = 354; // 3 cm a 300 DPI
+            const targetH = 472; // 4 cm a 300 DPI
+            const targetRatio = targetW / targetH; // 0.75
+            const srcRatio = img.width / img.height;
+
+            let sx = 0, sy = 0, sw = img.width, sh = img.height;
+            if (srcRatio > targetRatio) {
+              sw = Math.round(img.height * targetRatio);
+              sx = Math.round((img.width - sw) / 2);
+            } else if (srcRatio < targetRatio) {
+              sh = Math.round(img.width / targetRatio);
+              sy = Math.round((img.height - sh) / 2);
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, targetW, targetH);
+            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+            resolve(canvas.toDataURL('image/jpeg', 0.80));
+          };
+          img.onerror = function() { reject(new Error('Imagen inválida.')); };
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /**
+     * Lee un archivo PDF desde celular, tablet o PC y elimina bytes residuales posteriores a %%EOF para reducir tamaño.
+     */
+    function leerYOptimizarPdfCliente(file) {
+      return new Promise(function(resolve, reject) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          try {
+            let bytes = new Uint8Array(e.target.result);
+            // Recorte seguro de relleno posterior a %%EOF (frecuente en escáneres móviles)
+            const scanFloor = Math.max(0, bytes.length - 8192);
+            for (let i = bytes.length - 5; i >= scanFloor; i--) {
+              if (bytes[i] === 37 && bytes[i + 1] === 37 && bytes[i + 2] === 69 && bytes[i + 3] === 79 && bytes[i + 4] === 70) {
+                let endPos = i + 5;
+                while (endPos < bytes.length && (bytes[endPos] === 13 || bytes[endPos] === 10)) endPos++;
+                if (endPos < bytes.length - 16) {
+                  bytes = bytes.subarray(0, endPos);
+                }
+                break;
+              }
+            }
+            let binary = '';
+            const chunk = 0x8000;
+            for (let offset = 0; offset < bytes.length; offset += chunk) {
+              binary += String.fromCharCode.apply(null, bytes.subarray(offset, offset + chunk));
+            }
+            resolve('data:application/pdf;base64,' + btoa(binary));
+          } catch (errConv) {
+            reject(errConv);
+          }
+        };
+        reader.onerror = reject;
+        reader.readAsArrayBuffer(file);
+      });
+    }
+
+    async function subirDocumentoDeportista(campoClave, inputEl) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      autocompletarNombreDeportista();
+      const dep = toProperCase(document.getElementById('jug_deportistas').value || '');
+      if (!dep) {
+        inputEl.value = '';
+        toast('Ingresa primero Nombre y Apellidos del deportista para crear su subcarpeta en Drive.', true);
+        document.getElementById('jug_nombre').focus();
+        return;
+      }
+
+      const esFoto3x4 = (campoClave === 'foto_3x4');
+      if (!esFoto3x4 && file.type && file.type.indexOf('pdf') === -1 && !/\.pdf$/i.test(file.name || '')) {
+        inputEl.value = '';
+        toast('Este documento debe adjuntarse en formato PDF.', true);
+        return;
+      }
+      if (!esFoto3x4 && file.size > 22 * 1024 * 1024) {
+        inputEl.value = '';
+        toast('El PDF supera los 22 MB. Escanea el documento en resolución estándar para ahorrar espacio en Drive.', true);
+        return;
+      }
+
+      const stEl = document.getElementById('docStatus_' + campoClave);
+      const infoEl = document.getElementById('docInfo_' + campoClave);
+      if (stEl) stEl.textContent = '⏳ Subiendo...';
+      if (infoEl) infoEl.textContent = esFoto3x4 ? 'Ajustando a 3×4 cm y subiendo...' : 'Optimizando PDF y guardando en Drive...';
+
+      try {
+        const dataUri = esFoto3x4
+          ? await recortarYComprimirFoto3x4(file)
+          : await leerYOptimizarPdfCliente(file);
+
+        if (esFoto3x4) {
+          const prev3x4 = document.getElementById('docPreview_foto_3x4');
+          if (prev3x4) prev3x4.innerHTML = '<img src="' + dataUri + '" alt="3x4">';
+        }
+
+        const res = await rpc('apiSubirDocumentoDeportistaDrive', {
+          deportista: dep,
+          campoClave: campoClave,
+          base64Data: dataUri,
+          mimeType: esFoto3x4 ? 'image/jpeg' : 'application/pdf'
+        });
+
+        if (res && res.ok) {
+          pintarArchivosDocumentosJugador(res.carpetaUrl, res.archivos || []);
+          // Si subió la Foto 3x4 y el campo Link de Foto principal estaba vacío, sincronizarlo también
+          if (esFoto3x4 && res.fileUrl && !document.getElementById('jug_linkFoto').value.trim()) {
+            document.getElementById('jug_linkFoto').value = res.fileUrl;
+            actualizarPreviewFotoLink(res.fileUrl);
+          }
+          toast('✅ ' + res.mensaje);
+        } else {
+          if (stEl) stEl.textContent = '⚠️ Error';
+          if (infoEl) infoEl.textContent = (res && res.mensaje) || 'No se pudo subir el documento.';
+          toast((res && res.mensaje) || 'No se pudo subir el archivo.', true);
+        }
+      } catch (err) {
+        if (stEl) stEl.textContent = '⚠️ Error';
+        if (infoEl) infoEl.textContent = err.message;
+        toast('Error subiendo documento: ' + err.message, true);
+      }
+    }
+
+    // --- Modal Descarga de Informe Personalizado de Deportistas (PDF / CSV / Correo Entrenadores) ---
+    function abrirModalInformeDeportistas() {
+      renderChecklistEquiposInformeDep(true);
+      renderChecklistColumnasInformeDep();
+      document.getElementById('modalInformeDeportistas').classList.add('open');
+      renderIconosDescargaFinanzasFutbol();
+    }
+
+    function cerrarModalInformeDeportistas() {
+      document.getElementById('modalInformeDeportistas').classList.remove('open');
+    }
+
+    function renderChecklistEquiposInformeDep(forzarMarcarTodos) {
+      const cont = document.getElementById('infDep_checklistEquipos');
+      if (!cont) return;
+      const filtroTxt = normalizarTexto((document.getElementById('infDep_buscarEquipo') && document.getElementById('infDep_buscarEquipo').value) || '');
+
+      const prevMarcados = {};
+      let hayPrevios = false;
+      if (!forzarMarcarTodos) {
+        const chks = document.querySelectorAll('.infdep-eq-chk');
+        if (chks.length > 0) {
+          hayPrevios = true;
+          chks.forEach(function(c) { if (c.checked) prevMarcados[normalizarTexto(c.value)] = true; });
+        }
+      }
+
+      const conteoEq = {};
+      (state.jugadores || []).forEach(function(j) {
+        const eq = j.equipo || 'Sin Equipo';
+        conteoEq[eq] = (conteoEq[eq] || 0) + 1;
+      });
+      ((state.catalogos && state.catalogos.equipos) || []).forEach(function(e) {
+        if (e.equipo && conteoEq[e.equipo] === undefined) conteoEq[e.equipo] = 0;
+      });
+
+      const equiposOrdenados = Object.keys(conteoEq).sort(function(a, b) {
+        return a.localeCompare(b, 'es', { sensitivity: 'base', numeric: true });
+      }).filter(function(eq) {
+        return !filtroTxt || normalizarTexto(eq).indexOf(filtroTxt) !== -1;
+      });
+
+      cont.innerHTML = equiposOrdenados.map(function(eq) {
+        const checked = hayPrevios ? !!prevMarcados[normalizarTexto(eq)] : true;
+        return '<label class="check-item">' +
+          '<input type="checkbox" class="infdep-eq-chk" value="' + escapeHtml(eq) + '" ' + (checked ? 'checked' : '') + ' onchange="App.actualizarConteoEquiposInformeDep()">' +
+          '<span>' + escapeHtml(eq) + ' <small style="color:var(--ps-cyan-dark);">(' + (conteoEq[eq] || 0) + ')</small></span>' +
+          '</label>';
+      }).join('') || '<div style="padding:8px;color:#64748B;">No hay equipos que coincidan.</div>';
+
+      actualizarConteoEquiposInformeDep();
+    }
+
+    function actualizarConteoEquiposInformeDep() {
+      const n = document.querySelectorAll('.infdep-eq-chk:checked').length;
+      const el = document.getElementById('infDep_countEquipos');
+      if (el) el.textContent = n;
+    }
+
+    function toggleEquiposInformeDep(marcar) {
+      document.querySelectorAll('.infdep-eq-chk').forEach(function(c) { c.checked = !!marcar; });
+      actualizarConteoEquiposInformeDep();
+    }
+
+    function renderChecklistColumnasInformeDep() {
+      const cont = document.getElementById('infDep_checklistColumnas');
+      if (!cont || cont.children.length > 0) {
+        actualizarConteoCamposInformeDep();
+        return;
+      }
+      cont.innerHTML = COLUMNAS_INFORME_DEPORTISTAS.map(function(col) {
+        return '<label class="check-item">' +
+          '<input type="checkbox" class="infdep-col-chk" value="' + escapeHtml(col.key) + '" data-label="' + escapeHtml(col.label) + '" ' + (col.basica ? 'checked' : '') + ' onchange="App.actualizarConteoCamposInformeDep()">' +
+          '<span>' + escapeHtml(col.label) + '</span>' +
+          '</label>';
+      }).join('');
+      actualizarConteoCamposInformeDep();
+    }
+
+    function toggleColumnasInformeDep(modo) {
+      const setBasicas = {};
+      COLUMNAS_INFORME_DEPORTISTAS.forEach(function(c) { if (c.basica) setBasicas[c.key] = true; });
+      document.querySelectorAll('.infdep-col-chk').forEach(function(chk) {
+        chk.checked = (modo === 'TODOS') ? true : !!setBasicas[chk.value];
+      });
+      actualizarConteoCamposInformeDep();
+    }
+
+    function actualizarConteoCamposInformeDep() {
+      const n = document.querySelectorAll('.infdep-col-chk:checked').length;
+      const el = document.getElementById('infDep_countCampos');
+      if (el) el.textContent = n;
+    }
+
+    async function ejecutarInformeDeportistasPersonalizado(modo) {
+      const equipos = [];
+      document.querySelectorAll('.infdep-eq-chk:checked').forEach(function(c) { equipos.push(c.value); });
+      const columnas = [];
+      document.querySelectorAll('.infdep-col-chk:checked').forEach(function(c) { columnas.push(c.value); });
+
+      if (!equipos.length) {
+        toast('Marca al menos un Equipo en la lista de verificación.', true);
+        return;
+      }
+      if (!columnas.length) {
+        toast('Selecciona al menos un Campo / Columna para incluir en la tabla.', true);
+        return;
+      }
+
+      if (modo === 'CSV') {
+        const setEq = {};
+        equipos.forEach(function(e) { setEq[normalizarTexto(e)] = true; });
+        const filtrados = (state.jugadores || []).filter(function(j) {
+          return !!setEq[normalizarTexto(j.equipo || 'Sin Equipo')];
+        });
+        if (!filtrados.length) {
+          toast('No hay deportistas registrados en los equipos seleccionados.', true);
+          return;
+        }
+        const defsCols = COLUMNAS_INFORME_DEPORTISTAS.filter(function(c) { return columnas.indexOf(c.key) !== -1; });
+        const headersCsv = defsCols.map(function(c) { return c.label; });
+        const rowsCsv = filtrados.map(function(j) {
+          return defsCols.map(function(c) { return j[c.key] !== undefined && j[c.key] !== null ? j[c.key] : ''; });
+        });
+        cerrarModalInformeDeportistas();
+        await descargarCsvCliente('informe_personalizado_deportistas.csv', headersCsv, rowsCsv, 'Gestión Deportistas (Informe Personalizado)');
+        return;
+      }
+
+      cerrarModalInformeDeportistas();
+      mostrarOverlayEnProceso(modo === 'ENVIAR_ENTRENADORES'
+        ? 'Generando tablas PDF por equipo y enviándolas al correo de cada Entrenador...'
+        : 'Generando Informe Personalizado de Deportistas en PDF con Logo del Club...');
+
+      try {
+        const res = await rpc('apiGenerarYEnviarInformeDeportistasPersonalizado', {
+          equipos: equipos,
+          columnas: columnas,
+          modo: modo
+        });
+        ocultarOverlayEstado();
+        if (res && res.ok) {
+          if (modo === 'PDF' && res.pdfBase64) {
+            descargarPdfDesdeBase64(res.pdfBase64, res.nombrePdf);
+          } else if (modo === 'ENVIAR_ENTRENADORES') {
+            mostrarOverlayGuardadoCorrectamente(res.mensaje);
+          }
+          toast(res.mensaje);
+        } else {
+          toast((res && res.mensaje) || 'No se pudo procesar el informe.', true);
+        }
+      } catch (e) {
+        ocultarOverlayEstado();
+      }
+    }
+
     function limpiarFormularioJugador(mostrarAviso) {
       const form = document.getElementById('formJugador');
       if (form) form.reset();
@@ -4364,6 +5080,7 @@
       document.getElementById('jug_avatarPreview').innerHTML = '👤';
       document.getElementById('jug_tiempoPermanencia').value = '0 meses';
       aplicarEstiloEstadoEquipoJugador('', '');
+      resetearTarjetasDocumentosJugador();
       const fotoStatus = document.getElementById('jug_fotoStatus');
       if (fotoStatus) fotoStatus.textContent = 'Se guarda automáticamente en carpeta Drive "fotos jugadores".';
       if (state.catalogos && state.catalogos.estadosJugador && state.catalogos.estadosJugador.indexOf('Matriculado') !== -1) {
@@ -4640,8 +5357,8 @@
 
       tbody.innerHTML = filtrados.map(function(j) {
         const avatar = j.fotoUrl
-          ? '<img src="' + escapeHtml(j.fotoUrl) + '" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid #03060C;">'
-          : '<span style="display:inline-flex;width:32px;height:32px;border-radius:50%;background:#ECFEFF;align-items:center;justify-content:center;">👤</span>';
+          ? '<img src="' + escapeHtml(j.fotoUrl) + '" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid var(--ps-header-bg);">'
+          : '<span style="display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--ps-accent-cyan);align-items:center;justify-content:center;">👤</span>';
 
         return '<tr>' +
           '<td>' + avatar + '</td>' +
@@ -4655,7 +5372,7 @@
           '<td>' + escapeHtml(j.tiempoPermanencia) + '</td>' +
           '<td>' +
             '<div class="btn-row">' +
-              '<button type="button" class="btn btn-outline btn-sm" title="Cargar para editar" onclick="App.editarJugador(' + j.rowNumber + ')">✏️</button>' +
+              '<button type="button" class="btn btn-outline btn-sm" title="Cargar ficha y documentos en Drive" onclick="App.editarJugador(' + j.rowNumber + ')">✏️</button>' +
               '<button type="button" class="btn btn-danger btn-sm" title="Eliminar deportista" onclick="App.eliminarJugador(' + j.rowNumber + ')">🗑️</button>' +
             '</div>' +
           '</td>' +
@@ -4696,6 +5413,7 @@
       document.getElementById('jug_observaciones').value = j.observaciones || '';
 
       actualizarIndicadorModoJugador(true, j.deportistas + ' (' + j.codigo + ')');
+      cargarEstadoDocumentosJugador(j.deportistas);
       document.querySelector('.view-viewport').scrollTo({ top: 0, behavior: 'smooth' });
       toast('✏️ Editando deportista: ' + j.deportistas + '. Pulsa "Editar" o "Guardar" para confirmar.');
     }
@@ -4971,6 +5689,9 @@
         rowNumber: document.getElementById('liq_rowNumber').value,
         equipo: document.getElementById('liq_equipo').value,
         deportistas: document.getElementById('liq_deportistas').value.trim(),
+        codigo: document.getElementById('liq_codigo').value.trim(),
+        nif: document.getElementById('liq_nif').value.trim(),
+        estado: document.getElementById('liq_estado').value.trim(),
         vrMatricula: parseCopInt(document.getElementById('liq_vrMatricula').value),
         descuentoMatricula: parseCopInt(document.getElementById('liq_descMatricula').value),
         vrMensualidad: parseCopInt(document.getElementById('liq_vrMensualidad').value),
@@ -5524,6 +6245,14 @@
       document.getElementById('pag_codPago').value = state.siguienteCodPago || ('RP' + hoyIsoLocal() + '-0001');
       document.getElementById('pag_fechaPago').value = hoyIsoLocal();
       document.getElementById('pag_miniThumbBox').innerHTML = '📷';
+      const campoValor = document.getElementById('pag_valor');
+      if (campoValor) {
+        campoValor.readOnly = false;
+        campoValor.style.backgroundColor = '';
+        campoValor.dataset.autoLiquidado = '';
+      }
+      const hintValor = document.getElementById('pag_valorHint');
+      if (hintValor) hintValor.textContent = '';
       if (state.catalogos && state.catalogos.estadosPago && state.catalogos.estadosPago.indexOf('Facturado') !== -1) {
         document.getElementById('pag_estadoPago').value = 'Facturado';
       }
@@ -5593,7 +6322,7 @@
       actualizarDescripcionYValorPago();
     }
 
-    function actualizarDescripcionYValorPago() {
+    function actualizarDescripcionYValorPago(preservarValorManualEnEdicion) {
       const eq = document.getElementById('pag_equipo').value;
       const eqMap = (state.catalogos && state.catalogos.equiposMap) || {};
       const infoEq = eqMap[normalizarTexto(eq)] || {};
@@ -5608,24 +6337,37 @@
       document.getElementById('pag_descripcion').value = [codEq, dep, con].filter(Boolean).join(' ');
 
       const campoValor = document.getElementById('pag_valor');
-      if (!document.getElementById('pag_rowNumber').value && dep && (ori || con)) {
-        const oriNorm = normalizarTexto(ori);
-        if (oriNorm.indexOf('matricula') === 0 || oriNorm.indexOf('mensualidad') === 0) {
+      const hintEl = document.getElementById('pag_valorHint');
+      if (!campoValor) return;
+
+      const oriNorm = normalizarTexto(ori);
+      const esMatOMens = (oriNorm.indexOf('matricula') === 0 || oriNorm.indexOf('mensualidad') === 0);
+
+      if (esMatOMens) {
+        campoValor.readOnly = true;
+        campoValor.style.backgroundColor = 'var(--ps-accent-cyan)';
+        campoValor.dataset.autoLiquidado = '1';
+        if (hintEl) hintEl.textContent = '(Desde Liquidación • gestionado por tabla)';
+
+        if (dep) {
           const liq = state.liquidaciones.find(function(l) { return normalizarTexto(l.deportistas) === normalizarTexto(dep); });
           if (liq) {
-            if (oriNorm.indexOf('matricula') === 0) {
-              campoValor.value = liq.vrPagarMatricula > 0 ? formatCop(liq.vrPagarMatricula) : '';
-            } else {
-              campoValor.value = liq.vrPagarMensualidad > 0 ? formatCop(liq.vrPagarMensualidad) : '';
-            }
-          } else {
-            campoValor.value = '';
+            const montoLiq = (oriNorm.indexOf('matricula') === 0) ? (liq.vrPagarMatricula || 0) : (liq.vrPagarMensualidad || 0);
+            campoValor.value = formatCop(montoLiq);
+          } else if (!preservarValorManualEnEdicion) {
+            campoValor.value = '$ 0';
           }
-          campoValor.dataset.autoLiquidado = '1';
-        } else if (campoValor.dataset.autoLiquidado === '1') {
-          campoValor.value = '';
-          campoValor.dataset.autoLiquidado = '';
+        } else if (!preservarValorManualEnEdicion) {
+          campoValor.value = '$ 0';
         }
+      } else {
+        campoValor.readOnly = false;
+        campoValor.style.backgroundColor = '';
+        if (hintEl) hintEl.textContent = ori ? '(Editable • se copia a Pagos)' : '';
+        if (campoValor.dataset.autoLiquidado === '1' && !preservarValorManualEnEdicion) {
+          campoValor.value = '';
+        }
+        campoValor.dataset.autoLiquidado = '';
       }
     }
 
@@ -5739,7 +6481,7 @@
 
         return '<tr>' +
           '<td>' + escapeHtml(p.equipo) + '</td>' +
-          '<td><strong style="cursor:pointer; color:#0E7490; text-decoration:underline dotted;" title="Ver historial completo del deportista" onclick="App.seleccionarDeportistaHistorial(\'' + depEsc + '\', true)">' + escapeHtml(p.deportistas) + '</strong></td>' +
+          '<td><strong style="cursor:pointer; color:var(--ps-cyan-dark); text-decoration:underline dotted;" title="Ver historial completo del deportista" onclick="App.seleccionarDeportistaHistorial(\'' + depEsc + '\', true)">' + escapeHtml(p.deportistas) + '</strong></td>' +
           '<td>' + escapeHtml(p.nif || '') + '</td>' +
           '<td><strong>' + escapeHtml(p.codPago) + '</strong></td>' +
           '<td>' + escapeHtml(p.fechaPagoDisplay || '') + '</td>' +
@@ -5776,6 +6518,7 @@
       actualizarConceptosDependientes('pag_origen', 'pag_concepto', p.concepto || '');
       document.getElementById('pag_descripcion').value = p.descripcion || '';
       document.getElementById('pag_valor').value = formatCop(p.valor);
+      actualizarDescripcionYValorPago(true);
       seleccionarOpcionCaseInsensitive('pag_estadoPago', p.estadoPago || 'Facturado');
       seleccionarOpcionCaseInsensitive('pag_medioPago', p.medioPago || '');
       document.getElementById('pag_numTransaccion').value = p.numTransaccion || '';
@@ -6564,6 +7307,28 @@
       descargarCsvCliente('liquidacion_por_estados.csv', headers, rows, 'Dashboard Liquidaciones');
     }
 
+    async function descargarLiquidacionesPdf() {
+      const filtros = {
+        equipo: document.getElementById('dl_equipo').value,
+        deportistas: document.getElementById('dl_deportista').value.trim(),
+        estado: document.getElementById('dl_estado').value,
+        motivacionDescuento: document.getElementById('dl_motivacion').value
+      };
+      mostrarOverlayEnProceso('Generando Informe Ejecutivo de Liquidaciones en PDF con Logo del Club...');
+      try {
+        const res = await rpc('apiGenerarInformeLiquidacionesPdf', filtros);
+        ocultarOverlayEstado();
+        if (res && res.ok && res.pdfBase64) {
+          descargarPdfDesdeBase64(res.pdfBase64, res.nombrePdf);
+          toast(res.mensaje);
+        } else {
+          toast((res && res.mensaje) || 'No se pudo generar el informe PDF de liquidaciones.', true);
+        }
+      } catch (e) {
+        ocultarOverlayEstado();
+      }
+    }
+
     // ==================== 6B. MOVIMIENTOS DE PAGOS POR PERIODOS Y RECIBOS PDF ====================
     function alCambiarSelectorPeriodoMovimientos() {
       const per = document.getElementById('mov_periodo').value;
@@ -6805,7 +7570,7 @@
 
     function imprimirReciboActual() {
       if (!state.ultimoReciboHtml) return;
-      const win = window.open('', '_blank', 'width=840,height=620');
+      const win = window.open('', '_blank', 'width=620,height=880');
       if (!win) {
         toast('Permite ventanas emergentes para imprimir o abre el PDF en Drive.', true);
         return;
@@ -6816,7 +7581,7 @@
       setTimeout(function() {
         win.focus();
         win.print();
-      }, 350);
+      }, 380);
     }
 
     async function generarRecibosPdfFaltantesPeriodo() {
@@ -7008,15 +7773,32 @@
         return;
       }
 
-      // Formulario dinámico para las demás tablas de Configuración (1..11) con 4 botones animados
+      // Formulario dinámico para las demás tablas de Configuración (1..12) con 4 botones animados
       const rowEdit = state.configEdicionRow || (activa.editableRowSingle && activa.rows[0] ? activa.rows[0] : null);
       const rowNumberVal = rowEdit ? rowEdit._rowNumber : '';
       const esModoEdicion = !!rowNumberVal;
+      const etiquetasPaleta = [
+        'Color 1 (Primario Institucional — Encabezado y Menú)',
+        'Color 2 (Secundario Club — Botones y Tablas)',
+        'Color 3 (Acento Vistoso — Bordes e Interacción)',
+        'Color 4 (Superficie Suave — Tarjetas y Contraste)'
+      ];
+      const defaultsPaleta = ['#0B2249', '#153E7E', '#0284C7', '#EFF6FF'];
 
       const camposHtml = activa.headers.map(function(h, idxCol) {
         const esCalculada = (activa.columnasCalculadas || []).indexOf(idxCol) !== -1;
-        const val = rowEdit ? (rowEdit[h] || '') : '';
+        const val = rowEdit ? (rowEdit[h] || '') : (activa.esPaletaColores ? defaultsPaleta[idxCol] || '#0B2249' : '');
         const esPin = (activa.esSeguridad && h === 'PIN');
+        if (activa.esPaletaColores) {
+          const hexClean = /^#[0-9A-Fa-f]{6}$/.test(String(val).trim()) ? String(val).trim().toUpperCase() : (defaultsPaleta[idxCol] || '#0B2249');
+          return '<div class="field-group">' +
+            '<label>' + escapeHtml(etiquetasPaleta[idxCol] || h) + '</label>' +
+            '<div style="display:flex; align-items:center; gap:8px;">' +
+              '<input type="color" value="' + escapeHtml(hexClean) + '" style="width:46px; height:38px; border:1px solid #CBD5E1; border-radius:8px; padding:2px; cursor:pointer; background:#FFFFFF;" oninput="this.nextElementSibling.value=this.value.toUpperCase()">' +
+              '<input type="text" data-cfg-field="' + escapeHtml(h) + '" class="field-control" maxlength="7" value="' + escapeHtml(hexClean) + '" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value)) this.previousElementSibling.value=this.value">' +
+            '</div>' +
+            '</div>';
+        }
         return '<div class="field-group">' +
           '<label>' + escapeHtml(h) + (esCalculada ? ' (Automático)' : '') + '</label>' +
           '<input type="text" data-cfg-field="' + escapeHtml(h) + '" class="field-control" ' +
@@ -7031,7 +7813,11 @@
           if (activa.esSeguridad && h === 'PIN') {
             return '<td>••••••</td>';
           }
-          return '<td>' + escapeHtml(r[h] || '') + '</td>';
+          const vCelda = r[h] || '';
+          if (activa.esPaletaColores && /^#[0-9A-Fa-f]{6}$/.test(String(vCelda).trim())) {
+            return '<td><span style="display:inline-flex;align-items:center;gap:8px;"><span style="display:inline-block;width:22px;height:22px;border-radius:6px;background:' + escapeHtml(vCelda) + ';border:1px solid #94A3B8;"></span><strong>' + escapeHtml(vCelda) + '</strong></span></td>';
+          }
+          return '<td>' + escapeHtml(vCelda) + '</td>';
         }).join('');
 
         const btnDel = activa.editableRowSingle
@@ -7047,8 +7833,9 @@
 
       panel.innerHTML =
         '<form id="cfg_formDinamico" class="ps-section-box cyan-tint" onsubmit="App.guardarFilaConfig(event, \'' + activa.clave + '\', \'' + rowNumberVal + '\')">' +
-          '<div class="ps-section-title">' +
+          '<div class="ps-section-title" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
             '<span>' + escapeHtml(activa.titulo) + '</span>' +
+            (activa.esPaletaColores ? '<button type="button" class="btn btn-outline btn-sm" onclick="App.restaurarPaletaInstitucionalConfig()">🎨 Restaurar Paleta Institucional del Club</button>' : '') +
           '</div>' +
           '<div class="form-grid">' + camposHtml + '</div>' +
           '<div class="crud-toolbar">' +
@@ -7071,6 +7858,19 @@
             (filasTabla || '<tr><td colspan="' + (activa.headers.length + 1) + '" style="text-align:center; padding:16px;">Sin registros.</td></tr>') +
           '</tbody></table>' +
         '</div>';
+    }
+
+    function restaurarPaletaInstitucionalConfig() {
+      const paleta = ['#0B2249', '#153E7E', '#0284C7', '#EFF6FF'];
+      const inputs = document.querySelectorAll('#cfg_formDinamico [data-cfg-field]');
+      inputs.forEach(function(inp, idx) {
+        const hex = paleta[idx] || '#0B2249';
+        inp.value = hex;
+        if (inp.previousElementSibling && inp.previousElementSibling.type === 'color') {
+          inp.previousElementSibling.value = hex;
+        }
+      });
+      toast('🎨 Paleta institucional de Corporación Deportiva Área Chica cargada. Pulsa "Guardar" para aplicarla.');
     }
 
     function prepararEdicionConfig(idxFila) {
@@ -7185,6 +7985,8 @@
         chkPol.checked = !!res.politica.soloPropietarioDescargas;
       }
 
+      renderEstadoProteccionHojasUI(res.proteccionHojas);
+
       const tbody = document.getElementById('aud_tablaEventosBody');
       if (!state.auditoriaEventos.length) {
         tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px;">No hay eventos registrados para este filtro.</td></tr>';
@@ -7194,7 +7996,7 @@
       tbody.innerHTML = state.auditoriaEventos.map(function(ev) {
         const t = normalizarTexto(ev.tipo);
         let badgeCls = 'badge-facturado';
-        if (t === 'ingreso' || t === 'creacion') badgeCls = 'badge-pagado';
+        if (t === 'ingreso' || t === 'creacion' || t === 'seguridad') badgeCls = 'badge-pagado';
         else if (t === 'eliminacion' || t.indexOf('bloquea') !== -1 || t.indexOf('fallido') !== -1) badgeCls = 'badge-mora';
         else if (t === 'edicion') badgeCls = 'badge-plazo';
 
@@ -7209,6 +8011,49 @@
           '<td>' + escapeHtml(ev.dispositivo) + '</td>' +
           '</tr>';
       }).join('');
+    }
+
+    function renderEstadoProteccionHojasUI(protInfo) {
+      const lblResumen = document.getElementById('aud_resumenHojasProtegidas');
+      const boxLista = document.getElementById('aud_listaEstadoHojas');
+      if (!protInfo || !Array.isArray(protInfo.hojas)) {
+        if (lblResumen) lblResumen.textContent = 'Sin datos';
+        return;
+      }
+      if (lblResumen) {
+        lblResumen.textContent = protInfo.todasProtegidas
+          ? ('🔒 ' + protInfo.totalProtegidas + ' de ' + protInfo.totalHojas + ' hojas bloqueadas • App Web 100% operativa')
+          : ('⚠️ ' + protInfo.totalProtegidas + ' de ' + protInfo.totalHojas + ' hojas bloqueadas');
+      }
+      if (boxLista) {
+        boxLista.innerHTML = protInfo.hojas.map(function(h) {
+          const cls = h.protegida ? 'badge badge-pagado' : 'badge badge-plazo';
+          const ico = h.protegida ? '🔒 ' : '🔓 ';
+          return '<span class="' + cls + '" style="padding:5px 10px; font-size:11.5px;">' + ico + escapeHtml(h.nombre) + '</span>';
+        }).join('');
+      }
+    }
+
+    async function configurarBloqueoHojasPaySoccer(bloquear) {
+      if (!bloquear && !confirm('¿Deseas desbloquear temporalmente las hojas de 🟢PAYSOCCER para edición manual directa?')) {
+        return;
+      }
+      mostrarOverlayEnProceso(bloquear
+        ? 'Bloqueando todas las hojas de 🟢PAYSOCCER sin afectar la recolección de la App Web...'
+        : 'Desbloqueando hojas de 🟢PAYSOCCER...');
+      try {
+        const res = await rpc('apiConfigurarBloqueoHojasSpreadsheet', { bloquear: !!bloquear });
+        if (res && res.ok) {
+          renderEstadoProteccionHojasUI(res.proteccionHojas);
+          mostrarOverlayGuardadoCorrectamente(res.mensaje);
+          await cargarModuloAuditoria();
+        } else {
+          ocultarOverlayEstado();
+          toast((res && res.mensaje) || 'No tienes permisos para cambiar el bloqueo de hojas.', true);
+        }
+      } catch (e) {
+        ocultarOverlayEstado();
+      }
     }
 
     async function cambiarPoliticaDescargas(checked) {
@@ -7330,6 +8175,16 @@
       recalcularEdadYPermanenciaCliente: recalcularEdadYPermanenciaCliente,
       actualizarPreviewFotoLink: actualizarPreviewFotoLink,
       subirFotoJugadorSeleccionada: subirFotoJugadorSeleccionada,
+      subirDocumentoDeportista: subirDocumentoDeportista,
+      abrirSubcarpetaDocumentosJugador: abrirSubcarpetaDocumentosJugador,
+      abrirModalInformeDeportistas: abrirModalInformeDeportistas,
+      cerrarModalInformeDeportistas: cerrarModalInformeDeportistas,
+      renderChecklistEquiposInformeDep: renderChecklistEquiposInformeDep,
+      actualizarConteoEquiposInformeDep: actualizarConteoEquiposInformeDep,
+      toggleEquiposInformeDep: toggleEquiposInformeDep,
+      toggleColumnasInformeDep: toggleColumnasInformeDep,
+      actualizarConteoCamposInformeDep: actualizarConteoCamposInformeDep,
+      ejecutarInformeDeportistasPersonalizado: ejecutarInformeDeportistasPersonalizado,
       guardarJugador: guardarJugador,
       renderTablaJugadores: renderTablaJugadores,
       editarJugador: editarJugador,
@@ -7347,6 +8202,7 @@
       filtrarSubformLiqPorEstado: filtrarSubformLiqPorEstado,
       filtrarDashLiquidacionPorEstado: filtrarDashLiquidacionPorEstado,
       exportarTablaLiquidacionEstadosCsv: exportarTablaLiquidacionEstadosCsv,
+      descargarLiquidacionesPdf: descargarLiquidacionesPdf,
       editarLiquidacion: editarLiquidacion,
       eliminarLiquidacion: eliminarLiquidacion,
       abrirModalVentanaFacturacion: abrirModalVentanaFacturacion,
@@ -7425,9 +8281,11 @@
       guardarFilaConfig: guardarFilaConfig,
       agregarConceptoConfig: agregarConceptoConfig,
       eliminarFilaConfig: eliminarFilaConfig,
+      restaurarPaletaInstitucionalConfig: restaurarPaletaInstitucionalConfig,
       cargarModuloAuditoria: cargarModuloAuditoria,
       cargarModuloAuditoriaDebounce: cargarModuloAuditoriaDebounce,
       cambiarPoliticaDescargas: cambiarPoliticaDescargas,
+      configurarBloqueoHojasPaySoccer: configurarBloqueoHojasPaySoccer,
       exportarBitacoraAuditoriaCsv: exportarBitacoraAuditoriaCsv,
       abrirGuiaInstalacionApp: abrirGuiaInstalacionApp,
       cerrarGuiaInstalacionApp: cerrarGuiaInstalacionApp,
