@@ -1,4 +1,4 @@
-const CACHE_NAME = 'paysoccer-shell-v5';
+const CACHE_NAME = 'paysoccer-shell-v6';
 const SHELL_ASSETS = [
   './',
   './index.html',
