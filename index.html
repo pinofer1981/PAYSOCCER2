@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0B2249">
+  <meta name="theme-color" content="#03060C">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="PAYSOCCER">
@@ -970,9 +970,117 @@
     background: #FFFFFF;
     width: 100%;
     max-width: 560px;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
     border-radius: 14px;
     overflow: hidden;
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  }
+
+  .modal-header {
+    background: linear-gradient(135deg, var(--ps-header-bg), var(--ps-cyan-dark));
+    color: #FFFFFF;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .modal-header h3 {
+    font-size: 14.5px;
+    font-weight: 800;
+    margin: 0;
+    color: #FFFFFF;
+  }
+
+  .modal-header .btn-outline {
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  .modal-body {
+    padding: 16px 18px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .modal-footer {
+    padding: 12px 18px;
+    border-top: 1px solid var(--ps-border);
+    background: #F8FAFC;
+    flex-shrink: 0;
+  }
+
+  .auth-recover-link {
+    background: none;
+    border: none;
+    color: var(--ps-cyan-dark);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 4px 6px;
+  }
+
+  .auth-recover-link:hover {
+    color: var(--ps-cyan-strong);
+  }
+
+  .birthday-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+
+  .birthday-card {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--ps-accent-border);
+    background: linear-gradient(135deg, #FFFFFF 0%, var(--ps-accent-cyan) 100%);
+    box-shadow: 0 3px 12px rgba(11, 34, 73, 0.06);
+  }
+
+  .birthday-avatar {
+    width: 58px;
+    height: 76px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid var(--ps-cyan-strong);
+    background: #FFFFFF;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    overflow: hidden;
+  }
+
+  .birthday-age-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #F59E0B;
+  }
+
+  .birthday-sent-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: #D1FAE5;
+    color: #065F46;
   }
 
   .loading-bar {
@@ -1520,7 +1628,13 @@
         🔐 Ingresar al Aplicativo
       </button>
 
-      <div style="display:flex; justify-content:center; margin-top:12px;">
+      <div style="text-align:center; margin-top:10px;">
+        <button type="button" class="auth-recover-link" onclick="App.mostrarFormularioRecuperacion()">
+          🔑 ¿Olvidaste tu usuario o PIN? Recuperar acceso por correo
+        </button>
+      </div>
+
+      <div style="display:flex; justify-content:center; margin-top:10px;">
         <button type="button" class="btn btn-download-fs btn-sm" onclick="App.abrirGuiaInstalacionApp()" style="width:100%; height:36px;">
           <span class="fs-dl-svg"></span>
           <span>Instalar / Descargar App en Celular o PC</span>
@@ -1554,6 +1668,62 @@
       <button type="submit" class="btn btn-cyan" style="width:100%; height:44px;">
         ✅ Guardar Nuevo PIN y Entrar
       </button>
+    </form>
+
+    <!-- Paso 3: Recuperación de Usuario y PIN enviando enlace seguro al correo registrado -->
+    <form id="recoverAccessForm" class="auth-card-body" style="display:none;" onsubmit="App.procesarSolicitudRecuperacion(event)" autocomplete="off">
+      <div class="ps-section-box cyan-tint" style="margin-bottom:14px; padding:11px 13px;">
+        <strong style="display:block; font-size:13px; color:#0B2249;">📩 Recuperar Usuario y PIN</strong>
+        <span style="font-size:12px; color:#0F172A;">Ingresa tu <strong>correo electrónico</strong> o <strong>nombre completo autorizado</strong>. Te enviaremos un enlace a tu correo registrado con tu usuario y la opción de definir un nuevo PIN.</span>
+      </div>
+
+      <div class="field-group" style="margin-bottom:14px;">
+        <label for="recoverIdentityInput">👤 Correo Electrónico o Nombres Completos</label>
+        <input type="text" id="recoverIdentityInput" class="field-control" placeholder="tu@correo.com o Nombre Completo" required autocomplete="off">
+      </div>
+
+      <div id="recoverErrorMsg" style="display:none; color:#DC2626; background:#FEE2E2; padding:9px 12px; border-radius:8px; font-size:12.5px; margin-bottom:12px; font-weight:600;"></div>
+      <div id="recoverSuccessMsg" style="display:none; color:#065F46; background:#D1FAE5; padding:10px 12px; border-radius:8px; font-size:12.5px; margin-bottom:12px; font-weight:600;"></div>
+
+      <button type="submit" class="btn btn-cyan" style="width:100%; height:44px; font-size:14px;">
+        📨 Enviar Enlace de Recuperación
+      </button>
+
+      <div style="text-align:center; margin-top:12px;">
+        <button type="button" class="auth-recover-link" onclick="App.volverALoginPin()">
+          ← Volver al inicio de sesión
+        </button>
+      </div>
+    </form>
+
+    <!-- Paso 4: Restablecimiento de PIN cuando el usuario abre el enlace enviado a su correo -->
+    <form id="resetPinTokenForm" class="auth-card-body" style="display:none;" onsubmit="App.procesarRestablecimientoPinToken(event)">
+      <div id="resetRecoveredUserBox" class="ps-section-box cyan-tint" style="margin-bottom:14px; padding:11px 13px;">
+        <strong style="display:block; font-size:13px; color:#0B2249;">🔓 Usuario Verificado</strong>
+        <span style="font-size:12px; color:#0F172A;">Validando enlace de recuperación...</span>
+      </div>
+
+      <div class="field-group" style="margin-bottom:12px;">
+        <label for="resetNewPinInput">Nuevo PIN (6 dígitos numéricos)</label>
+        <input type="password" id="resetNewPinInput" class="field-control pin-input" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="••••••" required oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)">
+      </div>
+
+      <div class="field-group" style="margin-bottom:16px;">
+        <label for="resetConfirmPinInput">Confirmar Nuevo PIN</label>
+        <input type="password" id="resetConfirmPinInput" class="field-control pin-input" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="••••••" required oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)">
+      </div>
+
+      <div id="resetPinErrorMsg" style="display:none; color:#DC2626; background:#FEE2E2; padding:9px 12px; border-radius:8px; font-size:12.5px; margin-bottom:14px; font-weight:600;"></div>
+
+      <button type="submit" class="btn btn-act-guardar" style="width:100%; height:44px;">
+        ✅ Restablecer PIN e Ingresar
+      </button>
+
+      <div style="text-align:center; margin-top:12px;">
+        <button type="button" class="auth-recover-link" onclick="App.volverALoginPin()">
+          ← Cancelar y volver al ingreso
+        </button>
+      </div>
     </form>
   </div>
 </div>
@@ -1707,6 +1877,27 @@
   </div>
 </div>
 
+<!-- Apartado Especial: Cumpleaños del Día HOY + Tarjeta Automática Personalizada -->
+<div class="ps-card" id="homeCardCumpleanos">
+  <div class="ps-card-header">
+    <h3>🎂 Cumpleaños de HOY (<span id="homeFechaCumpleHoy">—</span> • <span id="homeCountCumpleHoy">0</span>)</h3>
+    <div class="btn-row" style="flex-wrap:wrap; margin-left:auto;">
+      <button type="button" id="homeBtnTriggerCumple" class="btn btn-outline btn-sm" onclick="App.toggleTriggerCumpleanosDiario()">
+        ⏰ Auto 7:00 AM: Inactivo
+      </button>
+      <button type="button" id="homeBtnEnviarTodosCumple" class="btn btn-cyan btn-sm" onclick="App.enviarTodasTarjetasCumpleanosHoy()" style="display:none;">
+        🚀 Enviar Tarjetas Hoy (Correo + WhatsApp)
+      </button>
+    </div>
+  </div>
+  <div class="ps-card-body">
+    <div id="homeCumpleanosGrid" class="birthday-grid">
+      <div style="grid-column:1/-1; text-align:center; padding:14px; color:#64748B;">Verificando cumpleaños del día...</div>
+    </div>
+    <div id="homeProximosCumpleBox" style="display:none; margin-top:12px;"></div>
+  </div>
+</div>
+
 <div class="charts-grid-2">
   <!-- Últimos Pagos y Facturaciones -->
   <div class="ps-card">
@@ -1761,6 +1952,27 @@
   </div>
 </div>
 
+<!-- Modal Vista Previa Tarjeta de Cumpleaños Personalizada -->
+<div id="modalPreviewTarjetaCumple" class="modal-overlay" onclick="if(event.target===this) App.cerrarModalTarjetaCumple()">
+  <div class="modal-box" style="max-width:460px;">
+    <div class="ps-card-header">
+      <h3 id="cumplePreviewTitulo">🎂 Tarjeta de Cumpleaños</h3>
+      <button type="button" class="icon-btn" onclick="App.cerrarModalTarjetaCumple()">✕</button>
+    </div>
+    <div class="modal-body" style="text-align:center;">
+      <img id="cumplePreviewImg" src="" alt="Tarjeta de Cumpleaños Personalizada" style="max-width:100%; max-height:60vh; border-radius:12px; box-shadow:0 8px 24px rgba(11,34,73,0.22); margin:0 auto;">
+      <p id="cumplePreviewMeta" style="font-size:12px; color:#475569; margin-top:10px;"></p>
+    </div>
+    <div class="modal-footer" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="App.descargarTarjetaCumpleActual()">⬇️ Descargar Imagen</button>
+      <div class="btn-row">
+        <button type="button" class="btn btn-act-guardar btn-sm" id="cumplePreviewBtnEnviar" onclick="App.enviarTarjetaDesdePreview()">📧📲 Enviar Correo + WhatsApp</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="App.cerrarModalTarjetaCumple()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
         </section>
 
         <!-- 2. FORMULARIOS EN PESTAÑAS/TARJETAS: GESTIÓN DEPORTISTAS | LIQUIDACIÓN | FACTURACIÓN Y PAGOS -->
@@ -1807,10 +2019,6 @@
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-left:auto;">
         <datalist id="datalistFiltroJugadoresTop"></datalist>
         <input type="search" id="jug_filtroTopDeportistaNif" list="datalistFiltroJugadoresTop" class="field-control" style="height:34px; width:265px; background:#FFFFFF; color:#0F172A;" placeholder="🔍 Filtrar por Deportistas o NIF Jugador..." oninput="App.filtrarYCargarDesdeBarraJugador(this.value)" onchange="App.filtrarYCargarDesdeBarraJugador(this.value)">
-        <button type="button" class="btn btn-download-fs btn-sm" onclick="App.abrirModalInformeDeportistas()" title="Descargar informe por equipos/campos o enviar a entrenadores">
-          <span class="fs-dl-svg"></span>
-          <span>Descargar Informe</span>
-        </button>
         <button type="button" class="btn btn-outline btn-sm" onclick="App.limpiarFormularioJugador(true)">🧹 Nuevo / Limpiar</button>
       </div>
     </div>
@@ -2170,7 +2378,7 @@
   </div>
 
   <!-- ==================== MODAL: DESCARGA DE INFORME PERSONALIZADO & ENVÍO A ENTRENADORES ==================== -->
-  <div class="modal-backdrop" id="modalInformeDeportistas">
+  <div class="modal-overlay" id="modalInformeDeportistas" onclick="if(event.target===this) App.cerrarModalInformeDeportistas()">
     <div class="modal-box" style="max-width:780px;">
       <div class="modal-header">
         <h3>📥 Informe Personalizado de Deportistas (PDF • CSV • Correo Entrenadores)</h3>
@@ -2734,7 +2942,7 @@
       <div class="form-grid" style="margin-bottom:16px;">
         <div class="field-group">
           <label for="fac_origen">Origen *</label>
-          <select id="fac_origen" class="field-control" onchange="App.actualizarConceptosDependientes('fac_origen', 'fac_concepto')">
+          <select id="fac_origen" class="field-control" onchange="App.actualizarConceptosDependientes('fac_origen', 'fac_concepto'); App.alCambiarOrigenModalFacturacion()">
             <option value="">Seleccione origen...</option>
           </select>
         </div>
@@ -2749,6 +2957,7 @@
         <div class="field-group">
           <label for="fac_valorOpcional">Valor Fijo Opcional ($ COP)</label>
           <input type="text" id="fac_valorOpcional" class="field-control" inputmode="numeric" placeholder="Vacío = Liquidación (resta descuentos)" oninput="App.formatearInputCopEnVivo(this)">
+          <small id="fac_valorHint" style="font-size:11px; color:var(--ps-cyan-dark); margin-top:2px;"></small>
         </div>
       </div>
 
@@ -3730,7 +3939,7 @@
 <div class="ps-card">
   <div class="ps-card-header">
     <h3>⚙️ Cuadro de Controles de Configuración (Hoja: Configuracion)</h3>
-    <span style="font-size:12px; color:#EFF6FF;">Selecciona cualquiera de los 12 módulos (incluye Colores Corporativos)</span>
+    <span style="font-size:12px; color:#EFF6FF;">Selecciona cualquiera de los 14 módulos (incluye Colores Corporativos, Cumpleaños y WhatsApp Automático)</span>
   </div>
   <div class="ps-card-body">
     <div id="cfg_navBotones" class="btn-row" style="margin-bottom:16px;"></div>
@@ -3755,7 +3964,7 @@
       <div class="ps-card-body">
         <div id="reciboPreviewContainer" class="receipt-preview-frame"></div>
         <div class="btn-row" style="justify-content:flex-end; margin-top:16px;">
-          <a id="btnReciboWhatsapp" href="#" target="_blank" rel="noopener" class="btn btn-outline" style="display:none;">📲 Enviar por WhatsApp</a>
+          <button type="button" id="btnReciboWhatsapp" class="btn btn-outline" style="display:none;" onclick="App.enviarReciboActualPorWhatsapp()">📲 Enviar por WhatsApp</button>
           <button type="button" class="btn btn-outline" onclick="App.imprimirReciboActual()">🖨️ Imprimir</button>
           <a id="btnReciboDrivePdf" href="#" target="_blank" rel="noopener" class="btn btn-download-fs">
             <span class="fs-dl-svg"></span>
@@ -3841,10 +4050,15 @@
         configuredUrl = DEFAULT_EXEC_URL;
       }
       window.PAYSOCCER_API_URL = configuredUrl;
+      var recToken = "";
+      try {
+        recToken = new URLSearchParams(window.location.search).get("recuperar") || "";
+      } catch (_) {}
       window.PAYSOCCER_BOOT = {
         initialModule: "home",
         isWebApp: true,
-        apiEndpointUrl: configuredUrl
+        apiEndpointUrl: configuredUrl,
+        recoveryToken: recToken
       };
       if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
         window.addEventListener("load", function() {
@@ -3884,6 +4098,11 @@
       configEdicionRow: null,
       historialRowSeleccionado: null,
       auditoriaEventos: [],
+      recoveryTokenActivo: '',
+      cumpleanosHoy: [],
+      proximosCumpleanos: [],
+      cumplePreviewActivo: null,
+      ultimoReciboWhatsapp: null,
       deferredInstallPrompt: null,
       charts: {
         edades: null,
@@ -4216,11 +4435,157 @@
       await inicializarAplicacion();
     }
 
+    function mostrarFormularioRecuperacion() {
+      ['loginPinForm', 'changePinForm', 'resetPinTokenForm'].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+      const recForm = document.getElementById('recoverAccessForm');
+      if (recForm) recForm.style.display = 'block';
+      const errBox = document.getElementById('recoverErrorMsg');
+      const okBox = document.getElementById('recoverSuccessMsg');
+      if (errBox) errBox.style.display = 'none';
+      if (okBox) okBox.style.display = 'none';
+      const inp = document.getElementById('recoverIdentityInput');
+      const emailPre = document.getElementById('authEmail');
+      if (inp) {
+        inp.value = (emailPre && emailPre.value.trim()) || '';
+        inp.focus();
+      }
+    }
+
+    function volverALoginPin() {
+      state.recoveryTokenActivo = '';
+      ['changePinForm', 'recoverAccessForm', 'resetPinTokenForm'].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+      const loginForm = document.getElementById('loginPinForm');
+      if (loginForm) loginForm.style.display = 'block';
+      const errBox = document.getElementById('authErrorMsg');
+      if (errBox) errBox.style.display = 'none';
+    }
+
+    async function procesarSolicitudRecuperacion(ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      const errBox = document.getElementById('recoverErrorMsg');
+      const okBox = document.getElementById('recoverSuccessMsg');
+      if (errBox) errBox.style.display = 'none';
+      if (okBox) okBox.style.display = 'none';
+
+      const idVal = document.getElementById('recoverIdentityInput').value.trim();
+      if (!idVal) return;
+
+      let baseUrl = '';
+      try {
+        if (!(typeof google !== 'undefined' && google.script && google.script.run) && location && /^https?:$/i.test(location.protocol)) {
+          baseUrl = location.origin + location.pathname;
+        }
+      } catch (_) {}
+
+      try {
+        const res = await rpc('apiSolicitarRecuperacionAcceso', idVal, baseUrl, detectarDispositivoCliente());
+        if (res && res.ok) {
+          if (okBox) {
+            okBox.textContent = res.mensaje;
+            okBox.style.display = 'block';
+          }
+          toast('📨 Enlace de recuperación enviado a ' + (res.correoEnmascarado || 'tu correo'));
+        } else {
+          if (errBox) {
+            errBox.textContent = (res && res.mensaje) || 'No fue posible enviar el enlace de recuperación.';
+            errBox.style.display = 'block';
+          }
+        }
+      } catch (e) {
+        if (errBox) {
+          errBox.textContent = e.message || 'Error solicitando recuperación.';
+          errBox.style.display = 'block';
+        }
+      }
+    }
+
+    async function validarYAbrirRecuperacionPorToken(token) {
+      const t = String(token || '').trim();
+      if (!t) return;
+      ['loginPinForm', 'changePinForm', 'recoverAccessForm'].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+      const resetForm = document.getElementById('resetPinTokenForm');
+      const box = document.getElementById('resetRecoveredUserBox');
+      const errBox = document.getElementById('resetPinErrorMsg');
+      if (resetForm) resetForm.style.display = 'block';
+      if (errBox) errBox.style.display = 'none';
+
+      try {
+        const res = await rpc('apiValidarTokenRecuperacion', t);
+        if (res && res.ok) {
+          state.recoveryTokenActivo = t;
+          const emailInp = document.getElementById('authEmail');
+          if (emailInp && res.correo) emailInp.value = res.correo;
+          if (box) {
+            box.innerHTML =
+              '<strong style="display:block; font-size:13px; color:#0B2249;">🔓 Usuario Autorizado Recuperado</strong>' +
+              '<span style="display:block; font-size:13.5px; font-weight:800; color:#0284C7; margin-top:3px;">👤 Usuario: ' + escapeHtml(res.correo) + '</span>' +
+              '<span style="display:block; font-size:11.5px; color:#475569; margin-top:2px;">' + escapeHtml(res.nombre) + ' (' + escapeHtml(res.rol || 'Autorizado') + ') • Define ahora tu nuevo PIN de 6 dígitos.</span>';
+          }
+        } else {
+          if (box) {
+            box.innerHTML = '<strong style="display:block; font-size:13px; color:#991B1B;">⚠️ Enlace de recuperación no disponible</strong>';
+          }
+          if (errBox) {
+            errBox.textContent = (res && res.mensaje) || 'El enlace ha expirado o ya fue usado.';
+            errBox.style.display = 'block';
+          }
+        }
+      } catch (e) {
+        if (errBox) {
+          errBox.textContent = e.message || 'No fue posible validar el enlace.';
+          errBox.style.display = 'block';
+        }
+      }
+    }
+
+    async function procesarRestablecimientoPinToken(ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      const errBox = document.getElementById('resetPinErrorMsg');
+      if (errBox) errBox.style.display = 'none';
+      const nuevo = document.getElementById('resetNewPinInput').value.trim();
+      const confirma = document.getElementById('resetConfirmPinInput').value.trim();
+
+      try {
+        const res = await rpc('apiRestablecerPinConToken', state.recoveryTokenActivo, nuevo, confirma, detectarDispositivoCliente());
+        if (!res || !res.ok) {
+          if (errBox) {
+            errBox.textContent = (res && res.mensaje) || 'No se pudo restablecer el PIN.';
+            errBox.style.display = 'block';
+          }
+          return;
+        }
+        state.recoveryTokenActivo = '';
+        document.getElementById('resetNewPinInput').value = '';
+        document.getElementById('resetConfirmPinInput').value = '';
+        toast(res.mensaje);
+        finalizarAutenticacionExitosa(res.usuario);
+      } catch (e) {
+        if (errBox) {
+          errBox.textContent = e.message || 'Error al restablecer PIN.';
+          errBox.style.display = 'block';
+        }
+      }
+    }
+
     function cerrarSesion() {
       state.usuario = null;
+      state.recoveryTokenActivo = '';
       document.getElementById('authPin').value = '';
       document.getElementById('loginPinForm').style.display = 'block';
       document.getElementById('changePinForm').style.display = 'none';
+      const rf = document.getElementById('recoverAccessForm');
+      if (rf) rf.style.display = 'none';
+      const rpf = document.getElementById('resetPinTokenForm');
+      if (rpf) rpf.style.display = 'none';
       document.getElementById('appShell').style.display = 'none';
       document.getElementById('authScreen').style.display = 'flex';
     }
@@ -4634,6 +4999,347 @@
             '<td>' + escapeHtml(e.estadoEquipo) + '</td>' +
             '</tr>';
         }).join('');
+      }
+
+      renderizarApartadoCumpleanosHome(home);
+    }
+
+    function renderizarApartadoCumpleanosHome(home) {
+      state.cumpleanosHoy = home.cumpleanosHoy || [];
+      state.proximosCumpleanos = home.proximosCumpleanos || [];
+
+      const elFecha = document.getElementById('homeFechaCumpleHoy');
+      const elCount = document.getElementById('homeCountCumpleHoy');
+      const grid = document.getElementById('homeCumpleanosGrid');
+      const proxBox = document.getElementById('homeProximosCumpleBox');
+      const btnTrigger = document.getElementById('homeBtnTriggerCumple');
+      const btnEnviarTodos = document.getElementById('homeBtnEnviarTodosCumple');
+
+      if (elFecha) elFecha.textContent = home.fechaHoyDisplay || hoyIsoLocal();
+      if (elCount) elCount.textContent = state.cumpleanosHoy.length;
+
+      if (btnTrigger) {
+        const activo = !!home.triggerCumpleActivo;
+        btnTrigger.className = activo ? 'btn btn-act-guardar btn-sm' : 'btn btn-outline btn-sm';
+        btnTrigger.textContent = activo ? '⏰ Auto 7:00 AM: ACTIVO' : '⏰ Auto 7:00 AM: Inactivo';
+        btnTrigger.dataset.activo = activo ? '1' : '0';
+      }
+      if (btnEnviarTodos) {
+        btnEnviarTodos.style.display = state.cumpleanosHoy.length > 0 ? 'inline-flex' : 'none';
+      }
+
+      if (grid) {
+        if (!state.cumpleanosHoy.length) {
+          grid.innerHTML =
+            '<div style="grid-column:1/-1; background:var(--ps-accent-cyan); border:1px solid var(--ps-accent-border); border-radius:10px; padding:12px 14px; font-size:13px; color:#0B2249;">' +
+              '🎈 <strong>Hoy (' + escapeHtml(home.fechaHoyDisplay || '') + ')</strong> ningún deportista cumple años.' +
+              (home.whatsappApiActivo ? ' • <strong>WhatsApp Automático:</strong> Activo' : ' • <em>Configura pasarela WhatsApp en Configuración → 14 para envío directo sin clics.</em>') +
+            '</div>';
+        } else {
+          grid.innerHTML = state.cumpleanosHoy.map(function(c) {
+            const avatar = c.fotoUrl
+              ? '<div class="birthday-avatar"><img src="' + escapeHtml(c.fotoUrl) + '" alt="' + escapeHtml(c.deportistas) + '" style="width:100%;height:100%;object-fit:cover;"></div>'
+              : '<div class="birthday-avatar">⚽</div>';
+
+            const badgeEstado = c.enviadoHoy
+              ? '<span class="birthday-sent-badge">✅ Enviada hoy (' + escapeHtml(c.detalleEnvioHoy || 'OK') + ')</span>'
+              : '<span style="font-size:11px; color:#B45309; font-weight:700;">⏳ Pendiente envío automático</span>';
+
+            return '<div class="birthday-card">' +
+              avatar +
+              '<div style="flex:1; min-width:0;">' +
+                '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; flex-wrap:wrap;">' +
+                  '<strong style="font-size:14px; color:#0B2249;">' + escapeHtml(c.deportistas) + '</strong>' +
+                  '<span class="birthday-age-pill">🎂 ' + escapeHtml(String(c.edadCumple || c.edad || '')) + ' años</span>' +
+                '</div>' +
+                '<div style="font-size:12px; color:#475569; margin-top:3px;">' +
+                  '<span>🏟️ ' + escapeHtml(c.equipo || 'Sin equipo') + '</span> • ' +
+                  '<span>📅 Nacimiento: <strong>' + escapeHtml(c.fechaNacimientoDisplay || c.fechaNacimiento) + '</strong></span> • ' +
+                  '<span>Edad: <strong>' + escapeHtml(String(c.edad || c.edadCumple)) + ' años</strong></span>' +
+                '</div>' +
+                '<div style="font-size:11.5px; color:#334155; margin-top:4px;">' +
+                  '<span>👤 Acudiente: ' + escapeHtml(c.acudiente || 'No registrado') + '</span><br>' +
+                  '<span>📧 ' + escapeHtml(c.correo || 'Sin correo') + '</span> • ' +
+                  '<span>📲 ' + escapeHtml(c.whatsapp || 'Sin WhatsApp') + '</span>' +
+                '</div>' +
+                '<div style="margin-top:6px;">' + badgeEstado + '</div>' +
+                '<div class="btn-row" style="margin-top:8px; gap:6px; flex-wrap:wrap;">' +
+                  '<button type="button" class="btn btn-outline btn-sm" onclick="App.previsualizarTarjetaCumpleanos(' + c.rowNumber + ')">🎨 Ver Tarjeta</button>' +
+                  '<button type="button" class="btn btn-act-guardar btn-sm" onclick="App.enviarTarjetaCumpleanosJugador(' + c.rowNumber + ', false)">🎂 Enviar Correo + WhatsApp</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+      }
+
+      if (proxBox) {
+        if (!state.cumpleanosHoy.length && state.proximosCumpleanos.length) {
+          proxBox.style.display = 'block';
+          proxBox.innerHTML =
+            '<div style="font-size:12px; font-weight:800; color:#0B2249; margin-bottom:6px;">📅 Próximos Cumpleaños (próximos 30 días — haz clic en 🎨 para ver o probar la tarjeta):</div>' +
+            '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
+              state.proximosCumpleanos.map(function(p) {
+                return '<div style="display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:9px; border:1px solid var(--ps-border); background:#FFFFFF; font-size:12px;">' +
+                  '<span>🎂 <strong>' + escapeHtml(p.deportistas) + '</strong> (' + escapeHtml(p.fechaNacimientoDisplay) + ' • en ' + p.diasRestantes + ' día(s))</span>' +
+                  '<button type="button" class="btn btn-outline btn-sm" style="height:24px; padding:0 8px; font-size:11px;" onclick="App.previsualizarTarjetaCumpleanos(' + p.rowNumber + ')">🎨 Tarjeta</button>' +
+                '</div>';
+              }).join('') +
+            '</div>';
+        } else {
+          proxBox.style.display = 'none';
+          proxBox.innerHTML = '';
+        }
+      }
+
+      // Envío automático al abrir el Home para los cumpleañeros de HOY pendientes
+      if (state.cumpleanosHoy.length > 0 && !state._autoCumpleEjecutado) {
+        const pendientes = state.cumpleanosHoy.filter(function(c) { return !c.enviadoHoy && (c.correo || c.whatsappDigitos); });
+        if (pendientes.length > 0) {
+          state._autoCumpleEjecutado = true;
+          autoProcesarCumpleanosHoyEnHome(pendientes);
+        }
+      }
+    }
+
+    function cargarImagenPromise_(src) {
+      return new Promise(function(resolve, reject) {
+        const img = new Image();
+        img.onload = function() { resolve(img); };
+        img.onerror = function() { reject(new Error('No se pudo cargar la imagen.')); };
+        img.src = src;
+      });
+    }
+
+    /**
+     * Compone la Tarjeta de Cumpleaños (1080x1920) incrustando la foto del deportista en el círculo central
+     * y su nombre completo (campo Deportistas) en el recuadro inferior.
+     */
+    async function componerTarjetaCumpleanosCanvas(plantillaDataUri, fotoDataUri, nombreDeportista) {
+      const tplImg = await cargarImagenPromise_(plantillaDataUri);
+      const W = tplImg.naturalWidth || 1080;
+      const H = tplImg.naturalHeight || 1920;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(tplImg, 0, 0, W, H);
+
+      // Coordenadas exactas del círculo central en Tarjeta de cumpleaños Area Chica (cx=50%, cy=53.125%, r=22.4% del ancho)
+      const cx = W * 0.5;
+      const cy = H * (1020 / 1920);
+      const radius = W * (242 / 1080);
+
+      if (fotoDataUri) {
+        try {
+          const fotoImg = await cargarImagenPromise_(fotoDataUri);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+
+          const diam = radius * 2;
+          const iw = fotoImg.naturalWidth || 1;
+          const ih = fotoImg.naturalHeight || 1;
+          const scale = Math.max(diam / iw, diam / ih);
+          const dw = iw * scale;
+          const dh = ih * scale;
+          const dx = cx - dw / 2;
+          const dy = cy - dh * 0.42; // Prioriza encuadre del rostro
+          ctx.drawImage(fotoImg, dx, dy, dw, dh);
+          ctx.restore();
+        } catch (_) {}
+      }
+
+      // Nombre del Deportista en el recuadro blanco inferior (y=1425..1574, centro y=1500, ancho máx 810px)
+      const texto = toProperCase(nombreDeportista || '');
+      const boxWidth = W * (800 / 1080);
+      const boxCenterY = H * (1502 / 1920);
+      ctx.save();
+      ctx.fillStyle = '#133C7A';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      let fontSize = Math.round(W * 0.048); // ~52px en 1080px
+      ctx.font = '900 ' + fontSize + 'px Roboto, Arial, sans-serif';
+      while (ctx.measureText(texto).width > boxWidth && fontSize > 28) {
+        fontSize -= 2;
+        ctx.font = '900 ' + fontSize + 'px Roboto, Arial, sans-serif';
+      }
+
+      if (ctx.measureText(texto).width <= boxWidth) {
+        ctx.fillText(texto, cx, boxCenterY);
+      } else {
+        const palabras = texto.split(' ');
+        const mitad = Math.ceil(palabras.length / 2);
+        const l1 = palabras.slice(0, mitad).join(' ');
+        const l2 = palabras.slice(mitad).join(' ');
+        ctx.font = '900 ' + Math.round(W * 0.036) + 'px Roboto, Arial, sans-serif';
+        ctx.fillText(l1, cx, boxCenterY - Math.round(H * 0.012));
+        ctx.fillText(l2, cx, boxCenterY + Math.round(H * 0.014));
+      }
+      ctx.restore();
+
+      return canvas.toDataURL('image/jpeg', 0.90);
+    }
+
+    async function construirTarjetaCumpleCliente_(rowNumber) {
+      const rec = await rpc('apiObtenerRecursosTarjetaCumpleanos', rowNumber);
+      if (!rec || !rec.ok) {
+        throw new Error((rec && rec.mensaje) || 'No se pudieron obtener los recursos de la tarjeta.');
+      }
+      const dataUrl = await componerTarjetaCumpleanosCanvas(
+        rec.plantillaDataUri,
+        rec.fotoDataUri,
+        rec.jugador.deportistas
+      );
+      return {
+        jugador: rec.jugador,
+        clubNombre: rec.clubNombre,
+        whatsappApiActivo: rec.whatsappApiActivo,
+        dataUrl: dataUrl
+      };
+    }
+
+    async function previsualizarTarjetaCumpleanos(rowNumber) {
+      try {
+        toast('🎨 Generando tarjeta personalizada con foto y nombre...');
+        const pack = await construirTarjetaCumpleCliente_(rowNumber);
+        state.cumplePreviewActivo = pack;
+        document.getElementById('cumplePreviewTitulo').textContent = '🎂 Tarjeta de ' + pack.jugador.deportistas;
+        document.getElementById('cumplePreviewImg').src = pack.dataUrl;
+        document.getElementById('cumplePreviewMeta').innerHTML =
+          '<strong>' + escapeHtml(pack.jugador.deportistas) + '</strong> • ' +
+          escapeHtml(pack.jugador.equipo || '') + '<br>' +
+          '📧 ' + escapeHtml(pack.jugador.correo || 'Sin correo') + ' • 📲 ' + escapeHtml(pack.jugador.whatsapp || 'Sin WhatsApp');
+        document.getElementById('modalPreviewTarjetaCumple').classList.add('open');
+      } catch (e) {
+        toast(e.message || 'No se pudo generar la vista previa.', true);
+      }
+    }
+
+    function cerrarModalTarjetaCumple() {
+      document.getElementById('modalPreviewTarjetaCumple').classList.remove('open');
+    }
+
+    function descargarTarjetaCumpleActual() {
+      const p = state.cumplePreviewActivo;
+      if (!p || !p.dataUrl) return;
+      const a = document.createElement('a');
+      a.href = p.dataUrl;
+      a.download = 'Tarjeta_Cumpleanos_' + String(p.jugador.deportistas || 'Deportista').replace(/\s+/g, '_') + '.jpg';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    async function enviarTarjetaDesdePreview() {
+      if (!state.cumplePreviewActivo || !state.cumplePreviewActivo.jugador) return;
+      const rowNum = state.cumplePreviewActivo.jugador.rowNumber;
+      const cachedUrl = state.cumplePreviewActivo.dataUrl;
+      cerrarModalTarjetaCumple();
+      await enviarTarjetaCumpleanosJugador(rowNum, false, cachedUrl);
+    }
+
+    async function enviarTarjetaCumpleanosJugador(rowNumber, esAutomatico, precomposedDataUrl) {
+      try {
+        if (!esAutomatico) {
+          mostrarOverlayEnProceso('Generando tarjeta con foto y enviando automáticamente por Correo + WhatsApp...');
+        }
+        const tarjetaB64 = precomposedDataUrl || (await construirTarjetaCumpleCliente_(rowNumber)).dataUrl;
+        const res = await rpc('apiEnviarTarjetaCumpleanosDeportista', {
+          rowNumber: rowNumber,
+          tarjetaBase64: tarjetaB64,
+          enviarCorreo: true,
+          enviarWhatsapp: true,
+          esAutomatico: !!esAutomatico
+        });
+
+        if (!esAutomatico) ocultarOverlayEstado();
+
+        if (res && res.ok) {
+          if (!esAutomatico) {
+            mostrarOverlayGuardadoCorrectamente(res.mensaje);
+            // Si falta configurar API de WhatsApp y hay enlace fallback, abrirlo tras confirmación manual
+            if (res.whatsappResultado && !res.whatsappResultado.enviadoAutomatico && res.whatsappResultado.fallbackUrl) {
+              setTimeout(function() {
+                window.open(res.whatsappResultado.fallbackUrl, '_blank', 'noopener');
+              }, 700);
+            }
+          } else {
+            toast('🎂 ' + res.mensaje);
+          }
+          const hRes = await rpc('apiObtenerResumenHome');
+          if (hRes && hRes.ok) renderHome(hRes.home);
+        } else if (!esAutomatico) {
+          toast((res && res.mensaje) || 'No se pudo enviar la tarjeta.', true);
+        }
+      } catch (e) {
+        if (!esAutomatico) {
+          ocultarOverlayEstado();
+          toast('Error enviando tarjeta: ' + e.message, true);
+        }
+      }
+    }
+
+    async function autoProcesarCumpleanosHoyEnHome(pendientes) {
+      for (let i = 0; i < pendientes.length; i++) {
+        await enviarTarjetaCumpleanosJugador(pendientes[i].rowNumber, true);
+      }
+    }
+
+    async function enviarTodasTarjetasCumpleanosHoy() {
+      const lista = state.cumpleanosHoy || [];
+      if (!lista.length) {
+        toast('No hay deportistas cumpliendo años hoy.', true);
+        return;
+      }
+      mostrarOverlayEnProceso('Enviando tarjetas personalizadas a ' + lista.length + ' deportista(s)...');
+      let procesados = 0;
+      const enlacesPendientesWa = [];
+      for (let i = 0; i < lista.length; i++) {
+        try {
+          const pack = await construirTarjetaCumpleCliente_(lista[i].rowNumber);
+          const res = await rpc('apiEnviarTarjetaCumpleanosDeportista', {
+            rowNumber: lista[i].rowNumber,
+            tarjetaBase64: pack.dataUrl,
+            enviarCorreo: true,
+            enviarWhatsapp: true,
+            esAutomatico: false
+          });
+          if (res && res.ok) {
+            procesados++;
+            if (res.whatsappResultado && !res.whatsappResultado.enviadoAutomatico && res.whatsappResultado.fallbackUrl) {
+              enlacesPendientesWa.push(res.whatsappResultado.fallbackUrl);
+            }
+          }
+        } catch (_) {}
+      }
+      const hRes = await rpc('apiObtenerResumenHome');
+      if (hRes && hRes.ok) renderHome(hRes.home);
+      mostrarOverlayGuardadoCorrectamente('Se procesaron y enviaron ' + procesados + ' tarjeta(s) de cumpleaños.');
+      if (enlacesPendientesWa.length > 0) {
+        window.open(enlacesPendientesWa[0], '_blank', 'noopener');
+      }
+    }
+
+    async function toggleTriggerCumpleanosDiario() {
+      const btn = document.getElementById('homeBtnTriggerCumple');
+      const activar = !(btn && btn.dataset.activo === '1');
+      mostrarOverlayEnProceso((activar ? 'Activando' : 'Desactivando') + ' envío automático diario a las 7:00 AM...');
+      try {
+        const res = await rpc('apiConfigurarTriggerCumpleanosDiario', activar);
+        ocultarOverlayEstado();
+        if (res && res.ok) {
+          toast(res.mensaje);
+          const hRes = await rpc('apiObtenerResumenHome');
+          if (hRes && hRes.ok) renderHome(hRes.home);
+        } else {
+          toast((res && res.mensaje) || 'No fue posible configurar el envío automático.', true);
+        }
+      } catch (e) {
+        ocultarOverlayEstado();
       }
     }
 
@@ -5831,7 +6537,7 @@
       document.getElementById('liq_vrMensualidad').value = formatCop(l.vrMensualidad);
       document.getElementById('liq_descMensualidad').value = formatCop(l.descuentoMensualidad);
       document.getElementById('liq_vrPagarMensualidad').value = formatCop(l.vrPagarMensualidad);
-      document.getElementById('liq_motivacion').value = l.motivacionDescuento || '';
+      seleccionarOpcionCaseInsensitive('liq_motivacion', l.motivacionDescuento || '');
       document.getElementById('liq_observacion').value = l.observacion || '';
 
       actualizarIndicadorModoLiquidacion(true, l.deportistas);
@@ -5912,6 +6618,7 @@
     // --- Ventana Modal Central del Botón "Facturación" ---
     function abrirModalVentanaFacturacion() {
       renderChecklistEquiposFacturacion();
+      alCambiarOrigenModalFacturacion();
       document.getElementById('modalVentanaFacturacion').classList.add('open');
     }
 
@@ -6071,6 +6778,33 @@
       return elegibles;
     }
 
+    function alCambiarOrigenModalFacturacion() {
+      const selOrigen = document.getElementById('fac_origen');
+      const inpValor = document.getElementById('fac_valorOpcional');
+      const hint = document.getElementById('fac_valorHint');
+      if (!selOrigen || !inpValor) return;
+
+      const oriNorm = normalizarTexto(selOrigen.value);
+      const esMatOMens = (oriNorm.indexOf('matricula') === 0 || oriNorm.indexOf('mensualidad') === 0);
+
+      if (!oriNorm) {
+        inpValor.placeholder = 'Dejar vacío para usar tarifa de Liquidación';
+        if (hint) {
+          hint.textContent = 'Para orígenes distintos a Matrículas o Mensualidades, este valor se copiará al campo Valor del formulario y a la hoja Pagos.';
+        }
+      } else if (esMatOMens) {
+        inpValor.placeholder = 'Calculado automáticamente desde Liquidación (con descuento)';
+        if (hint) {
+          hint.textContent = 'En Matrículas/Mensualidades se toma la tarifa liquidada (no se copia valor manual).';
+        }
+      } else {
+        inpValor.placeholder = 'Ingresa Valor Fijo ($ COP) a copiar en Valor';
+        if (hint) {
+          hint.textContent = 'Origen manual: el Valor Fijo Opcional se copiará editable en el campo Valor del formulario y en Pagos[Valor].';
+        }
+      }
+    }
+
     async function ejecutarBotonFacturar() {
       const origen = document.getElementById('fac_origen').value;
       const concepto = document.getElementById('fac_concepto').value;
@@ -6108,6 +6842,7 @@
         if (res && res.ok) {
           aplicarRespuestaModuloPagos(res);
           document.getElementById('fac_valorOpcional').value = '';
+          alCambiarOrigenModalFacturacion();
 
           // Reflejar los datos recopilados del filtro de Facturación en el formulario Facturación y Pagos
           if (res.registroMuestra) {
@@ -6121,8 +6856,28 @@
             document.getElementById('pag_fechaPago').value = m.fechaPago || hoyIsoLocal();
             seleccionarOpcionCaseInsensitive('pag_origen', m.origen || '');
             actualizarConceptosDependientes('pag_origen', 'pag_concepto', m.concepto || '');
-            document.getElementById('pag_descripcion').value = m.descripcion || '';
-            document.getElementById('pag_valor').value = formatCop(m.valor || 0);
+
+            const oriNorm = normalizarTexto(m.origen || origen || '');
+            const esOrigenManual = (typeof m.esOrigenManual === 'boolean')
+              ? m.esOrigenManual
+              : (oriNorm !== '' && oriNorm.indexOf('matricula') !== 0 && oriNorm.indexOf('mensualidad') !== 0);
+            const valorFijoNum = valorOpcional ? parseCopInt(valorOpcional) : 0;
+            const valorFinal = esOrigenManual
+              ? (Number(m.valor || 0) > 0 ? Number(m.valor) : valorFijoNum)
+              : Number(m.valor || 0);
+
+            document.getElementById('pag_valor').value = formatCop(valorFinal);
+            actualizarDescripcionYValorPago(true);
+            document.getElementById('pag_descripcion').value = m.descripcion || document.getElementById('pag_descripcion').value || '';
+            if (esOrigenManual) {
+              const campoVal = document.getElementById('pag_valor');
+              if (campoVal) {
+                campoVal.readOnly = false;
+                campoVal.style.backgroundColor = '';
+                campoVal.dataset.autoLiquidado = '';
+                campoVal.value = formatCop(valorFinal);
+              }
+            }
             seleccionarOpcionCaseInsensitive('pag_estadoPago', m.estadoPago || 'Facturado');
             actualizarIndicadorModoPago(true, m.codPago + ' • Lote Facturado');
           }
@@ -6679,9 +7434,10 @@
       if (!state.deudoresMora.length) {
         tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:18px;">🎉 ¡No hay deportistas en estado "Mora"!</td></tr>';
       } else {
-        tbody.innerHTML = state.deudoresMora.map(function(d) {
-          const btnWa = d.whatsappUrl
-            ? '<a class="btn btn-act-guardar btn-sm" href="' + escapeHtml(d.whatsappUrl) + '" target="_blank" rel="noopener">📲 WhatsApp</a>'
+        tbody.innerHTML = state.deudoresMora.map(function(d, idx) {
+          const tieneWa = !!(d.whatsapp || d.whatsappUrl);
+          const btnWa = tieneWa
+            ? '<button type="button" class="btn btn-act-guardar btn-sm" onclick="App.enviarWhatsappCobranzaIndividual(' + idx + ')">📲 WhatsApp</button>'
             : '<span style="color:#94A3B8;">Sin WhatsApp</span>';
           return '<tr>' +
             '<td><strong>' + escapeHtml(d.deportistas) + '</strong><br><small style="color:#64748B;">' + escapeHtml(d.equipo) + '</small></td>' +
@@ -6699,20 +7455,79 @@
       document.getElementById('modalCobranzaMora').classList.remove('open');
     }
 
+    async function enviarWhatsappCobranzaIndividual(idx) {
+      const d = (state.deudoresMora || [])[idx];
+      if (!d) return;
+      let msg = d.mensajeCobro || d.mensajeWhatsapp || '';
+      if (!msg && d.whatsappUrl && d.whatsappUrl.indexOf('text=') !== -1) {
+        try { msg = decodeURIComponent(d.whatsappUrl.split('text=')[1].split('&')[0]); } catch (_) {}
+      }
+      if (!msg) {
+        msg = 'Hola ' + (d.acudiente || 'acudiente') + ', te recordamos el saldo pendiente en mora de ' + (d.deportistas || '') + ' por ' + (d.totalMoraCop || '$ 0') + '.';
+      }
+
+      mostrarOverlayEnProceso('Enviando recordatorio de WhatsApp a ' + (d.deportistas || 'acudiente') + '...');
+      try {
+        const res = await rpc('apiEnviarWhatsappDirecto', {
+          telefono: d.whatsapp || '',
+          mensaje: msg,
+          tipo: 'COBRANZA_MORA',
+          modulo: 'Pagos'
+        });
+        ocultarOverlayEstado();
+        if (res && res.ok && res.enviadoAutomatico) {
+          toast(res.mensaje || ('📲 Recordatorio enviado directamente por WhatsApp a ' + (d.acudiente || d.whatsapp) + '.'));
+        } else {
+          const urlFallback = (res && res.fallbackUrl) || d.whatsappUrl;
+          if (urlFallback) {
+            window.open(urlFallback, '_blank', 'noopener');
+            toast((res && res.mensaje) || 'API WhatsApp automática no configurada: se abrió WhatsApp con el mensaje listo.');
+          } else {
+            toast((res && res.mensaje) || 'No se pudo enviar el recordatorio por WhatsApp.', true);
+          }
+        }
+      } catch (e) {
+        ocultarOverlayEstado();
+        if (d.whatsappUrl) window.open(d.whatsappUrl, '_blank', 'noopener');
+        toast('Error al enviar WhatsApp: ' + e.message, true);
+      }
+    }
+
     async function ejecutarEnvioCobranzaMora() {
       const lista = state.deudoresMora || [];
       if (!lista.length) {
         toast('No hay deportistas en estado Mora para cobrar.', true);
         return;
       }
-      // Abrir enlaces de WhatsApp disponibles (respetando bloqueo de popups en el primero y registrando envío)
-      const conWa = lista.filter(function(d) { return !!d.whatsappUrl; });
-      if (conWa.length > 0) {
-        window.open(conWa[0].whatsappUrl, '_blank', 'noopener');
-      }
-      const res = await rpc('apiRegistrarCobranzaEfectuada', lista.length, 'Recordatorios de cobro generados para ' + lista.length + ' deportista(s) en Mora.');
+
       cerrarModalCobranzaMora();
-      mostrarOverlayGuardadoCorrectamente((res && res.mensaje) || 'Se efectuado los respectivos recordatorios de cobros');
+      mostrarOverlayEnProceso('Enviando recordatorios de cobro por WhatsApp (' + lista.length + ' deportista(s))...');
+      try {
+        const nombres = lista.map(function(d) { return d.deportistas; });
+        const res = await rpc('apiEnviarCobranzaMoraWhatsappMasivo', nombres);
+        if (res && res.ok && Number(res.enviadosAuto || 0) > 0) {
+          mostrarOverlayGuardadoCorrectamente(res.mensaje || ('Se enviaron ' + res.enviadosAuto + ' recordatorios directos por WhatsApp.'));
+          return;
+        }
+
+        // Fallback limpio si la API WhatsApp automática no está activa
+        const firstFallback = (res && res.enlacesFallback && res.enlacesFallback[0] && res.enlacesFallback[0].url) || '';
+        const conWa = lista.filter(function(d) { return !!d.whatsappUrl; });
+        const fallbackOpen = firstFallback || (conWa.length > 0 ? conWa[0].whatsappUrl : '');
+        if (fallbackOpen) {
+          window.open(fallbackOpen, '_blank', 'noopener');
+        }
+        ocultarOverlayEstado();
+        if (res && res.ok) {
+          mostrarOverlayGuardadoCorrectamente(res.mensaje || 'Recordatorios de cobranza preparados para WhatsApp.');
+        } else {
+          const resReg = await rpc('apiRegistrarCobranzaEfectuada', lista.length, 'Recordatorios de cobro generados para ' + lista.length + ' deportista(s) en Mora.');
+          mostrarOverlayGuardadoCorrectamente((resReg && resReg.mensaje) || 'Se efectuaron los respectivos recordatorios de cobros.');
+        }
+      } catch (e) {
+        ocultarOverlayEstado();
+        toast('Error en cobranza masiva: ' + e.message, true);
+      }
     }
 
     async function descargarInformeTablaControlPdf() {
@@ -7603,17 +8418,64 @@
 
       const btnWa = document.getElementById('btnReciboWhatsapp');
       const telDigitos = String(res.whatsapp || '').replace(/\D/g, '');
-      if (telDigitos.length >= 10 && res.pdfUrl) {
+      const telWa = (telDigitos.length === 10 && telDigitos.charAt(0) === '3') ? ('57' + telDigitos) : telDigitos;
+      if (telDigitos.length >= 10 && (res.pdfUrl || res.codPago)) {
         const msg = 'Hola, compartimos el Recibo Oficial de Pago ' + (res.codPago || '') +
-          ' de ' + (res.deportistas || '') + ' (' + (res.concepto || '') + ' por ' + (res.valorCop || '') + '): ' + res.pdfUrl;
-        btnWa.href = 'https://wa.me/' + telDigitos + '?text=' + encodeURIComponent(msg);
-        btnWa.style.display = 'inline-flex';
+          ' de ' + (res.deportistas || '') + ' (' + (res.concepto || '') + ' por ' + (res.valorCop || '') + ')' +
+          (res.pdfUrl ? ': ' + res.pdfUrl : '.');
+        state.ultimoReciboWhatsapp = {
+          telefono: res.whatsapp || telWa,
+          mensaje: msg,
+          documentoUrl: res.pdfUrl || '',
+          nombreArchivo: 'Recibo_' + (res.codPago || 'PAYSOCCER') + '.pdf',
+          fallbackUrl: 'https://api.whatsapp.com/send?phone=' + telWa + '&text=' + encodeURIComponent(msg),
+          codPago: res.codPago || '',
+          deportistas: res.deportistas || ''
+        };
+        if (btnWa) btnWa.style.display = 'inline-flex';
       } else {
-        btnWa.style.display = 'none';
+        state.ultimoReciboWhatsapp = null;
+        if (btnWa) btnWa.style.display = 'none';
       }
 
       document.getElementById('modalReciboOficial').classList.add('open');
       renderIconosDescargaFinanzasFutbol();
+    }
+
+    async function enviarReciboActualPorWhatsapp() {
+      const info = state.ultimoReciboWhatsapp;
+      if (!info || !info.telefono) {
+        toast('No hay número de WhatsApp válido registrado para este recibo.', true);
+        return;
+      }
+
+      mostrarOverlayEnProceso('Enviando recibo ' + (info.codPago || '') + ' por WhatsApp...');
+      try {
+        const res = await rpc('apiEnviarWhatsappDirecto', {
+          telefono: info.telefono,
+          mensaje: info.mensaje,
+          documentoUrl: info.documentoUrl || '',
+          nombreArchivo: info.nombreArchivo || '',
+          tipo: 'RECIBO_PAGO',
+          modulo: 'Pagos'
+        });
+        ocultarOverlayEstado();
+        if (res && res.ok && res.enviadoAutomatico) {
+          toast(res.mensaje || ('📲 Recibo ' + (info.codPago || '') + ' enviado directamente por WhatsApp.'));
+        } else {
+          const urlFallback = (res && res.fallbackUrl) || info.fallbackUrl;
+          if (urlFallback) {
+            window.open(urlFallback, '_blank', 'noopener');
+            toast((res && res.mensaje) || 'API WhatsApp automática no configurada: se abrió WhatsApp con el recibo listo.');
+          } else {
+            toast((res && res.mensaje) || 'No se pudo enviar el recibo por WhatsApp.', true);
+          }
+        }
+      } catch (e) {
+        ocultarOverlayEstado();
+        if (info.fallbackUrl) window.open(info.fallbackUrl, '_blank', 'noopener');
+        toast('Error al enviar recibo por WhatsApp: ' + e.message, true);
+      }
     }
 
     function cerrarModalReciboPdf() {
@@ -7784,6 +8646,86 @@
       const panel = document.getElementById('cfg_panelActivo');
       if (!activa) {
         panel.innerHTML = '';
+        return;
+      }
+
+      // Caso especial 14: WhatsApp Automático (API)
+      if (activa.esWhatsappApi) {
+        const wa = activa.configWhatsapp || (state.catalogos && state.catalogos.whatsappApi) || {};
+        const prov = String(wa.provider || 'ULTRAMSG').toUpperCase();
+        const apiLista = !!(wa.activo && wa.tokenConfigurado);
+        const badgeCls = apiLista ? 'badge-pagado' : 'badge-facturado';
+        const badgeTxt = apiLista ? ('✅ API ACTIVA (' + escapeHtml(prov) + ')') : '📲 MODO ENLACE DIRECTO (Sin API configurada)';
+        const tokenPlaceholder = wa.tokenConfigurado
+          ? 'Token guardado (dejar vacío para conservar el actual)'
+          : 'Pega tu API Token / Bearer Token';
+
+        panel.innerHTML =
+          '<div class="ps-section-box cyan-tint">' +
+            '<div class="ps-section-title" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
+              '<span>' + escapeHtml(activa.titulo) + '</span>' +
+              '<span class="badge ' + badgeCls + '">' + badgeTxt + '</span>' +
+            '</div>' +
+            '<p style="font-size:12.5px; color:var(--ps-text-muted); margin-bottom:14px;">' +
+              'Configura una pasarela WhatsApp API para que <strong>Tarjetas de Cumpleaños</strong>, <strong>Recibos PDF</strong> y <strong>Cobranza Mora</strong> se envíen directamente al WhatsApp del destinatario sin abrir ventanas adicionales. Si no se configura API, el sistema genera enlaces limpios de <code>api.whatsapp.com/send</code>.' +
+            '</p>' +
+            '<form id="cfg_formWhatsappApi" onsubmit="App.guardarConfigWhatsappApi(event)">' +
+              '<div class="form-grid">' +
+                '<div class="field-group span-3">' +
+                  '<label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:700;">' +
+                    '<input type="checkbox" id="cfg_waActivo" ' + (wa.activo ? 'checked' : '') + ' style="width:18px; height:18px;">' +
+                    '<span>Activar envío directo automático por WhatsApp (sin abrir pestañas)</span>' +
+                  '</label>' +
+                '</div>' +
+                '<div class="field-group">' +
+                  '<label>Proveedor / Pasarela WhatsApp *</label>' +
+                  '<select id="cfg_waProvider" class="field-control" onchange="App.alCambiarProveedorWhatsappCfg()">' +
+                    '<option value="ULTRAMSG"' + (prov === 'ULTRAMSG' ? ' selected' : '') + '>UltraMsg API (Recomendado)</option>' +
+                    '<option value="META_CLOUD"' + (prov === 'META_CLOUD' ? ' selected' : '') + '>Meta WhatsApp Cloud API (Oficial)</option>' +
+                    '<option value="WEBHOOK_CUSTOM"' + (prov === 'WEBHOOK_CUSTOM' ? ' selected' : '') + '>Webhook / Pasarela Personalizada (n8n, Make, Evolution, Twilio)</option>' +
+                  '</select>' +
+                '</div>' +
+                '<div class="field-group" id="cfg_waInstanceWrap">' +
+                  '<label id="cfg_waInstanceLabel">Instance ID (UltraMsg)</label>' +
+                  '<input type="text" id="cfg_waInstance" class="field-control" value="' + escapeHtml(wa.instanceOrPhoneId || '') + '" placeholder="Ej: instance12345">' +
+                '</div>' +
+                '<div class="field-group span-2" id="cfg_waWebhookWrap" style="display:none;">' +
+                  '<label>URL de Webhook / Pasarela *</label>' +
+                  '<input type="url" id="cfg_waWebhook" class="field-control" value="' + escapeHtml(wa.webhookUrl || '') + '" placeholder="https://tu-pasarela.com/whatsapp">' +
+                '</div>' +
+                '<div class="field-group span-2">' +
+                  '<label>API Token / Bearer Token</label>' +
+                  '<input type="password" id="cfg_waToken" class="field-control" autocomplete="new-password" placeholder="' + escapeHtml(tokenPlaceholder) + '">' +
+                '</div>' +
+                '<div class="field-group" style="display:flex; align-items:flex-end;">' +
+                  '<label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12.5px; margin-bottom:8px;">' +
+                    '<input type="checkbox" id="cfg_waConservarToken" ' + (wa.tokenConfigurado ? 'checked' : '') + ' style="width:16px; height:16px;">' +
+                    '<span>Conservar token actual si está vacío</span>' +
+                  '</label>' +
+                '</div>' +
+              '</div>' +
+              '<div class="crud-toolbar">' +
+                '<span class="mode-indicator">🔐 Credenciales almacenadas de forma segura en ScriptProperties</span>' +
+                '<div class="btn-row">' +
+                  '<button type="submit" class="btn btn-act-guardar">💾 Guardar Configuración WhatsApp</button>' +
+                '</div>' +
+              '</div>' +
+            '</form>' +
+          '</div>' +
+          '<div class="ps-section-box" style="margin-top:14px;">' +
+            '<div class="ps-section-title"><span>🧪 Probar Envío Directo de WhatsApp</span></div>' +
+            '<div class="form-grid">' +
+              '<div class="field-group span-2">' +
+                '<label>Número WhatsApp de Prueba (con indicativo de país)</label>' +
+                '<input type="tel" id="cfg_waTelPrueba" class="field-control" placeholder="Ej: 573001234567">' +
+              '</div>' +
+              '<div class="field-group" style="display:flex; align-items:flex-end;">' +
+                '<button type="button" class="btn btn-primary" onclick="App.probarWhatsappApi()">📲 Enviar Mensaje de Prueba</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        alCambiarProveedorWhatsappCfg();
         return;
       }
 
@@ -8009,6 +8951,85 @@
       }
     }
 
+    function alCambiarProveedorWhatsappCfg() {
+      const sel = document.getElementById('cfg_waProvider');
+      const wrapInst = document.getElementById('cfg_waInstanceWrap');
+      const wrapWeb = document.getElementById('cfg_waWebhookWrap');
+      const lblInst = document.getElementById('cfg_waInstanceLabel');
+      const inpInst = document.getElementById('cfg_waInstance');
+      if (!sel) return;
+      const p = String(sel.value || 'ULTRAMSG').toUpperCase();
+      if (p === 'WEBHOOK_CUSTOM') {
+        if (wrapInst) wrapInst.style.display = 'none';
+        if (wrapWeb) wrapWeb.style.display = 'block';
+      } else {
+        if (wrapInst) wrapInst.style.display = 'block';
+        if (wrapWeb) wrapWeb.style.display = 'none';
+        if (lblInst) {
+          lblInst.textContent = (p === 'META_CLOUD') ? 'Phone Number ID (Meta Cloud API) *' : 'Instance ID (UltraMsg) *';
+        }
+        if (inpInst) {
+          inpInst.placeholder = (p === 'META_CLOUD') ? 'Ej: 109876543210987' : 'Ej: instance12345';
+        }
+      }
+    }
+
+    async function guardarConfigWhatsappApi(ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      const payload = {
+        activo: !!(document.getElementById('cfg_waActivo') && document.getElementById('cfg_waActivo').checked),
+        provider: (document.getElementById('cfg_waProvider') && document.getElementById('cfg_waProvider').value) || 'ULTRAMSG',
+        instanceOrPhoneId: (document.getElementById('cfg_waInstance') && document.getElementById('cfg_waInstance').value.trim()) || '',
+        webhookUrl: (document.getElementById('cfg_waWebhook') && document.getElementById('cfg_waWebhook').value.trim()) || '',
+        apiToken: (document.getElementById('cfg_waToken') && document.getElementById('cfg_waToken').value.trim()) || '',
+        conservarToken: !!(document.getElementById('cfg_waConservarToken') && document.getElementById('cfg_waConservarToken').checked)
+      };
+
+      mostrarOverlayEnProceso('Guardando configuración de WhatsApp Automático (API)...');
+      try {
+        const res = await rpc('apiGuardarConfigWhatsappApi', payload);
+        if (res && res.ok) {
+          if (res.panel) state.configSecciones = res.panel;
+          if (res.catalogos) aplicarCatalogosMaestros(res.catalogos);
+          renderConfiguracionUI();
+          mostrarOverlayGuardadoCorrectamente(res.mensaje || 'Configuración de WhatsApp API guardada correctamente.');
+        } else {
+          ocultarOverlayEstado();
+          toast((res && res.mensaje) || 'No fue posible guardar la configuración de WhatsApp.', true);
+        }
+      } catch (e) {
+        ocultarOverlayEstado();
+        toast('Error guardando WhatsApp API: ' + e.message, true);
+      }
+    }
+
+    async function probarWhatsappApi() {
+      const inpTel = document.getElementById('cfg_waTelPrueba');
+      const tel = inpTel ? inpTel.value.trim() : '';
+      if (!tel) {
+        toast('Ingresa un número WhatsApp de prueba (ej: 573001234567).', true);
+        if (inpTel) inpTel.focus();
+        return;
+      }
+
+      mostrarOverlayEnProceso('Enviando mensaje de prueba por WhatsApp API al +' + tel.replace(/\D/g, '') + '...');
+      try {
+        const res = await rpc('apiProbarWhatsappApi', tel);
+        ocultarOverlayEstado();
+        if (res && res.enviadoAutomatico) {
+          mostrarOverlayGuardadoCorrectamente(res.mensaje || '✅ Prueba exitosa: mensaje enviado directamente por WhatsApp.');
+        } else {
+          toast((res && (res.mensaje || res.errorApi)) || 'No se pudo enviar automáticamente.', !(res && res.ok));
+          if (res && res.requiereConfigApi && res.fallbackUrl) {
+            window.open(res.fallbackUrl, '_blank', 'noopener');
+          }
+        }
+      } catch (e) {
+        ocultarOverlayEstado();
+        toast('Error probando WhatsApp API: ' + e.message, true);
+      }
+    }
+
     // ==================== 8. SEGURIDAD, AUDITORÍA DE EDICIONES Y CONTROL DE DESCARGAS ====================
     function cargarModuloAuditoriaDebounce() {
       clearTimeout(state.timers.aud);
@@ -8203,15 +9224,42 @@
           }
         });
       }
+
+      // Detección automática de enlace de recuperación de Usuario y PIN (?recuperar=...)
+      const bootTok = (window.PAYSOCCER_BOOT && window.PAYSOCCER_BOOT.recoveryToken) || '';
+      let urlTok = '';
+      try { urlTok = new URLSearchParams(window.location.search).get('recuperar') || ''; } catch (_) {}
+      const recToken = String(bootTok || urlTok || '').trim();
+      if (recToken) {
+        try {
+          if (urlTok && window.history && window.history.replaceState) {
+            const u = new URL(window.location.href);
+            u.searchParams.delete('recuperar');
+            window.history.replaceState({}, document.title, u.toString());
+          }
+        } catch (_) {}
+        validarYAbrirRecuperacionPorToken(recToken);
+      }
     });
 
     return {
       procesarLoginPin: procesarLoginPin,
       procesarCambioPrimerPin: procesarCambioPrimerPin,
+      mostrarFormularioRecuperacion: mostrarFormularioRecuperacion,
+      volverALoginPin: volverALoginPin,
+      procesarSolicitudRecuperacion: procesarSolicitudRecuperacion,
+      procesarRestablecimientoPinToken: procesarRestablecimientoPinToken,
       cerrarSesion: cerrarSesion,
       toggleSidebar: toggleSidebar,
       navegar: navegar,
       irDirectoSubmodulo: irDirectoSubmodulo,
+      previsualizarTarjetaCumpleanos: previsualizarTarjetaCumpleanos,
+      cerrarModalTarjetaCumple: cerrarModalTarjetaCumple,
+      descargarTarjetaCumpleActual: descargarTarjetaCumpleActual,
+      enviarTarjetaDesdePreview: enviarTarjetaDesdePreview,
+      enviarTarjetaCumpleanosJugador: enviarTarjetaCumpleanosJugador,
+      enviarTodasTarjetasCumpleanosHoy: enviarTodasTarjetasCumpleanosHoy,
+      toggleTriggerCumpleanosDiario: toggleTriggerCumpleanosDiario,
       abrirSubpestanaJugadores: abrirSubpestanaJugadores,
       recargarModuloActual: recargarModuloActual,
       formatearInputCopEnVivo: formatearInputCopEnVivo,
@@ -8264,6 +9312,7 @@
       toggleTodosDeportistasFacturacion: toggleTodosDeportistasFacturacion,
       actualizarConteoDeportistasFacturacion: actualizarConteoDeportistasFacturacion,
       sincronizarCamposOcultosFacturacion: sincronizarCamposOcultosFacturacion,
+      alCambiarOrigenModalFacturacion: alCambiarOrigenModalFacturacion,
       renderChecklistFacturacion: renderChecklistEquiposFacturacion,
       toggleSeleccionarTodosFacturacion: toggleSeleccionarTodosEquiposFacturacion,
       actualizarConteoChecklistFacturacion: sincronizarCamposOcultosFacturacion,
@@ -8293,6 +9342,7 @@
       confirmarCambioEstadoPagosMasivo: confirmarCambioEstadoPagosMasivo,
       abrirModalCobranzaMora: abrirModalCobranzaMora,
       cerrarModalCobranzaMora: cerrarModalCobranzaMora,
+      enviarWhatsappCobranzaIndividual: enviarWhatsappCobranzaIndividual,
       ejecutarEnvioCobranzaMora: ejecutarEnvioCobranzaMora,
       descargarInformeTablaControlPdf: descargarInformeTablaControlPdf,
       solicitarFiltroTablaDinamica: solicitarFiltroTablaDinamica,
@@ -8313,6 +9363,7 @@
       editarMovimientoDesdePeriodo: editarMovimientoDesdePeriodo,
       eliminarMovimientoDesdePeriodo: eliminarMovimientoDesdePeriodo,
       verOGenerarReciboPdf: verOGenerarReciboPdf,
+      enviarReciboActualPorWhatsapp: enviarReciboActualPorWhatsapp,
       cerrarModalReciboPdf: cerrarModalReciboPdf,
       imprimirReciboActual: imprimirReciboActual,
       generarRecibosPdfFaltantesPeriodo: generarRecibosPdfFaltantesPeriodo,
@@ -8333,6 +9384,9 @@
       guardarFilaConfig: guardarFilaConfig,
       agregarConceptoConfig: agregarConceptoConfig,
       eliminarFilaConfig: eliminarFilaConfig,
+      alCambiarProveedorWhatsappCfg: alCambiarProveedorWhatsappCfg,
+      guardarConfigWhatsappApi: guardarConfigWhatsappApi,
+      probarWhatsappApi: probarWhatsappApi,
       restaurarPaletaInstitucionalConfig: restaurarPaletaInstitucionalConfig,
       cargarModuloAuditoria: cargarModuloAuditoria,
       cargarModuloAuditoriaDebounce: cargarModuloAuditoriaDebounce,
