@@ -2440,7 +2440,7 @@
      Equipo | Deportistas | Codigo | NIF Jugador | Estado |
      Vr Matricula | Descuento Matricula | Vr. A pagar Matricula |
      Vr Mensualidad | Descuento Mensualidad | Vr. A pagar Mensualidad |
-     Motivación Descuento | Observación
+     Motivación Descuento
      ========================================================================== -->
 <div class="ps-card">
   <div class="ps-card-header">
@@ -2504,7 +2504,7 @@
 
     <div class="ps-section-box">
       <div class="ps-section-title">
-        <span>2. Valores de Liquidación en Peso Colombiano Entero sin Decimales (Columnas F–M)</span>
+        <span>2. Valores de Liquidación en Peso Colombiano Entero sin Decimales (Columnas F–L)</span>
       </div>
       <div class="form-grid">
         <!-- 6. Vr Matricula -->
@@ -2544,17 +2544,11 @@
         </div>
 
         <!-- 12. Motivación Descuento -->
-        <div class="field-group">
+        <div class="field-group span-2">
           <label for="liq_motivacion">Motivación Descuento</label>
           <select id="liq_motivacion" class="field-control">
             <option value="">Sin descuento / Seleccione...</option>
           </select>
-        </div>
-
-        <!-- 13. Observación -->
-        <div class="field-group span-2">
-          <label for="liq_observacion">Observación (Máx. 200 caracteres)</label>
-          <input type="text" id="liq_observacion" class="field-control" maxlength="200" placeholder="Observaciones de liquidación (máximo 200 caracteres)...">
         </div>
       </div>
     </div>
@@ -2623,7 +2617,7 @@
             <th>Vr Mensualidad</th>
             <th>Desc. Mensualidad</th>
             <th>Vr. A pagar Mensualidad</th>
-            <th>Motivación</th>
+            <th>Motivación Descuento</th>
             <th>Acciones</th>
           </tr>
         </thead>
@@ -2768,9 +2762,9 @@
         </div>
       </div>
 
-      <!-- 15. Soporte de pago: Enlace copiado de la imagen de pago -->
+      <!-- 15. Soporte: Enlace copiado de la imagen de pago -->
       <div class="field-group span-2">
-        <label for="pag_soportePago">Soporte de pago</label>
+        <label for="pag_soportePago">Soporte</label>
         <input type="url" id="pag_soportePago" class="field-control" placeholder="https://drive.google.com/..." oninput="App.actualizarPreviewSoporteLink(this.value)">
       </div>
     </div>
@@ -2818,13 +2812,14 @@
             <th>Valor</th>
             <th>Estado de Pago</th>
             <th>Medios de Pagos</th>
+            <th>N° Transancción</th>
             <th>Soporte</th>
             <th>Recibo PDF</th>
             <th>Acciones</th>
           </tr>
         </thead>
         <tbody id="tablaRegistrosPagosBody">
-          <tr><td colspan="13" style="text-align:center; padding:18px;">Cargando pagos...</td></tr>
+          <tr><td colspan="14" style="text-align:center; padding:18px;">Cargando pagos...</td></tr>
         </tbody>
       </table>
     </div>
@@ -2955,7 +2950,7 @@
         </div>
 
         <div class="field-group">
-          <label for="fac_valorOpcional">Valor Fijo Opcional ($ COP)</label>
+          <label for="fac_valorOpcional" id="fac_valorLabel">Valor Fijo Opcional ($ COP)</label>
           <input type="text" id="fac_valorOpcional" class="field-control" inputmode="numeric" placeholder="Vacío = Liquidación (resta descuentos)" oninput="App.formatearInputCopEnVivo(this)">
           <small id="fac_valorHint" style="font-size:11px; color:var(--ps-cyan-dark); margin-top:2px;"></small>
         </div>
@@ -6203,15 +6198,11 @@
 
     // ==================== 3. FORMULARIO: LIQUIDACIÓN (Tabla Valores) ====================
     async function cargarModuloLiquidacion() {
-      if (!state.jugadores.length) {
-        const jRes = await rpc('apiObtenerJugadores');
-        if (jRes && jRes.ok) {
-          state.jugadores = jRes.jugadores || [];
-          actualizarDatalistsDeportistas();
-        }
-      } else {
-        actualizarDatalistsDeportistas();
+      const jRes = await rpc('apiObtenerJugadores');
+      if (jRes && jRes.ok) {
+        state.jugadores = jRes.jugadores || [];
       }
+      actualizarDatalistsDeportistas();
       const res = await rpc('apiObtenerLiquidaciones');
       if (res && res.ok) {
         state.liquidaciones = res.liquidaciones || [];
@@ -6447,19 +6438,22 @@
 
     async function guardarLiquidacion(ev) {
       if (ev && ev.preventDefault) ev.preventDefault();
+      const depNom = document.getElementById('liq_deportistas').value.trim();
+      const jugRef = (state.jugadores || []).find(function(j) {
+        return normalizarTexto(j.deportistas) === normalizarTexto(depNom);
+      });
       const payload = {
         rowNumber: document.getElementById('liq_rowNumber').value,
         equipo: document.getElementById('liq_equipo').value,
-        deportistas: document.getElementById('liq_deportistas').value.trim(),
-        codigo: document.getElementById('liq_codigo').value.trim(),
-        nif: document.getElementById('liq_nif').value.trim(),
-        estado: document.getElementById('liq_estado').value.trim(),
+        deportistas: depNom,
+        codigo: (jugRef && jugRef.codigo) || document.getElementById('liq_codigo').value.trim(),
+        nif: (jugRef && jugRef.nif) || document.getElementById('liq_nif').value.trim(),
+        estado: (jugRef && jugRef.estado) || document.getElementById('liq_estado').value.trim(),
         vrMatricula: parseCopInt(document.getElementById('liq_vrMatricula').value),
         descuentoMatricula: parseCopInt(document.getElementById('liq_descMatricula').value),
         vrMensualidad: parseCopInt(document.getElementById('liq_vrMensualidad').value),
         descuentoMensualidad: parseCopInt(document.getElementById('liq_descMensualidad').value),
-        motivacionDescuento: document.getElementById('liq_motivacion').value,
-        observacion: document.getElementById('liq_observacion').value.trim()
+        motivacionDescuento: document.getElementById('liq_motivacion').value
       };
 
       mostrarOverlayEnProceso('Validando duplicados y guardando en tabla Valores (Liquidación)...');
@@ -6532,17 +6526,33 @@
       document.getElementById('liq_rowNumber').value = l.rowNumber;
       seleccionarOpcionCaseInsensitive('liq_equipo', l.equipo || '');
       alCambiarEquipoLiquidacion(l.deportistas);
-      document.getElementById('liq_codigo').value = l.codigo || '';
-      document.getElementById('liq_nif').value = l.nif || '';
-      document.getElementById('liq_estado').value = l.estado || '';
+      const jugRef = (state.jugadores || []).find(function(j) {
+        return normalizarTexto(j.deportistas) === normalizarTexto(l.deportistas);
+      });
+      document.getElementById('liq_codigo').value = (jugRef && jugRef.codigo) || l.codigo || '';
+      document.getElementById('liq_nif').value = (jugRef && jugRef.nif) || l.nif || '';
+      document.getElementById('liq_estado').value = (jugRef && jugRef.estado) || l.estado || '';
       document.getElementById('liq_vrMatricula').value = formatCop(l.vrMatricula);
       document.getElementById('liq_descMatricula').value = formatCop(l.descuentoMatricula);
       document.getElementById('liq_vrPagarMatricula').value = formatCop(l.vrPagarMatricula);
       document.getElementById('liq_vrMensualidad').value = formatCop(l.vrMensualidad);
       document.getElementById('liq_descMensualidad').value = formatCop(l.descuentoMensualidad);
       document.getElementById('liq_vrPagarMensualidad').value = formatCop(l.vrPagarMensualidad);
-      seleccionarOpcionCaseInsensitive('liq_motivacion', l.motivacionDescuento || '');
-      document.getElementById('liq_observacion').value = l.observacion || '';
+
+      const selMot = document.getElementById('liq_motivacion');
+      if (selMot) {
+        selMot.value = '';
+        if (l.motivacionDescuento) {
+          seleccionarOpcionCaseInsensitive('liq_motivacion', l.motivacionDescuento);
+          if (!selMot.value) {
+            const optExtra = document.createElement('option');
+            optExtra.value = l.motivacionDescuento;
+            optExtra.textContent = l.motivacionDescuento;
+            selMot.appendChild(optExtra);
+            selMot.value = l.motivacionDescuento;
+          }
+        }
+      }
 
       actualizarIndicadorModoLiquidacion(true, l.deportistas);
       document.querySelector('.view-viewport').scrollTo({ top: 0, behavior: 'smooth' });
@@ -6785,6 +6795,7 @@
     function alCambiarOrigenModalFacturacion() {
       const selOrigen = document.getElementById('fac_origen');
       const inpValor = document.getElementById('fac_valorOpcional');
+      const lblValor = document.getElementById('fac_valorLabel');
       const hint = document.getElementById('fac_valorHint');
       if (!selOrigen || !inpValor) return;
 
@@ -6792,19 +6803,36 @@
       const esMatOMens = (oriNorm.indexOf('matricula') === 0 || oriNorm.indexOf('mensualidad') === 0);
 
       if (!oriNorm) {
-        inpValor.placeholder = 'Dejar vacío para usar tarifa de Liquidación';
+        inpValor.required = false;
+        inpValor.style.borderColor = '';
+        inpValor.placeholder = 'Vacío = Liquidación (resta descuentos)';
+        if (lblValor) {
+          lblValor.textContent = 'Valor Fijo Opcional ($ COP)';
+          lblValor.style.color = '';
+        }
         if (hint) {
-          hint.textContent = 'Para orígenes distintos a Matrículas o Mensualidades, este valor se copiará al campo Valor del formulario y a la hoja Pagos.';
+          hint.textContent = 'Para orígenes distintos a Matrículas o Mensualidades, este valor será obligatorio y se copiará en 📑 Registros en Tabla Pagos y en Pagos[Valor].';
         }
       } else if (esMatOMens) {
+        inpValor.required = false;
+        inpValor.style.borderColor = '';
         inpValor.placeholder = 'Calculado automáticamente desde Liquidación (con descuento)';
+        if (lblValor) {
+          lblValor.textContent = 'Valor Fijo Opcional ($ COP)';
+          lblValor.style.color = '';
+        }
         if (hint) {
-          hint.textContent = 'En Matrículas/Mensualidades se toma la tarifa liquidada (no se copia valor manual).';
+          hint.textContent = 'En Matrículas/Mensualidades se toma la tarifa liquidada si se deja vacío.';
         }
       } else {
-        inpValor.placeholder = 'Ingresa Valor Fijo ($ COP) a copiar en Valor';
+        inpValor.required = true;
+        inpValor.placeholder = 'Obligatorio: ingresa Valor ($ COP)';
+        if (lblValor) {
+          lblValor.textContent = 'Valor Fijo Obligatorio ($ COP) *';
+          lblValor.style.color = '#DC2626';
+        }
         if (hint) {
-          hint.textContent = 'Origen manual: el Valor Fijo Opcional se copiará editable en el campo Valor del formulario y en Pagos[Valor].';
+          hint.textContent = 'Obligatorio para este origen: se pegará en 📑 Registros en Tabla Pagos y en la columna Valor de la hoja Pagos.';
         }
       }
     }
@@ -6830,6 +6858,20 @@
         return;
       }
 
+      const oriNormFac = normalizarTexto(origen);
+      const esMatOMensFac = (oriNormFac.indexOf('matricula') === 0 || oriNormFac.indexOf('mensualidad') === 0);
+      const valorFijoNumPre = valorOpcional ? parseCopInt(valorOpcional) : 0;
+      const inpValorFac = document.getElementById('fac_valorOpcional');
+      if (!esMatOMensFac && valorFijoNumPre <= 0) {
+        if (inpValorFac) {
+          inpValorFac.style.borderColor = '#DC2626';
+          inpValorFac.focus();
+        }
+        toast('Para el origen "' + origen + '" es obligatorio ingresar un Valor Fijo ($ COP) mayor a $ 0.', true);
+        return;
+      }
+      if (inpValorFac) inpValorFac.style.borderColor = '';
+
       cerrarModalVentanaFacturacion();
       mostrarOverlayEnProceso('Copiando y facturando ' + deportistasMarcados.length + ' deportista(s) en Facturación y Pagos...');
       try {
@@ -6844,6 +6886,8 @@
         });
 
         if (res && res.ok) {
+          const buscPag = document.getElementById('pag_buscadorListado');
+          if (buscPag) buscPag.value = '';
           aplicarRespuestaModuloPagos(res);
           document.getElementById('fac_valorOpcional').value = '';
           alCambiarOrigenModalFacturacion();
@@ -7268,13 +7312,13 @@
       const q = normalizarTexto(document.getElementById('pag_buscadorListado').value);
       const lista = state.pagos.filter(function(p) {
         if (!q) return true;
-        return normalizarTexto(p.codPago + ' ' + p.deportistas + ' ' + (p.nif || '') + ' ' + p.equipo + ' ' + p.origen + ' ' + p.concepto + ' ' + p.estadoPago).indexOf(q) !== -1;
+        return normalizarTexto(p.codPago + ' ' + p.deportistas + ' ' + (p.nif || '') + ' ' + p.equipo + ' ' + p.origen + ' ' + p.concepto + ' ' + p.estadoPago + ' ' + (p.medioPago || '') + ' ' + (p.numTransaccion || '')).indexOf(q) !== -1;
       });
 
       document.getElementById('pag_totalRegistros').textContent = lista.length;
       const tbody = document.getElementById('tablaRegistrosPagosBody');
       if (!lista.length) {
-        tbody.innerHTML = '<tr><td colspan="13" style="text-align:center; padding:18px;">Sin registros en Pagos.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="14" style="text-align:center; padding:18px;">Sin registros en Pagos.</td></tr>';
         return;
       }
 
@@ -7301,6 +7345,7 @@
           '<td style="font-weight:700;">' + formatCop(p.valor) + '</td>' +
           '<td>' + renderBadgeEstadoPago(p.estadoPago) + '</td>' +
           '<td>' + escapeHtml(p.medioPago) + '</td>' +
+          '<td>' + escapeHtml(p.numTransaccion || '') + '</td>' +
           '<td>' + btnSoporte + '</td>' +
           '<td>' + btnRecibo + '</td>' +
           '<td>' +
@@ -7331,7 +7376,9 @@
       document.getElementById('pag_valor').value = formatCop(p.valor);
       actualizarDescripcionYValorPago(true);
       seleccionarOpcionCaseInsensitive('pag_estadoPago', p.estadoPago || 'Facturado');
-      seleccionarOpcionCaseInsensitive('pag_medioPago', p.medioPago || '');
+      const selMedioPag = document.getElementById('pag_medioPago');
+      if (selMedioPag) selMedioPag.value = '';
+      if (p.medioPago) seleccionarOpcionCaseInsensitive('pag_medioPago', p.medioPago);
       document.getElementById('pag_numTransaccion').value = p.numTransaccion || '';
       document.getElementById('pag_soportePago').value = p.soportePago || '';
       actualizarPreviewSoporteLink(p.soportePago || '');
