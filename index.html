@@ -2092,8 +2092,8 @@
 
           <!-- Col I: Fecha Nacimiento -->
           <div class="field-group">
-            <label for="jug_fechaNacimiento">Fecha Nacimiento</label>
-            <input type="date" id="jug_fechaNacimiento" class="field-control" onchange="App.recalcularEdadYPermanenciaCliente()">
+            <label for="jug_fechaNacimiento">Fecha Nacimiento *</label>
+            <input type="date" id="jug_fechaNacimiento" class="field-control" required onchange="App.recalcularEdadYPermanenciaCliente()">
           </div>
 
           <!-- Col J: Edad -->
@@ -2104,14 +2104,14 @@
 
           <!-- Col K: Dorsal -->
           <div class="field-group">
-            <label for="jug_dorsal">Dorsal (Numérico máx. 2 dígitos)</label>
-            <input type="text" id="jug_dorsal" class="field-control" inputmode="numeric" maxlength="2" placeholder="Ej: 10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,2)">
+            <label for="jug_dorsal">Dorsal * (Numérico máx. 2 dígitos)</label>
+            <input type="text" id="jug_dorsal" class="field-control" inputmode="numeric" maxlength="2" required placeholder="Ej: 10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,2)">
           </div>
 
           <!-- Col N: Genero -->
           <div class="field-group">
-            <label for="jug_genero">Genero</label>
-            <select id="jug_genero" class="field-control">
+            <label for="jug_genero">Genero *</label>
+            <select id="jug_genero" class="field-control" required>
               <option value="Masculino" selected>Masculino</option>
               <option value="Femenino">Femenino</option>
             </select>
@@ -2119,7 +2119,7 @@
 
           <!-- Col O: Link de Foto -->
           <div class="field-group">
-            <label for="jug_linkFoto">Link de Foto</label>
+            <label for="jug_linkFoto">Link de Foto (Opcional)</label>
             <input type="url" id="jug_linkFoto" class="field-control" placeholder="https://drive.google.com/..." oninput="App.actualizarPreviewFotoLink(this.value)">
           </div>
 
@@ -2140,24 +2140,24 @@
         <div class="form-grid">
           <!-- Col V: Acudiente -->
           <div class="field-group">
-            <label for="jug_acudiente">Acudiente</label>
-            <input type="text" id="jug_acudiente" class="field-control" placeholder="Nombre del acudiente">
+            <label for="jug_acudiente">Acudiente *</label>
+            <input type="text" id="jug_acudiente" class="field-control" required placeholder="Nombre del acudiente">
           </div>
 
           <!-- Col L: Whatsaap (Numérico: prefijo editable con bandera + 10 dígitos numéricos) -->
           <div class="field-group">
-            <label for="jug_whatsappNumero">Whatsaap (Prefijo + 10 dígitos numéricos)</label>
+            <label for="jug_whatsappNumero">Whatsaap * (Prefijo + 10 dígitos numéricos)</label>
             <div class="whatsapp-combo" style="display:flex; align-items:center; gap:6px;">
               <span id="jug_whatsappFlag" style="font-size:20px; line-height:1; min-width:26px; text-align:center;" title="País del prefijo">🇨🇴</span>
-              <input type="text" id="jug_whatsappPrefijo" class="field-control whatsapp-prefix" style="width:76px; text-align:center; font-weight:700;" value="+57" maxlength="6" placeholder="+57" oninput="App.actualizarBanderaWhatsapp(this.value)">
-              <input type="text" id="jug_whatsappNumero" class="field-control" inputmode="numeric" pattern="\d{10}" maxlength="10" placeholder="3001234567" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+              <input type="text" id="jug_whatsappPrefijo" class="field-control whatsapp-prefix" style="width:76px; text-align:center; font-weight:700;" value="+57" maxlength="6" required placeholder="+57" oninput="App.actualizarBanderaWhatsapp(this.value)">
+              <input type="text" id="jug_whatsappNumero" class="field-control" inputmode="numeric" pattern="\d{10}" maxlength="10" required placeholder="3001234567" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
             </div>
           </div>
 
           <!-- Col M: Correo electronico -->
           <div class="field-group">
-            <label for="jug_correo">Correo electronico</label>
-            <input type="email" id="jug_correo" class="field-control" placeholder="correo@ejemplo.com">
+            <label for="jug_correo">Correo electronico *</label>
+            <input type="email" id="jug_correo" class="field-control" required placeholder="correo@ejemplo.com">
           </div>
 
           <!-- Col S: Entrenador -->
@@ -4046,14 +4046,10 @@
           if (esValida(lsUrl)) configuredUrl = lsUrl.trim();
         } catch (_) {}
       }
-      if (!configuredUrl) {
-        configuredUrl = DEFAULT_EXEC_URL;
-      }
+      if (!configuredUrl) configuredUrl = DEFAULT_EXEC_URL;
       window.PAYSOCCER_API_URL = configuredUrl;
       var recToken = "";
-      try {
-        recToken = new URLSearchParams(window.location.search).get("recuperar") || "";
-      } catch (_) {}
+      try { recToken = new URLSearchParams(window.location.search).get("recuperar") || ""; } catch (_) {}
       window.PAYSOCCER_BOOT = {
         initialModule: "home",
         isWebApp: true,
@@ -5065,7 +5061,9 @@
                 '<div style="margin-top:6px;">' + badgeEstado + '</div>' +
                 '<div class="btn-row" style="margin-top:8px; gap:6px; flex-wrap:wrap;">' +
                   '<button type="button" class="btn btn-outline btn-sm" onclick="App.previsualizarTarjetaCumpleanos(' + c.rowNumber + ')">🎨 Ver Tarjeta</button>' +
-                  '<button type="button" class="btn btn-act-guardar btn-sm" onclick="App.enviarTarjetaCumpleanosJugador(' + c.rowNumber + ', false)">🎂 Enviar Correo + WhatsApp</button>' +
+                  '<button type="button" class="btn btn-outline btn-sm" onclick="App.enviarTarjetaCumpleanosJugador(' + c.rowNumber + ', false, null, { correo: true, whatsapp: false })">📧 Correo</button>' +
+                  '<button type="button" class="btn btn-outline btn-sm" onclick="App.enviarTarjetaCumpleanosJugador(' + c.rowNumber + ', false, null, { correo: false, whatsapp: true })">📲 WhatsApp</button>' +
+                  '<button type="button" class="btn btn-act-guardar btn-sm" onclick="App.enviarTarjetaCumpleanosJugador(' + c.rowNumber + ', false, null, { correo: true, whatsapp: true })">🎂 Enviar Ambos</button>' +
                 '</div>' +
               '</div>' +
             '</div>';
@@ -5242,17 +5240,23 @@
       await enviarTarjetaCumpleanosJugador(rowNum, false, cachedUrl);
     }
 
-    async function enviarTarjetaCumpleanosJugador(rowNumber, esAutomatico, precomposedDataUrl) {
+    async function enviarTarjetaCumpleanosJugador(rowNumber, esAutomatico, precomposedDataUrl, canalesOpt) {
+      const canales = canalesOpt || { correo: true, whatsapp: true };
+      const enviarCorreo = (canales.correo !== false);
+      const enviarWhatsapp = (canales.whatsapp !== false);
       try {
         if (!esAutomatico) {
-          mostrarOverlayEnProceso('Generando tarjeta con foto y enviando automáticamente por Correo + WhatsApp...');
+          const msgProc = (enviarCorreo && enviarWhatsapp)
+            ? 'Generando tarjeta con foto y enviando por Correo + WhatsApp...'
+            : (enviarCorreo ? 'Generando tarjeta con foto y enviando al Correo del acudiente...' : 'Generando tarjeta con foto y enviando por WhatsApp al acudiente...');
+          mostrarOverlayEnProceso(msgProc);
         }
         const tarjetaB64 = precomposedDataUrl || (await construirTarjetaCumpleCliente_(rowNumber)).dataUrl;
         const res = await rpc('apiEnviarTarjetaCumpleanosDeportista', {
           rowNumber: rowNumber,
           tarjetaBase64: tarjetaB64,
-          enviarCorreo: true,
-          enviarWhatsapp: true,
+          enviarCorreo: enviarCorreo,
+          enviarWhatsapp: enviarWhatsapp,
           esAutomatico: !!esAutomatico
         });
 
