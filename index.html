@@ -6413,13 +6413,21 @@
           return normalizarTexto(l.deportistas) === depEscrito;
         });
         if (coincidencia) {
-          editarLiquidacion(coincidencia.rowNumber);
+          const tieneDatosDigitados = parseCopInt(document.getElementById('liq_vrMatricula').value) > 0 ||
+            parseCopInt(document.getElementById('liq_vrMensualidad').value) > 0 ||
+            Boolean(document.getElementById('liq_motivacion').value);
+          if (!tieneDatosDigitados) {
+            editarLiquidacion(coincidencia.rowNumber);
+            return;
+          }
+          document.getElementById('liq_rowNumber').value = coincidencia.rowNumber;
+          actualizarIndicadorModoLiquidacion(true, coincidencia.deportistas);
+        } else {
+          const tb = document.getElementById('tablaLiquidacionesBody');
+          if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          toast('Selecciona con el botón ✏️ en la tabla inferior la liquidación que deseas editar.');
           return;
         }
-        const tb = document.getElementById('tablaLiquidacionesBody');
-        if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        toast('Selecciona con el botón ✏️ en la tabla inferior la liquidación que deseas editar.');
-        return;
       }
       const form = document.getElementById('formLiquidacion');
       if (form && !form.reportValidity()) return;
