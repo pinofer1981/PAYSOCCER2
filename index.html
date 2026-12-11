@@ -7146,20 +7146,37 @@
     }
 
     function accionBotonEditarPago() {
-      const rowNum = document.getElementById('pag_rowNumber').value;
+      let rowNum = document.getElementById('pag_rowNumber').value;
       if (!rowNum) {
-        const depSel = normalizarTexto(document.getElementById('pag_deportistas').value);
-        if (depSel) {
-          const movsDep = (state.pagos || []).filter(function(p) { return normalizarTexto(p.deportistas) === depSel; });
-          if (movsDep.length > 0) {
-            editarPagoIndividual(movsDep[movsDep.length - 1].rowNumber);
-            return;
+        const codVal = normalizarTexto(document.getElementById('pag_codPago').value);
+        const coincidenciaCod = codVal && (state.pagos || []).find(function(p) {
+          return normalizarTexto(p.codPago) === codVal;
+        });
+        const tieneCambiosForm = Boolean(
+          document.getElementById('pag_concepto').value ||
+          parseCopInt(document.getElementById('pag_valor').value) > 0 ||
+          document.getElementById('pag_medioPago').value ||
+          document.getElementById('pag_numTransaccion').value.trim() ||
+          document.getElementById('pag_soportePago').value.trim()
+        );
+        if (coincidenciaCod && tieneCambiosForm) {
+          rowNum = coincidenciaCod.rowNumber;
+          document.getElementById('pag_rowNumber').value = rowNum;
+          actualizarIndicadorModoPago(true, coincidenciaCod.codPago + ' • ' + coincidenciaCod.deportistas);
+        } else {
+          const depSel = normalizarTexto(document.getElementById('pag_deportistas').value);
+          if (depSel) {
+            const movsDep = (state.pagos || []).filter(function(p) { return normalizarTexto(p.deportistas) === depSel; });
+            if (movsDep.length > 0) {
+              editarPagoIndividual(movsDep[movsDep.length - 1].rowNumber);
+              return;
+            }
           }
+          const tb = document.getElementById('tablaRegistrosPagosBody');
+          if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          toast('Selecciona con el botón ✏️ un movimiento en la tabla inferior para editarlo.');
+          return;
         }
-        const tb = document.getElementById('tablaRegistrosPagosBody');
-        if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        toast('Selecciona con el botón ✏️ un movimiento en la tabla inferior para editarlo.');
-        return;
       }
       const form = document.getElementById('formPagoIndividual');
       if (form && !form.reportValidity()) return;
@@ -7207,21 +7224,27 @@
       const esMatOMens = (oriNorm.indexOf('matricula') === 0 || oriNorm.indexOf('mensualidad') === 0);
 
       if (esMatOMens) {
-        campoValor.readOnly = true;
-        campoValor.style.backgroundColor = 'var(--ps-accent-cyan)';
-        campoValor.dataset.autoLiquidado = '1';
-        if (hintEl) hintEl.textContent = '(Desde Liquidación • gestionado por tabla)';
+        const liq = dep ? state.liquidaciones.find(function(l) { return normalizarTexto(l.deportistas) === normalizarTexto(dep); }) : null;
+        if (!dep || liq) {
+          campoValor.readOnly = true;
+          campoValor.style.backgroundColor = 'var(--ps-accent-cyan)';
+          campoValor.dataset.autoLiquidado = '1';
+          if (hintEl) hintEl.textContent = '(Desde Liquidación • se copiará a Pagos)';
 
-        if (dep) {
-          const liq = state.liquidaciones.find(function(l) { return normalizarTexto(l.deportistas) === normalizarTexto(dep); });
           if (liq) {
             const montoLiq = (oriNorm.indexOf('matricula') === 0) ? (liq.vrPagarMatricula || 0) : (liq.vrPagarMensualidad || 0);
             campoValor.value = formatCop(montoLiq);
           } else if (!preservarValorManualEnEdicion) {
             campoValor.value = '$ 0';
           }
-        } else if (!preservarValorManualEnEdicion) {
-          campoValor.value = '$ 0';
+        } else {
+          campoValor.readOnly = false;
+          campoValor.style.backgroundColor = '';
+          campoValor.dataset.autoLiquidado = '';
+          if (hintEl) hintEl.textContent = '(Sin liquidación previa • editable)';
+          if (!preservarValorManualEnEdicion && parseCopInt(campoValor.value) === 0) {
+            campoValor.value = '';
+          }
         }
       } else {
         campoValor.readOnly = false;
