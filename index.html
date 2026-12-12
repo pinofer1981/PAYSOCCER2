@@ -520,6 +520,13 @@
     color: #475569;
     font-weight: 500;
     cursor: not-allowed;
+    user-select: none;
+  }
+
+  .field-control[readonly]:focus, .field-control:disabled:focus {
+    outline: none;
+    border-color: #CBD5E1;
+    box-shadow: none;
   }
 
   .whatsapp-combo {
@@ -2037,7 +2044,7 @@
           <!-- Col A: Codigo -->
           <div class="field-group">
             <label for="jug_codigo">Codigo (Autonumérico AC)</label>
-            <input type="text" id="jug_codigo" class="field-control" readonly placeholder="AC0001">
+            <input type="text" id="jug_codigo" class="field-control" readonly tabindex="-1" aria-readonly="true" placeholder="AC0001">
           </div>
 
           <!-- Col B: NIF Jugador -->
@@ -2448,7 +2455,7 @@
     <!-- Barra superior derecha autocompletable relacionada con Deportistas y NIF Jugador -->
     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-left:auto;">
       <datalist id="datalistFiltroLiqTop"></datalist>
-      <input type="search" id="liq_filtroTopDeportistaNif" list="datalistFiltroLiqTop" class="field-control" style="height:34px; width:295px; background:#FFFFFF; color:#0F172A;" placeholder="🔍 Buscar Deportista o NIF Jugador..." oninput="App.filtrarDesdeBarraSuperiorLiquidacion(this.value)" onchange="App.filtrarDesdeBarraSuperiorLiquidacion(this.value)">
+      <input type="search" id="liq_filtroTopDeportistaNif" list="datalistFiltroLiqTop" class="field-control" style="height:34px; width:295px; background:#FFFFFF; color:#0F172A;" placeholder="🔍 Seleccionar Deportista o NIF Jugador..." oninput="App.filtrarDesdeBarraSuperiorLiquidacion(this.value, false)" onchange="App.filtrarDesdeBarraSuperiorLiquidacion(this.value, true)">
     </div>
   </div>
 
@@ -2463,41 +2470,37 @@
 
     <div class="ps-section-box cyan-tint">
       <div class="ps-section-title">
-        <span>1. Selección por Equipo y Datos Relacionados del Deportista (Columnas A–E)</span>
+        <span>1. Datos del Deportista — Solo Lectura desde Filtro Superior o ✏️ Editar (Columnas A–E)</span>
       </div>
       <div class="form-grid">
-        <!-- 1. Equipo: Lista desplegable equiposac[Equipo] -->
+        <!-- 1. Equipo: No editable, vinculado desde Filtro Superior o ✏️ Editar -->
         <div class="field-group">
-          <label for="liq_equipo">Equipo *</label>
-          <select id="liq_equipo" class="field-control" required onchange="App.alCambiarEquipoLiquidacion()">
-            <option value="">Seleccione equipo...</option>
-          </select>
+          <label for="liq_equipo">Equipo</label>
+          <input type="text" id="liq_equipo" class="field-control" readonly tabindex="-1" aria-readonly="true" placeholder="Desde filtro superior o ✏️ Editar">
         </div>
 
-        <!-- 2. Deportistas: Lista desplegable dependiente de Equipo -->
+        <!-- 2. Deportistas: No editable, vinculado desde Filtro Superior o ✏️ Editar -->
         <div class="field-group span-2">
-          <label for="liq_deportistas">Deportistas *</label>
-          <select id="liq_deportistas" class="field-control" required onchange="App.alSeleccionarDeportistaLiquidacion()">
-            <option value="">Seleccione primero un equipo...</option>
-          </select>
+          <label for="liq_deportistas">Deportistas</label>
+          <input type="text" id="liq_deportistas" class="field-control" readonly tabindex="-1" aria-readonly="true" placeholder="Seleccione deportista en el filtro superior o ✏️ Editar">
         </div>
 
         <!-- 3. Codigo: No editable, relación con Deportistas[Codigo] -->
         <div class="field-group">
           <label for="liq_codigo">Codigo</label>
-          <input type="text" id="liq_codigo" class="field-control" readonly tabindex="-1" placeholder="AC0000">
+          <input type="text" id="liq_codigo" class="field-control" readonly tabindex="-1" aria-readonly="true" placeholder="AC0000">
         </div>
 
-        <!-- 4. NIF Jugador: No editable, fórmula relación con Deportistas[NIF Jugador] -->
+        <!-- 4. NIF Jugador: No editable, relación con Deportistas[NIF Jugador] -->
         <div class="field-group">
           <label for="liq_nif">NIF Jugador</label>
-          <input type="text" id="liq_nif" class="field-control" readonly tabindex="-1" placeholder="Automático">
+          <input type="text" id="liq_nif" class="field-control" readonly tabindex="-1" aria-readonly="true" placeholder="Automático">
         </div>
 
-        <!-- 5. Estado: No editable, fórmula relación con Deportistas[Estado] -->
+        <!-- 5. Estado: No editable, relación con Deportistas[Estado] -->
         <div class="field-group">
           <label for="liq_estado">Estado</label>
-          <input type="text" id="liq_estado" class="field-control" readonly tabindex="-1" placeholder="Automático">
+          <input type="text" id="liq_estado" class="field-control" readonly tabindex="-1" aria-readonly="true" placeholder="Automático">
         </div>
       </div>
     </div>
@@ -2519,10 +2522,10 @@
           <input type="text" id="liq_descMatricula" list="datalistDescMatricula" class="field-control" inputmode="numeric" placeholder="$ 0" oninput="App.formatearInputCopEnVivo(this); App.recalcularTotalesLiquidacion()">
         </div>
 
-        <!-- 8. Vr. A pagar Matricula -->
+        <!-- 8. Vr. A pagar Matricula (Solo lectura, calculado automáticamente) -->
         <div class="field-group">
           <label for="liq_vrPagarMatricula">Vr. A pagar Matricula</label>
-          <input type="text" id="liq_vrPagarMatricula" class="field-control" readonly tabindex="-1" value="$ 0" style="font-weight:700; color:#03060C;">
+          <input type="text" id="liq_vrPagarMatricula" class="field-control" readonly tabindex="-1" aria-readonly="true" value="$ 0" style="font-weight:700; color:#03060C;">
         </div>
 
         <!-- 9. Vr Mensualidad -->
@@ -2537,10 +2540,10 @@
           <input type="text" id="liq_descMensualidad" list="datalistDescMensualidad" class="field-control" inputmode="numeric" placeholder="$ 0" oninput="App.formatearInputCopEnVivo(this); App.recalcularTotalesLiquidacion()">
         </div>
 
-        <!-- 11. Vr. A pagar Mensualidad -->
+        <!-- 11. Vr. A pagar Mensualidad (Solo lectura, calculado automáticamente) -->
         <div class="field-group">
           <label for="liq_vrPagarMensualidad">Vr. A pagar Mensualidad</label>
-          <input type="text" id="liq_vrPagarMensualidad" class="field-control" readonly tabindex="-1" value="$ 0" style="font-weight:700; color:#03060C;">
+          <input type="text" id="liq_vrPagarMensualidad" class="field-control" readonly tabindex="-1" aria-readonly="true" value="$ 0" style="font-weight:700; color:#03060C;">
         </div>
 
         <!-- 12. Motivación Descuento -->
@@ -2580,10 +2583,10 @@
             <th>Deportistas</th>
             <th>% Part.</th>
             <th>Vr Matricula</th>
-            <th>Desc. Matricula</th>
+            <th>Descuento Matricula</th>
             <th>Vr. A pagar Matricula</th>
             <th>Vr Mensualidad</th>
-            <th>Desc. Mensualidad</th>
+            <th>Descuento Mensualidad</th>
             <th>Vr. A pagar Mensualidad</th>
           </tr>
         </thead>
@@ -2612,10 +2615,10 @@
             <th>NIF Jugador</th>
             <th>Estado</th>
             <th>Vr Matricula</th>
-            <th>Desc. Matricula</th>
+            <th>Descuento Matricula</th>
             <th>Vr. A pagar Matricula</th>
             <th>Vr Mensualidad</th>
-            <th>Desc. Mensualidad</th>
+            <th>Descuento Mensualidad</th>
             <th>Vr. A pagar Mensualidad</th>
             <th>Motivación Descuento</th>
             <th>Acciones</th>
@@ -4806,10 +4809,9 @@
         if (welcome) welcome.textContent = '⚽ ' + (cat.club.nombre || 'PAYSOCCER');
       }
 
-      // Poblar combo Equipos en Gestión Deportistas, Liquidación, Facturación y Pagos, Tabla Dinámica y Movimientos
+      // Poblar combo Equipos en Gestión Deportistas, Facturación y Pagos, Tabla Dinámica y Movimientos
       const eqNombres = (cat.equipos || []).map(function(e) { return e.equipo; });
       poblarSelect('jug_equipo', eqNombres, 'Seleccione equipo...');
-      poblarSelect('liq_equipo', eqNombres, 'Seleccione equipo...');
       poblarSelect('pag_equipo', eqNombres, 'Seleccione equipo...');
       poblarSelect('piv_fEquipo', eqNombres, 'Todos los equipos');
       poblarSelect('mov_equipo', eqNombres, 'Todos los equipos');
@@ -6304,28 +6306,51 @@
       if (btnEd) btnEd.classList.toggle('active-edit-pulse', !!esEdicion);
     }
 
-    function alCambiarEquipoLiquidacion(deportistaSeleccionar) {
-      const eq = document.getElementById('liq_equipo').value;
-      poblarDeportistasPorEquipo('liq_deportistas', eq, deportistaSeleccionar || '');
-      if (!deportistaSeleccionar) {
-        document.getElementById('liq_codigo').value = '';
-        document.getElementById('liq_nif').value = '';
-        document.getElementById('liq_estado').value = '';
+    function aplicarDeportistaEnFormularioLiquidacion(jug) {
+      const inpEq = document.getElementById('liq_equipo');
+      const inpDep = document.getElementById('liq_deportistas');
+      const inpCod = document.getElementById('liq_codigo');
+      const inpNif = document.getElementById('liq_nif');
+      const inpEst = document.getElementById('liq_estado');
+      if (jug) {
+        if (inpEq) inpEq.value = jug.equipo || '';
+        if (inpDep) inpDep.value = jug.deportistas || '';
+        if (inpCod) inpCod.value = jug.codigo || '';
+        if (inpNif) inpNif.value = jug.nif || '';
+        if (inpEst) inpEst.value = jug.estado || '';
       } else {
-        alSeleccionarDeportistaLiquidacion();
+        if (inpEq) inpEq.value = '';
+        if (inpDep) inpDep.value = '';
+        if (inpCod) inpCod.value = '';
+        if (inpNif) inpNif.value = '';
+        if (inpEst) inpEst.value = '';
       }
     }
 
+    function alCambiarEquipoLiquidacion(deportistaSeleccionar) {
+      if (deportistaSeleccionar) {
+        const val = normalizarTexto(deportistaSeleccionar);
+        const jug = (state.jugadores || []).find(function(j) { return normalizarTexto(j.deportistas) === val; });
+        if (jug) {
+          aplicarDeportistaEnFormularioLiquidacion(jug);
+          return;
+        }
+        const inpDep = document.getElementById('liq_deportistas');
+        if (inpDep) inpDep.value = deportistaSeleccionar;
+      }
+      alSeleccionarDeportistaLiquidacion();
+    }
+
     function alSeleccionarDeportistaLiquidacion() {
-      const depSel = document.getElementById('liq_deportistas').value;
+      const depSel = (document.getElementById('liq_deportistas') && document.getElementById('liq_deportistas').value) || '';
       const val = normalizarTexto(depSel);
-      const jug = state.jugadores.find(function(j) { return normalizarTexto(j.deportistas) === val; });
+      const jug = (state.jugadores || []).find(function(j) { return normalizarTexto(j.deportistas) === val; });
       if (jug) {
         document.getElementById('liq_codigo').value = jug.codigo || '';
         document.getElementById('liq_nif').value = jug.nif || '';
         document.getElementById('liq_estado').value = jug.estado || '';
         if (!document.getElementById('liq_equipo').value && jug.equipo) {
-          seleccionarOpcionCaseInsensitive('liq_equipo', jug.equipo);
+          document.getElementById('liq_equipo').value = jug.equipo;
         }
       } else if (!depSel) {
         document.getElementById('liq_codigo').value = '';
@@ -6337,6 +6362,10 @@
     function seleccionarOpcionCaseInsensitive(selectId, valorBuscado) {
       const sel = document.getElementById(selectId);
       if (!sel || !valorBuscado) return;
+      if (!sel.options) {
+        sel.value = valorBuscado;
+        return;
+      }
       const target = normalizarTexto(valorBuscado);
       for (let i = 0; i < sel.options.length; i++) {
         if (normalizarTexto(sel.options[i].value) === target) {
@@ -6346,7 +6375,7 @@
       }
     }
 
-    function filtrarDesdeBarraSuperiorLiquidacion(valorRaw) {
+    function filtrarDesdeBarraSuperiorLiquidacion(valorRaw, esConfirmacion) {
       const limpio = String(valorRaw || '').split('—')[0].trim();
       const buscador = document.getElementById('liq_buscadorTabla');
       if (buscador) {
@@ -6356,16 +6385,38 @@
       const jug = buscarJugadorPorTextoDeportistaONif(valorRaw);
       if (!jug) return;
 
+      const curDep = normalizarTexto((document.getElementById('liq_deportistas') && document.getElementById('liq_deportistas').value) || '');
+      const curRow = String((document.getElementById('liq_rowNumber') && document.getElementById('liq_rowNumber').value) || '');
+
       const liqExistente = (state.liquidaciones || []).find(function(l) {
         return normalizarTexto(l.deportistas) === normalizarTexto(jug.deportistas);
       });
 
       if (liqExistente) {
-        editarLiquidacion(liqExistente.rowNumber);
+        if (curDep === normalizarTexto(liqExistente.deportistas) && curRow === String(liqExistente.rowNumber)) {
+          if (esConfirmacion) {
+            const vrM = document.getElementById('liq_vrMatricula');
+            if (vrM) vrM.focus();
+          }
+          return;
+        }
+        editarLiquidacion(liqExistente.rowNumber, !esConfirmacion);
       } else {
+        if (curDep === normalizarTexto(jug.deportistas) && !curRow) {
+          if (esConfirmacion) {
+            const vrM = document.getElementById('liq_vrMatricula');
+            if (vrM) vrM.focus();
+          }
+          return;
+        }
         limpiarFormularioLiquidacion(false);
-        seleccionarOpcionCaseInsensitive('liq_equipo', jug.equipo || '');
-        alCambiarEquipoLiquidacion(jug.deportistas);
+        aplicarDeportistaEnFormularioLiquidacion(jug);
+        actualizarIndicadorModoLiquidacion(false, jug.deportistas);
+        if (esConfirmacion) {
+          const vrM = document.getElementById('liq_vrMatricula');
+          if (vrM) vrM.focus();
+          toast('📋 Deportista seleccionado: ' + jug.deportistas + '. Ingresa los valores de liquidación.');
+        }
       }
     }
 
@@ -6373,12 +6424,19 @@
       const form = document.getElementById('formLiquidacion');
       if (form) form.reset();
       document.getElementById('liq_rowNumber').value = '';
-      poblarDeportistasPorEquipo('liq_deportistas', '', '');
+      document.getElementById('liq_equipo').value = '';
+      document.getElementById('liq_deportistas').value = '';
       document.getElementById('liq_codigo').value = '';
       document.getElementById('liq_nif').value = '';
       document.getElementById('liq_estado').value = '';
+      document.getElementById('liq_vrMatricula').value = '';
+      document.getElementById('liq_descMatricula').value = '';
       document.getElementById('liq_vrPagarMatricula').value = '$ 0';
+      document.getElementById('liq_vrMensualidad').value = '';
+      document.getElementById('liq_descMensualidad').value = '';
       document.getElementById('liq_vrPagarMensualidad').value = '$ 0';
+      const selMot = document.getElementById('liq_motivacion');
+      if (selMot) selMot.value = '';
       actualizarIndicadorModoLiquidacion(false);
       if (mostrarAviso) {
         const fTop = document.getElementById('liq_filtroTopDeportistaNif');
@@ -6394,12 +6452,30 @@
 
     function accionBotonNuevoLiquidacion() {
       limpiarFormularioLiquidacion(false);
-      const selEq = document.getElementById('liq_equipo');
-      if (selEq) selEq.focus();
-      toast('✨ Modo Nueva Liquidación activado.');
+      const fTop = document.getElementById('liq_filtroTopDeportistaNif');
+      if (fTop) {
+        fTop.value = '';
+        fTop.focus();
+      }
+      toast('✨ Modo Nueva Liquidación: selecciona un deportista en el filtro superior.');
+    }
+
+    function validarSeleccionDeportistaLiquidacion_() {
+      const eq = (document.getElementById('liq_equipo') && document.getElementById('liq_equipo').value.trim()) || '';
+      const dep = (document.getElementById('liq_deportistas') && document.getElementById('liq_deportistas').value.trim()) || '';
+      if (!eq || !dep) {
+        const fTop = document.getElementById('liq_filtroTopDeportistaNif');
+        const vp = document.querySelector('.view-viewport');
+        if (vp) vp.scrollTo({ top: 0, behavior: 'smooth' });
+        if (fTop) fTop.focus();
+        toast('Selecciona primero un Deportista desde el filtro superior o con ✏️ Editar en la tabla Liquidaciones Registradas.', true);
+        return false;
+      }
+      return true;
     }
 
     function accionBotonGuardarNuevaLiquidacion() {
+      if (!validarSeleccionDeportistaLiquidacion_()) return;
       const form = document.getElementById('formLiquidacion');
       if (form && !form.reportValidity()) return;
       guardarLiquidacion(null);
@@ -6429,6 +6505,7 @@
           return;
         }
       }
+      if (!validarSeleccionDeportistaLiquidacion_()) return;
       const form = document.getElementById('formLiquidacion');
       if (form && !form.reportValidity()) return;
       guardarLiquidacion(null);
@@ -6446,25 +6523,53 @@
 
     async function guardarLiquidacion(ev) {
       if (ev && ev.preventDefault) ev.preventDefault();
+      if (!validarSeleccionDeportistaLiquidacion_()) return;
+
       const depNom = document.getElementById('liq_deportistas').value.trim();
       const jugRef = (state.jugadores || []).find(function(j) {
         return normalizarTexto(j.deportistas) === normalizarTexto(depNom);
       });
+
+      const vrMat = Math.max(0, parseCopInt(document.getElementById('liq_vrMatricula').value));
+      const descMat = Math.max(0, parseCopInt(document.getElementById('liq_descMatricula').value));
+      const vrMens = Math.max(0, parseCopInt(document.getElementById('liq_vrMensualidad').value));
+      const descMens = Math.max(0, parseCopInt(document.getElementById('liq_descMensualidad').value));
+
+      if (descMat > vrMat) {
+        toast('El Descuento Matricula no puede superar Vr Matricula.', true);
+        const cDm = document.getElementById('liq_descMatricula');
+        if (cDm) cDm.focus();
+        return;
+      }
+      if (descMens > vrMens) {
+        toast('El Descuento Mensualidad no puede superar Vr Mensualidad.', true);
+        const cDm2 = document.getElementById('liq_descMensualidad');
+        if (cDm2) cDm2.focus();
+        return;
+      }
+
+      const vrPagarMat = Math.max(0, vrMat - descMat);
+      const vrPagarMens = Math.max(0, vrMens - descMens);
+      document.getElementById('liq_vrPagarMatricula').value = formatCop(vrPagarMat);
+      document.getElementById('liq_vrPagarMensualidad').value = formatCop(vrPagarMens);
+
       const payload = {
         rowNumber: document.getElementById('liq_rowNumber').value,
-        equipo: document.getElementById('liq_equipo').value,
-        deportistas: depNom,
+        equipo: document.getElementById('liq_equipo').value.trim() || (jugRef && jugRef.equipo) || '',
+        deportistas: (jugRef && jugRef.deportistas) || depNom,
         codigo: (jugRef && jugRef.codigo) || document.getElementById('liq_codigo').value.trim(),
         nif: (jugRef && jugRef.nif) || document.getElementById('liq_nif').value.trim(),
         estado: (jugRef && jugRef.estado) || document.getElementById('liq_estado').value.trim(),
-        vrMatricula: parseCopInt(document.getElementById('liq_vrMatricula').value),
-        descuentoMatricula: parseCopInt(document.getElementById('liq_descMatricula').value),
-        vrMensualidad: parseCopInt(document.getElementById('liq_vrMensualidad').value),
-        descuentoMensualidad: parseCopInt(document.getElementById('liq_descMensualidad').value),
+        vrMatricula: vrMat,
+        descuentoMatricula: descMat,
+        vrPagarMatricula: vrPagarMat,
+        vrMensualidad: vrMens,
+        descuentoMensualidad: descMens,
+        vrPagarMensualidad: vrPagarMens,
         motivacionDescuento: document.getElementById('liq_motivacion').value
       };
 
-      mostrarOverlayEnProceso('Validando duplicados y guardando en tabla Valores (Liquidación)...');
+      mostrarOverlayEnProceso('Validando duplicados y guardando las 12 columnas en tabla Valores (liquidacion)...');
       try {
         const res = await rpc('apiGuardarLiquidacion', payload);
         if (!res || !res.ok) {
@@ -6480,10 +6585,14 @@
         state.tablaPorEstadosLiq = res.tablaPorEstados || null;
         state.sugerenciasLiq = res.sugerenciasValores || {};
         poblarDatalistsMonedaLiq();
+        const fTop = document.getElementById('liq_filtroTopDeportistaNif');
+        if (fTop) fTop.value = '';
+        const fTab = document.getElementById('liq_buscadorTabla');
+        if (fTab) fTab.value = '';
         limpiarFormularioLiquidacion(false);
         renderTablaPorEstadosGenerica(state.tablaPorEstadosLiq, 'liq_tablaPorEstadosBody', 'SUBFORM');
         renderTablaLiquidaciones();
-        mostrarOverlayGuardadoCorrectamente(res.detalle || ('Liquidación de ' + payload.deportistas + ' guardada y formulario limpio.'));
+        mostrarOverlayGuardadoCorrectamente(res.detalle || ('Liquidación de ' + payload.deportistas + ' guardada y sincronizada.'));
       } catch (err) {
         ocultarOverlayEstado();
       }
@@ -6527,16 +6636,17 @@
       }).join('');
     }
 
-    function editarLiquidacion(rowNumber) {
+    function editarLiquidacion(rowNumber, mantenerFocoActual) {
       const l = state.liquidaciones.find(function(x) { return x.rowNumber === rowNumber; });
       if (!l) return;
 
-      document.getElementById('liq_rowNumber').value = l.rowNumber;
-      seleccionarOpcionCaseInsensitive('liq_equipo', l.equipo || '');
-      alCambiarEquipoLiquidacion(l.deportistas);
       const jugRef = (state.jugadores || []).find(function(j) {
         return normalizarTexto(j.deportistas) === normalizarTexto(l.deportistas);
       });
+
+      document.getElementById('liq_rowNumber').value = l.rowNumber;
+      document.getElementById('liq_equipo').value = l.equipo || (jugRef && jugRef.equipo) || '';
+      document.getElementById('liq_deportistas').value = l.deportistas || (jugRef && jugRef.deportistas) || '';
       document.getElementById('liq_codigo').value = (jugRef && jugRef.codigo) || l.codigo || '';
       document.getElementById('liq_nif').value = (jugRef && jugRef.nif) || l.nif || '';
       document.getElementById('liq_estado').value = (jugRef && jugRef.estado) || l.estado || '';
@@ -6563,7 +6673,12 @@
       }
 
       actualizarIndicadorModoLiquidacion(true, l.deportistas);
-      document.querySelector('.view-viewport').scrollTo({ top: 0, behavior: 'smooth' });
+      const vp = document.querySelector('.view-viewport');
+      if (vp) vp.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!mantenerFocoActual) {
+        const vrM = document.getElementById('liq_vrMatricula');
+        if (vrM) vrM.focus();
+      }
       toast('✏️ Editando liquidación de ' + l.deportistas);
     }
 
@@ -6929,6 +7044,8 @@
               const campoVal = document.getElementById('pag_valor');
               if (campoVal) {
                 campoVal.readOnly = false;
+                campoVal.tabIndex = 0;
+                campoVal.removeAttribute('aria-readonly');
                 campoVal.style.backgroundColor = '';
                 campoVal.dataset.autoLiquidado = '';
                 campoVal.value = formatCop(valorFinal);
@@ -7111,6 +7228,8 @@
       const campoValor = document.getElementById('pag_valor');
       if (campoValor) {
         campoValor.readOnly = false;
+        campoValor.tabIndex = 0;
+        campoValor.removeAttribute('aria-readonly');
         campoValor.style.backgroundColor = '';
         campoValor.dataset.autoLiquidado = '';
       }
@@ -7227,6 +7346,8 @@
         const liq = dep ? state.liquidaciones.find(function(l) { return normalizarTexto(l.deportistas) === normalizarTexto(dep); }) : null;
         if (!dep || liq) {
           campoValor.readOnly = true;
+          campoValor.tabIndex = -1;
+          campoValor.setAttribute('aria-readonly', 'true');
           campoValor.style.backgroundColor = 'var(--ps-accent-cyan)';
           campoValor.dataset.autoLiquidado = '1';
           if (hintEl) hintEl.textContent = '(Desde Liquidación • se copiará a Pagos)';
@@ -7239,6 +7360,8 @@
           }
         } else {
           campoValor.readOnly = false;
+          campoValor.tabIndex = 0;
+          campoValor.removeAttribute('aria-readonly');
           campoValor.style.backgroundColor = '';
           campoValor.dataset.autoLiquidado = '';
           if (hintEl) hintEl.textContent = '(Sin liquidación previa • editable)';
@@ -7248,6 +7371,8 @@
         }
       } else {
         campoValor.readOnly = false;
+        campoValor.tabIndex = 0;
+        campoValor.removeAttribute('aria-readonly');
         campoValor.style.backgroundColor = '';
         if (hintEl) hintEl.textContent = ori ? '(Editable • se copia a Pagos)' : '';
         if (campoValor.dataset.autoLiquidado === '1' && !preservarValorManualEnEdicion) {
@@ -8878,7 +9003,7 @@
         return '<div class="field-group">' +
           '<label>' + escapeHtml(h) + (esCalculada ? ' (Automático)' : '') + '</label>' +
           '<input type="text" data-cfg-field="' + escapeHtml(h) + '" class="field-control" ' +
-          (esCalculada ? 'readonly ' : '') +
+          (esCalculada ? 'readonly tabindex="-1" aria-readonly="true" ' : '') +
           (esPin ? 'maxlength="6" pattern="\\d{6}" placeholder="6 dígitos numéricos" ' : '') +
           'value="' + escapeHtml(val) + '">' +
           '</div>';
@@ -9287,16 +9412,96 @@
       if (box) box.style.display = 'block';
     });
 
+    function esControlNoEditable_(el) {
+      if (!el) return true;
+      const tipo = String((el.getAttribute && el.getAttribute('type')) || '').toLowerCase();
+      if (tipo === 'hidden') return true;
+      return Boolean(
+        el.disabled ||
+        el.readOnly ||
+        (el.getAttribute && el.getAttribute('aria-readonly') === 'true') ||
+        (el.hasAttribute && el.hasAttribute('readonly'))
+      );
+    }
+
+    function obtenerControlesEditablesVisibles_(contenedor) {
+      if (!contenedor || !contenedor.querySelectorAll) return [];
+      return Array.prototype.slice.call(
+        contenedor.querySelectorAll('input:not([type="hidden"]), select, textarea, button')
+      ).filter(function(el) {
+        if (esControlNoEditable_(el)) return false;
+        const style = window.getComputedStyle ? window.getComputedStyle(el) : null;
+        if (style && (style.display === 'none' || style.visibility === 'hidden')) return false;
+        return Boolean(el.offsetWidth > 0 || el.offsetHeight > 0 || (el.getClientRects && el.getClientRects().length > 0));
+      });
+    }
+
     // Inicialización al abrir el aplicativo:
     // 1. Inyectar Logo Oficial de la Aplicación PAYSOCCER en Login, Sidebar, Topbar y Modal
     // 2. Inyectar Icono Finanzas + Fútbol en todos los botones de descarga
     // 3. Garantizar que SIEMPRE solicite Correo + PIN de 6 dígitos en cada ingreso
+    // 4. Saltar campos no editables con Tab para que solo sean seleccionables los campos editables
     window.addEventListener('DOMContentLoaded', function() {
       try { sessionStorage.removeItem('paysoccer_user'); } catch (_) {}
       aplicarLogoAplicacionEnEncabezados();
       renderIconosDescargaFinanzasFutbol();
+
       document.querySelectorAll('input[readonly], textarea[readonly]').forEach(function(el) {
         el.setAttribute('tabindex', '-1');
+        el.setAttribute('aria-readonly', 'true');
+      });
+      document.querySelectorAll('input:disabled, select:disabled, textarea:disabled').forEach(function(el) {
+        el.setAttribute('tabindex', '-1');
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key !== 'Tab') return;
+        const active = document.activeElement;
+        if (!active) return;
+
+        if (active.id === 'liq_filtroTopDeportistaNif' && !e.shiftKey) {
+          const formLiq = document.getElementById('formLiquidacion');
+          const editablesLiq = obtenerControlesEditablesVisibles_(formLiq);
+          if (editablesLiq.length > 0) {
+            e.preventDefault();
+            editablesLiq[0].focus();
+          }
+          return;
+        }
+
+        const form = active.closest ? active.closest('form') : null;
+        if (!form) return;
+        const editables = obtenerControlesEditablesVisibles_(form);
+        if (!editables.length) return;
+        const idx = editables.indexOf(active);
+        if (idx !== -1) {
+          if (form.id === 'formLiquidacion' && e.shiftKey && idx === 0) {
+            const fTop = document.getElementById('liq_filtroTopDeportistaNif');
+            if (fTop) {
+              e.preventDefault();
+              fTop.focus();
+            }
+            return;
+          }
+          if (!e.shiftKey && idx + 1 < editables.length) {
+            e.preventDefault();
+            editables[idx + 1].focus();
+          } else if (e.shiftKey && idx - 1 >= 0) {
+            e.preventDefault();
+            editables[idx - 1].focus();
+          }
+        } else if (esControlNoEditable_(active)) {
+          e.preventDefault();
+          editables[0].focus();
+        }
+      });
+
+      document.addEventListener('focusin', function(e) {
+        const tgt = e && e.target;
+        if (tgt && tgt.closest && tgt.closest('form') && esControlNoEditable_(tgt) && (tgt.tagName === 'INPUT' || tgt.tagName === 'TEXTAREA')) {
+          tgt.setAttribute('tabindex', '-1');
+          tgt.blur();
+        }
       });
       // Protección adicional en entorno web contra inspección / clonación de plantilla
       if (!(typeof google !== 'undefined' && google.script && google.script.run)) {
