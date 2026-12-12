@@ -2485,19 +2485,19 @@
           <input type="text" id="liq_deportistas" class="field-control" readonly tabindex="-1" aria-readonly="true" placeholder="Seleccione deportista en el filtro superior o ✏️ Editar">
         </div>
 
-        <!-- 3. Codigo: No editable, relación con Deportistas[Codigo] -->
+        <!-- 3. Codigo: Solo lectura, gestionado por fórmula en tabla liquidacion (no se pega desde el formulario) -->
         <div class="field-group">
           <label for="liq_codigo">Codigo</label>
           <input type="text" id="liq_codigo" class="field-control" readonly tabindex="-1" aria-readonly="true" placeholder="AC0000">
         </div>
 
-        <!-- 4. NIF Jugador: No editable, relación con Deportistas[NIF Jugador] -->
+        <!-- 4. NIF Jugador: Solo lectura, gestionado por fórmula en tabla liquidacion (no se pega desde el formulario) -->
         <div class="field-group">
           <label for="liq_nif">NIF Jugador</label>
           <input type="text" id="liq_nif" class="field-control" readonly tabindex="-1" aria-readonly="true" placeholder="Automático">
         </div>
 
-        <!-- 5. Estado: No editable, relación con Deportistas[Estado] -->
+        <!-- 5. Estado: Solo lectura, gestionado por fórmula en tabla liquidacion (no se pega desde el formulario) -->
         <div class="field-group">
           <label for="liq_estado">Estado</label>
           <input type="text" id="liq_estado" class="field-control" readonly tabindex="-1" aria-readonly="true" placeholder="Automático">
@@ -2522,7 +2522,7 @@
           <input type="text" id="liq_descMatricula" list="datalistDescMatricula" class="field-control" inputmode="numeric" placeholder="$ 0" oninput="App.formatearInputCopEnVivo(this); App.recalcularTotalesLiquidacion()">
         </div>
 
-        <!-- 8. Vr. A pagar Matricula (Solo lectura, calculado automáticamente) -->
+        <!-- 8. Vr. A pagar Matricula (Solo lectura, gestionado por fórmula en tabla liquidacion — no se pega desde el formulario) -->
         <div class="field-group">
           <label for="liq_vrPagarMatricula">Vr. A pagar Matricula</label>
           <input type="text" id="liq_vrPagarMatricula" class="field-control" readonly tabindex="-1" aria-readonly="true" value="$ 0" style="font-weight:700; color:#03060C;">
@@ -2540,7 +2540,7 @@
           <input type="text" id="liq_descMensualidad" list="datalistDescMensualidad" class="field-control" inputmode="numeric" placeholder="$ 0" oninput="App.formatearInputCopEnVivo(this); App.recalcularTotalesLiquidacion()">
         </div>
 
-        <!-- 11. Vr. A pagar Mensualidad (Solo lectura, calculado automáticamente) -->
+        <!-- 11. Vr. A pagar Mensualidad (Solo lectura, gestionado por fórmula en tabla liquidacion — no se pega desde el formulario) -->
         <div class="field-group">
           <label for="liq_vrPagarMensualidad">Vr. A pagar Mensualidad</label>
           <input type="text" id="liq_vrPagarMensualidad" class="field-control" readonly tabindex="-1" aria-readonly="true" value="$ 0" style="font-weight:700; color:#03060C;">
@@ -6553,23 +6553,20 @@
       document.getElementById('liq_vrPagarMatricula').value = formatCop(vrPagarMat);
       document.getElementById('liq_vrPagarMensualidad').value = formatCop(vrPagarMens);
 
+      // Enviar únicamente las 7 columnas que se pegan en tabla liquidacion (Valores);
+      // Codigo, NIF Jugador, Estado, Vr. A pagar Matricula y Vr. A pagar Mensualidad se gestionan por fórmulas en la tabla.
       const payload = {
         rowNumber: document.getElementById('liq_rowNumber').value,
         equipo: document.getElementById('liq_equipo').value.trim() || (jugRef && jugRef.equipo) || '',
         deportistas: (jugRef && jugRef.deportistas) || depNom,
-        codigo: (jugRef && jugRef.codigo) || document.getElementById('liq_codigo').value.trim(),
-        nif: (jugRef && jugRef.nif) || document.getElementById('liq_nif').value.trim(),
-        estado: (jugRef && jugRef.estado) || document.getElementById('liq_estado').value.trim(),
         vrMatricula: vrMat,
         descuentoMatricula: descMat,
-        vrPagarMatricula: vrPagarMat,
         vrMensualidad: vrMens,
         descuentoMensualidad: descMens,
-        vrPagarMensualidad: vrPagarMens,
         motivacionDescuento: document.getElementById('liq_motivacion').value
       };
 
-      mostrarOverlayEnProceso('Validando duplicados y guardando las 12 columnas en tabla Valores (liquidacion)...');
+      mostrarOverlayEnProceso('Validando duplicados y guardando en tabla liquidacion (Valores)...');
       try {
         const res = await rpc('apiGuardarLiquidacion', payload);
         if (!res || !res.ok) {
