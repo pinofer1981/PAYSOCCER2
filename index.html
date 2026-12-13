@@ -6200,13 +6200,12 @@
 
     // ==================== 3. FORMULARIO: LIQUIDACIÓN (Tabla Valores) ====================
     async function cargarModuloLiquidacion() {
-      const jRes = await rpc('apiObtenerJugadores');
-      if (jRes && jRes.ok) {
-        state.jugadores = jRes.jugadores || [];
-      }
-      actualizarDatalistsDeportistas();
       const res = await rpc('apiObtenerLiquidaciones');
       if (res && res.ok) {
+        if (Array.isArray(res.jugadores) && res.jugadores.length) {
+          state.jugadores = res.jugadores;
+          actualizarDatalistsDeportistas();
+        }
         state.liquidaciones = res.liquidaciones || [];
         state.tablaPorEstadosLiq = res.tablaPorEstados || null;
         state.sugerenciasLiq = res.sugerenciasValores || {};
@@ -6705,22 +6704,15 @@
       if (!document.getElementById('piv_anio').value) {
         document.getElementById('piv_anio').value = new Date().getFullYear();
       }
-      if (!state.jugadores.length) {
-        const jRes = await rpc('apiObtenerJugadores');
-        if (jRes && jRes.ok) {
-          state.jugadores = jRes.jugadores || [];
-          actualizarDatalistsDeportistas();
-        }
-      } else {
-        actualizarDatalistsDeportistas();
-      }
-      if (!state.liquidaciones.length) {
-        const lRes = await rpc('apiObtenerLiquidaciones');
-        if (lRes && lRes.ok) state.liquidaciones = lRes.liquidaciones || [];
-      }
-
       const res = await rpc('apiObtenerModuloPagosCompleto', leerFiltrosTablaDinamicaUI());
       if (res && res.ok) {
+        if (Array.isArray(res.jugadores) && res.jugadores.length) {
+          state.jugadores = res.jugadores;
+          actualizarDatalistsDeportistas();
+        }
+        if (Array.isArray(res.liquidaciones)) {
+          state.liquidaciones = res.liquidaciones;
+        }
         aplicarRespuestaModuloPagos(res);
       }
     }
