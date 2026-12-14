@@ -6421,6 +6421,17 @@
     let premTabActual = 'registrado';
     let cambioEstadoCtx = null;
 
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const rr = Math.min(r || 0, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
     function cargarImagenAsync(src) {
       return new Promise(function(resolve) {
         if (!src) return resolve(null);
@@ -6513,8 +6524,7 @@
 
         // Franja blanca central tipo carnet deportivo
         ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath();
-        ctx.roundRect(34, 150, W - 68, H - 190, 28);
+        drawRoundRect(ctx, 34, 150, W - 68, H - 190, 28);
         ctx.fill();
 
         // Encabezado club
@@ -6565,8 +6575,7 @@
 
       // Caja semitransparente para garantizar legibilidad incluso sobre plantilla Canva
       ctx.fillStyle = 'rgba(255,255,255,0.92)';
-      ctx.beginPath();
-      ctx.roundRect(56, 405, W - 112, 305, 18);
+      drawRoundRect(ctx, 56, 405, W - 112, 305, 18);
       ctx.fill();
 
       // Nombre Deportistas
@@ -6578,8 +6587,7 @@
 
       // Badge Estado
       ctx.fillStyle = normalizarTexto(j.estado) === 'matriculado' ? '#16A34A' : '#0284C7';
-      ctx.beginPath();
-      ctx.roundRect(W / 2 - 110, 468, 220, 36, 18);
+      drawRoundRect(ctx, W / 2 - 110, 468, 220, 36, 18);
       ctx.fill();
       ctx.fillStyle = '#FFFFFF';
       ctx.font = 'bold 17px Roboto, Arial, sans-serif';
@@ -6607,8 +6615,7 @@
       // Código QR con la URL del Carnet
       const imgQr = await cargarImagenAsync(ctxData.qrDataUri);
       ctx.fillStyle = '#FFFFFF';
-      ctx.beginPath();
-      ctx.roundRect(W / 2 - 102, 728, 204, 212, 16);
+      drawRoundRect(ctx, W / 2 - 102, 728, 204, 212, 16);
       ctx.fill();
       if (imgQr) {
         ctx.drawImage(imgQr, W / 2 - 86, 738, 172, 172);
@@ -6870,8 +6877,7 @@
 
         // Espacio en blanco reservado para el nombre
         ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath();
-        ctx.roundRect(70, 340, W - 140, 120, 22);
+        drawRoundRect(ctx, 70, 340, W - 140, 120, 22);
         ctx.fill();
 
         ctx.fillStyle = '#E2E8F0';
@@ -6882,8 +6888,7 @@
       // Nombre en el espacio en blanco (si hay plantilla Canva o diseño por defecto)
       if (imgTpl) {
         ctx.fillStyle = 'rgba(255,255,255,0.92)';
-        ctx.beginPath();
-        ctx.roundRect(80, H * 0.52, W - 160, 88, 16);
+        drawRoundRect(ctx, 80, H * 0.52, W - 160, 88, 16);
         ctx.fill();
       }
       ctx.fillStyle = '#0B2249';
