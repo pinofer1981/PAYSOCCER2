@@ -1,4 +1,4 @@
-const CACHE_NAME = 'paysoccer-shell-v16';
+const CACHE_NAME = 'paysoccer-shell-v17';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -36,6 +36,12 @@ self.addEventListener('activate', function(event) {
 
 self.addEventListener('fetch', function(event) {
   if (event.request.method !== 'GET') return;
+  try {
+    const reqUrl = new URL(event.request.url);
+    if (reqUrl.origin !== self.location.origin) return;
+  } catch (_) {
+    return;
+  }
   event.respondWith(
     fetch(event.request)
       .then(function(networkResponse) {
