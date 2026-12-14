@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B2249">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/png" href="icons/favicon.png">
+  <title>📝 Prematrícula | PAYSOCCER</title>
+  <style>
+    :root { --primary:#0B2249; --accent:#0284C7; --bg:#F1F5F9; --card:#FFFFFF; --border:#CBD5E1; --text:#0F172A; --muted:#475569; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); padding:16px; }
+    .wrap { max-width:920px; margin:0 auto; }
+    .header { background:linear-gradient(135deg,#0B2249,#0284C7); color:#fff; border-radius:16px; padding:16px 20px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .header-brand { display:flex; align-items:center; gap:14px; }
+    .header-logo { width:60px; height:60px; border-radius:50%; object-fit:cover; background:#fff; border:2px solid rgba(255,255,255,.9); flex-shrink:0; }
+    .header h1 { margin:0; font-size:19px; line-height:1.2; }
+    .header p { margin:4px 0 0; font-size:12.5px; opacity:.92; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; margin-bottom:16px; box-shadow:0 6px 24px rgba(11,34,73,.06); }
+    .pin-box { max-width:460px; margin:24px auto; text-align:center; }
+    .pin-input { width:100%; font-size:24px; letter-spacing:4px; text-align:center; padding:12px; border:2px solid var(--accent); border-radius:12px; font-weight:800; color:var(--primary); }
+    .section-title { font-weight:800; color:var(--primary); font-size:14px; text-transform:uppercase; border-bottom:2px solid #E2E8F0; padding-bottom:6px; margin:0 0 12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; align-items:end; }
+    .field { display:flex; flex-direction:column; gap:4px; }
+    .field label { font-size:12px; font-weight:700; color:#334155; }
+    .field input, .field select, .field textarea { width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:8px; font-size:15px; font-family:inherit; background:#fff; }
+    .field input[readonly], .field select[disabled] { background:#F1F5F9; color:#334155; font-weight:700; cursor:not-allowed; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:12px 20px; border:none; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer; background:var(--accent); color:#fff; -webkit-appearance:none; }
+    .btn:disabled { opacity:.6; cursor:not-allowed; }
+    .btn-primary { background:var(--primary); }
+    .wa-row { display:flex; align-items:center; gap:6px; width:100%; }
+    .badge-lock { display:block; background:#FEF3C7; color:#92400E; border:1px solid #F59E0B; border-radius:8px; padding:8px 12px; font-size:12.5px; font-weight:700; margin-bottom:12px; }
+    .doc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; }
+    .doc-card { border:1px solid #CBD5E1; border-radius:10px; padding:10px; background:#F8FAFC; }
+    .doc-card strong { font-size:12.5px; color:var(--primary); display:block; margin-bottom:6px; }
+    .msg-ok { background:#DCFCE7; border:1px solid #16A34A; color:#166534; padding:16px; border-radius:12px; font-weight:700; text-align:center; line-height:1.5; }
+    .msg-err { background:#FEE2E2; border:1px solid #DC2626; color:#991B1B; padding:12px 14px; border-radius:10px; font-size:13px; margin-top:10px; font-weight:600; line-height:1.45; }
+    .hidden { display:none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="header-brand">
+        <img id="premClubLogo" class="header-logo" src="https://lh3.googleusercontent.com/d/1PchoJkvb92P-3OgBLNQ8yHY_YXvC1hQL" alt="Logo Corporativo" onerror="this.style.display='none'">
+        <div>
+          <h1>📝 Formulario de Prematrícula — <span id="premClubNombre">Corporación Deportiva Área Chica</span></h1>
+          <p id="premSubtitulo">Verificación de seguridad obligatoria antes de diligenciar o actualizar datos.</p>
+        </div>
+      </div>
+      <span style="background:rgba(255,255,255,.18); padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700;">
+        Estado Fijo: Prematriculado
+      </span>
+    </div>
+
+    <!-- AVISO DE ENLACE DESACTIVADO -->
+    <div id="premDesactivadoBox" class="card pin-box hidden">
+      <div style="font-size:46px; margin-bottom:8px;">🔒</div>
+      <h2 style="margin:0 0 8px; color:#991B1B; font-size:19px;">Enlace Desactivado</h2>
+      <p id="premDesactivadoTexto" style="margin:0; font-size:13.5px; color:#475569; line-height:1.5;"></p>
+    </div>
+
+    <!-- PASO 1: VERIFICACIÓN DE PIN -->
+    <div id="premPinGate" class="card pin-box">
+      <div style="font-size:38px; margin-bottom:8px;">🔐</div>
+      <h2 style="margin:0 0 6px; color:var(--primary); font-size:19px;">Verificación de PIN de Seguridad</h2>
+      <p id="premPinAyuda" style="margin:0 0 16px; font-size:13px; color:var(--muted);">
+        Ingresa tu PIN de verificación para abrir el formulario.
+      </p>
+      <input type="text" id="premPinInput" class="pin-input" inputmode="numeric" maxlength="10"
+        placeholder="PIN de verificación"
+        oninput="this.value=this.value.replace(/\D/g,'')"
+        onkeydown="if(event.key==='Enter'){event.preventDefault();validarPinPrematricula();}">
+      <div style="margin-top:14px;">
+        <button type="button" id="premBtnValidar" class="btn btn-primary" style="width:100%;" onclick="validarPinPrematricula()">
+          🔓 Verificar PIN y Abrir Formulario
+        </button>
+      </div>
+      <div id="premPinError" class="msg-err hidden"></div>
+    </div>
+
+    <!-- PASO 2: FORMULARIO PREMATRÍCULA (COMPATIBLE IPHONE, MAC, ANDROID Y WINDOWS SIN BANNER) -->
+    <form id="premForm" class="hidden" onsubmit="guardarPrematricula(event)">
+      <div class="badge-lock">
+        🔒 El campo <strong>Estado</strong> está fijado en <strong>Prematriculado</strong> (no modificable). Al enviar este formulario, el enlace quedará desactivado automáticamente.
+      </div>
+
+      <div class="card">
+        <div class="section-title">1. Datos del Deportista</div>
+        <div class="grid">
+          <div class="field">
+            <label for="p_nif">NIF Jugador * (Máx. 10 dígitos)</label>
+            <input type="text" id="p_nif" inputmode="numeric" maxlength="10" required oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+          </div>
+          <div class="field">
+            <label for="p_nombre">Nombre *</label>
+            <input type="text" id="p_nombre" required oninput="actualizarNombreCompletoPrem()">
+          </div>
+          <div class="field">
+            <label for="p_apellidos">Apellidos *</label>
+            <input type="text" id="p_apellidos" required oninput="actualizarNombreCompletoPrem()">
+          </div>
+          <div class="field">
+            <label for="p_deportistas">Deportistas (Automático)</label>
+            <input type="text" id="p_deportistas" readonly tabindex="-1">
+          </div>
+          <div class="field">
+            <label for="p_fechaNacimiento">Fecha de Nacimiento *</label>
+            <input type="date" id="p_fechaNacimiento" required>
+          </div>
+          <div class="field">
+            <label for="p_genero">Género *</label>
+            <select id="p_genero" required>
+              <option value="Masculino">Masculino</option>
+              <option value="Femenino">Femenino</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p_equipo">Equipo / Categoría *</label>
+            <select id="p_equipo" required></select>
+          </div>
+          <div class="field">
+            <label for="p_dorsal">Dorsal * (0 a 99)</label>
+            <input type="text" id="p_dorsal" inputmode="numeric" maxlength="2" required oninput="this.value=this.value.replace(/\D/g,'').slice(0,2)">
+          </div>
+          <div class="field">
+            <label for="p_fechaIngreso">Fecha de Ingreso *</label>
+            <input type="date" id="p_fechaIngreso" required>
+          </div>
+          <div class="field">
+            <label for="p_estado">Estado (No modificable)</label>
+            <input type="text" id="p_estado" value="Prematriculado" readonly disabled tabindex="-1">
+          </div>
+          <div class="field">
+            <label for="p_linkFoto">Link de Foto (Opcional)</label>
+            <input type="url" id="p_linkFoto" placeholder="https://drive.google.com/...">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">2. Datos de Contacto del Acudiente</div>
+        <div class="grid">
+          <div class="field">
+            <label for="p_acudiente">Acudiente *</label>
+            <input type="text" id="p_acudiente" required placeholder="Nombre completo del acudiente">
+          </div>
+          <div class="field">
+            <label for="p_waNumero">Whatsaap * (2+10 dígitos sin +)</label>
+            <div class="wa-row">
+              <input type="text" id="p_waPrefijo" inputmode="numeric" maxlength="2" pattern="\d{2}" value="57" required style="flex:0 0 58px; width:58px; text-align:center; font-weight:800;" oninput="this.value=this.value.replace(/\D/g,'').slice(0,2)">
+              <input type="text" id="p_waNumero" inputmode="numeric" maxlength="10" pattern="\d{10}" required style="flex:1 1 auto; min-width:0;" placeholder="3001234567" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+            </div>
+          </div>
+          <div class="field">
+            <label for="p_correo">Correo Electrónico *</label>
+            <input type="email" id="p_correo" required placeholder="correo@ejemplo.com">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">3. Observaciones</div>
+        <div class="field">
+          <label for="p_observaciones">Observaciones (Opcional — Máx. 200 caracteres)</label>
+          <textarea id="p_observaciones" maxlength="200" rows="2" placeholder="Alergias, tallas o notas adicionales..."></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">4. Documentos del Deportista (Opcional — Se guardan en Drive)</div>
+        <div class="doc-grid">
+          <div class="doc-card"><strong>1. NIF / Registro Civil (PDF)</strong><input type="file" accept="application/pdf,.pdf" onchange="subirDocPrem('nif_registro', this)"><div id="pdoc_nif_registro" style="font-size:11px;color:#475569;margin-top:4px;"></div></div>
+          <div class="doc-card"><strong>2. Tarjeta de Identidad (PDF)</strong><input type="file" accept="application/pdf,.pdf" onchange="subirDocPrem('tarjeta_identidad', this)"><div id="pdoc_tarjeta_identidad" style="font-size:11px;color:#475569;margin-top:4px;"></div></div>
+          <div class="doc-card"><strong>3. Certificado EPS (PDF)</strong><input type="file" accept="application/pdf,.pdf" onchange="subirDocPrem('certificado_eps', this)"><div id="pdoc_certificado_eps" style="font-size:11px;color:#475569;margin-top:4px;"></div></div>
+          <div class="doc-card"><strong>4. Certificado de Estudio (PDF)</strong><input type="file" accept="application/pdf,.pdf" onchange="subirDocPrem('certificado_estudio', this)"><div id="pdoc_certificado_estudio" style="font-size:11px;color:#475569;margin-top:4px;"></div></div>
+          <div class="doc-card"><strong>5. Foto 3x4 (Imagen)</strong><input type="file" accept="image/*" onchange="subirDocPrem('foto_3x4', this)"><div id="pdoc_foto_3x4" style="font-size:11px;color:#475569;margin-top:4px;"></div></div>
+          <div class="doc-card"><strong>6. Formato de Responsabilidad (PDF)</strong><input type="file" accept="application/pdf,.pdf" onchange="subirDocPrem('formato_responsabilidad', this)"><div id="pdoc_formato_responsabilidad" style="font-size:11px;color:#475569;margin-top:4px;"></div></div>
+          <div class="doc-card"><strong>7. Reglamento (PDF)</strong><input type="file" accept="application/pdf,.pdf" onchange="subirDocPrem('reglamento', this)"><div id="pdoc_reglamento" style="font-size:11px;color:#475569;margin-top:4px;"></div></div>
+        </div>
+      </div>
+
+      <div id="premFormError" class="msg-err hidden" style="margin-bottom:12px;"></div>
+      <div style="text-align:right;">
+        <button type="submit" id="premBtnGuardar" class="btn btn-primary" style="width:100%; max-width:360px;">
+          💾 Guardar / Actualizar Prematrícula
+        </button>
+      </div>
+    </form>
+
+    <div id="premExitoBox" class="card hidden">
+      <div class="msg-ok" id="premExitoTexto">✅ Prematrícula guardada correctamente.</div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    var API_EXEC_URL = (window.PAYSOCCER_API_URL && /^https?:\/\//i.test(window.PAYSOCCER_API_URL))
+      ? window.PAYSOCCER_API_URL
+      : 'https://script.google.com/macros/s/AKfycbzrjvzH3uPmKyFDnPvEf7vbRMUp7onU5yqgYW5AndmmRLfmEzIlWV8PYUoXcDia6nR6rA/exec';
+
+    var qs = new URLSearchParams(window.location.search);
+    var PREM_TIPO = (qs.get('tipo') || 'registrado').replace(/['"]/g, '').trim().toLowerCase() || 'registrado';
+    var PREM_REF = (qs.get('ref') || '').replace(/['"]/g, '').trim();
+    var PREM_INV = (qs.get('inv') || '').replace(/['"]/g, '').trim();
+    var PREM_TOKEN = '';
+
+    document.getElementById('premPinAyuda').textContent = PREM_TIPO === 'nuevo'
+      ? 'Ingresa el PIN único de 6 dígitos que recibiste por WhatsApp o correo electrónico.'
+      : 'Ingresa el NIF del Jugador (solo números) para abrir y actualizar el formulario.';
+    document.getElementById('premPinInput').maxLength = PREM_TIPO === 'nuevo' ? 6 : 10;
+    document.getElementById('premPinInput').placeholder = PREM_TIPO === 'nuevo' ? '000000' : 'NIF del Jugador';
+
+    async function callApi(fnName, payload) {
+      var resp = await fetch(API_EXEC_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ fn: fnName, args: [payload], auth: null })
+      });
+      return resp.json();
+    }
+
+    (async function cargarInfoInicial() {
+      try {
+        var info = await callApi('apiObtenerInfoPublicaPrematricula', { tipo: PREM_TIPO, inv: PREM_INV });
+        if (info && info.ok) {
+          if (info.clubNombre) document.getElementById('premClubNombre').textContent = info.clubNombre;
+          if (info.logoUrl) {
+            var img = document.getElementById('premClubLogo');
+            img.src = info.logoUrl;
+            img.style.display = 'block';
+          }
+          if (info.desactivado) {
+            document.getElementById('premPinGate').classList.add('hidden');
+            document.getElementById('premDesactivadoTexto').textContent = info.mensajeDesactivado || 'Este enlace ya fue diligenciado y desactivado.';
+            document.getElementById('premDesactivadoBox').classList.remove('hidden');
+          }
+        }
+      } catch (_) {}
+    })();
+
+    function actualizarNombreCompletoPrem() {
+      var n = (document.getElementById('p_nombre').value || '').trim();
+      var a = (document.getElementById('p_apellidos').value || '').trim();
+      document.getElementById('p_deportistas').value = (n + ' ' + a).trim();
+    }
+
+    async function validarPinPrematricula() {
+      var pin = (document.getElementById('premPinInput').value || '').replace(/\D/g, '');
+      var errEl = document.getElementById('premPinError');
+      errEl.classList.add('hidden');
+      if (!pin) {
+        errEl.textContent = 'Ingresa el PIN de verificación.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      var btn = document.getElementById('premBtnValidar');
+      btn.disabled = true;
+      btn.textContent = '⏳ Verificando PIN...';
+
+      try {
+        var res = await callApi('apiValidarPinPrematricula', { tipo: PREM_TIPO, ref: PREM_REF, inv: PREM_INV, pin: pin });
+        btn.disabled = false;
+        btn.textContent = '🔓 Verificar PIN y Abrir Formulario';
+        if (!res || !res.ok) {
+          if (res && res.desactivado) {
+            document.getElementById('premPinGate').classList.add('hidden');
+            document.getElementById('premDesactivadoTexto').textContent = res.mensaje;
+            document.getElementById('premDesactivadoBox').classList.remove('hidden');
+            return;
+          }
+          errEl.textContent = (res && res.mensaje) || 'PIN inválido.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        PREM_TOKEN = res.premToken;
+        if (res.club && res.club.nombre) document.getElementById('premClubNombre').textContent = res.club.nombre;
+        var selEq = document.getElementById('p_equipo');
+        selEq.innerHTML = '<option value="">-- Selecciona Equipo --</option>' +
+          (res.equipos || []).map(function(eq) {
+            var v = typeof eq === 'string' ? eq : (eq.equipo || eq.nombre || '');
+            return v ? ('<option value="' + v.replace(/"/g, '&quot;') + '">' + v + '</option>') : '';
+          }).join('');
+
+        var hoy = new Date().toISOString().slice(0, 10);
+        document.getElementById('p_fechaIngreso').value = hoy;
+
+        if (res.jugador) {
+          var j = res.jugador;
+          document.getElementById('p_nif').value = j.nif || '';
+          document.getElementById('p_nombre').value = j.nombre || '';
+          document.getElementById('p_apellidos').value = j.apellidos || '';
+          document.getElementById('p_deportistas').value = j.deportistas || '';
+          document.getElementById('p_fechaNacimiento').value = j.fechaNacimiento || '';
+          document.getElementById('p_genero').value = j.genero || 'Masculino';
+          document.getElementById('p_equipo').value = j.equipo || '';
+          document.getElementById('p_dorsal').value = j.dorsal || '';
+          document.getElementById('p_fechaIngreso').value = j.fechaIngreso || hoy;
+          document.getElementById('p_linkFoto').value = j.linkFoto || '';
+          document.getElementById('p_acudiente').value = j.acudiente || '';
+          document.getElementById('p_waPrefijo').value = String(j.whatsappPrefijo || '57').replace(/\D/g, '').slice(0, 2) || '57';
+          document.getElementById('p_waNumero').value = String(j.whatsappNumero || '').replace(/\D/g, '').slice(0, 10);
+          document.getElementById('p_correo').value = j.correo || '';
+          document.getElementById('p_observaciones').value = j.observaciones || '';
+        }
+        document.getElementById('p_estado').value = 'Prematriculado';
+        document.getElementById('premPinGate').classList.add('hidden');
+        document.getElementById('premForm').classList.remove('hidden');
+        document.getElementById('premSubtitulo').textContent = res.jugador
+          ? ('Actualizando ficha de ' + res.jugador.deportistas + ' (Estado fijado en Prematriculado)')
+          : 'Registro de Alumno Nuevo (Estado fijado en Prematriculado)';
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = '🔓 Verificar PIN y Abrir Formulario';
+        errEl.textContent = 'Error de conexión: ' + (err.message || err);
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function subirDocPrem(campoClave, input) {
+      var file = input && input.files && input.files[0];
+      if (!file) return;
+      var dep = (document.getElementById('p_deportistas').value || '').trim();
+      if (!dep) {
+        alert('Primero escribe Nombre y Apellidos del deportista antes de adjuntar documentos.');
+        input.value = '';
+        return;
+      }
+      var infoEl = document.getElementById('pdoc_' + campoClave);
+      if (infoEl) infoEl.textContent = '⏳ Subiendo...';
+      var reader = new FileReader();
+      reader.onload = async function(ev) {
+        try {
+          var res = await callApi('apiSubirDocumentoPrematriculaPublica', {
+            premToken: PREM_TOKEN,
+            deportista: dep,
+            campoClave: campoClave,
+            fileName: file.name,
+            mimeType: file.type,
+            base64Data: ev.target.result
+          });
+          if (res && res.ok) {
+            if (infoEl) infoEl.textContent = '✅ Subido correctamente';
+            if (campoClave === 'foto_3x4' && res.url) document.getElementById('p_linkFoto').value = res.url;
+          } else {
+            if (infoEl) infoEl.textContent = '❌ ' + ((res && res.mensaje) || 'Error');
+          }
+        } catch (err) {
+          if (infoEl) infoEl.textContent = '❌ ' + (err.message || err);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function guardarPrematricula(ev) {
+      ev.preventDefault();
+      var errEl = document.getElementById('premFormError');
+      errEl.classList.add('hidden');
+      var pref = (document.getElementById('p_waPrefijo').value || '').replace(/\D/g, '');
+      var num = (document.getElementById('p_waNumero').value || '').replace(/\D/g, '');
+      if (pref.length !== 2 || num.length !== 10) {
+        errEl.textContent = 'El WhatsApp debe tener exactamente 2 dígitos de prefijo (sin +) y 10 dígitos de número (12 dígitos en total).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      var btn = document.getElementById('premBtnGuardar');
+      btn.disabled = true;
+      btn.textContent = '⏳ Guardando Prematrícula...';
+
+      var form = {
+        nif: document.getElementById('p_nif').value.trim(),
+        nombre: document.getElementById('p_nombre').value.trim(),
+        apellidos: document.getElementById('p_apellidos').value.trim(),
+        deportistas: document.getElementById('p_deportistas').value.trim(),
+        fechaNacimiento: document.getElementById('p_fechaNacimiento').value,
+        genero: document.getElementById('p_genero').value,
+        equipo: document.getElementById('p_equipo').value,
+        dorsal: document.getElementById('p_dorsal').value.trim(),
+        fechaIngreso: document.getElementById('p_fechaIngreso').value,
+        estado: 'Prematriculado',
+        linkFoto: document.getElementById('p_linkFoto').value.trim(),
+        acudiente: document.getElementById('p_acudiente').value.trim(),
+        whatsappPrefijo: pref,
+        whatsappNumero: num,
+        correo: document.getElementById('p_correo').value.trim(),
+        observaciones: document.getElementById('p_observaciones').value.trim()
+      };
+
+      try {
+        var res = await callApi('apiGuardarPrematriculaPublica', { premToken: PREM_TOKEN, form: form });
+        btn.disabled = false;
+        btn.textContent = '💾 Guardar / Actualizar Prematrícula';
+        if (!res || !res.ok) {
+          errEl.textContent = (res && res.mensaje) || 'No se pudo guardar.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        PREM_TOKEN = '';
+        document.getElementById('premForm').classList.add('hidden');
+        document.getElementById('premExitoTexto').textContent = res.mensaje;
+        document.getElementById('premExitoBox').classList.remove('hidden');
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = '💾 Guardar / Actualizar Prematrícula';
+        errEl.textContent = 'Error: ' + (err.message || err);
+        errEl.classList.remove('hidden');
+      }
+    }
+  </script>
+</body>
+</html>

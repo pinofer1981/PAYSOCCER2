@@ -1,7 +1,8 @@
-const CACHE_NAME = 'paysoccer-shell-v18';
+const CACHE_NAME = 'paysoccer-shell-v19';
 const SHELL_ASSETS = [
   './',
   './index.html',
+  './prematricula.html',
   './config.js',
   './manifest.json',
   './icons/icon-192.png',

@@ -2148,7 +2148,7 @@
           <span>2. Datos de Contactos y Asignación de Equipo</span>
         </div>
 
-        <div class="form-grid">
+        <div class="form-grid" style="align-items:end;">
           <!-- Col V: Acudiente -->
           <div class="field-group">
             <label for="jug_acudiente">Acudiente *</label>
@@ -2157,11 +2157,11 @@
 
           <!-- Col L: Whatsaap (Numérico: prefijo 2 dígitos sin '+' + 10 dígitos = 12 dígitos) -->
           <div class="field-group">
-            <label for="jug_whatsappNumero">Whatsaap * (Prefijo 2 dígitos sin + y 10 dígitos = 12)</label>
-            <div class="whatsapp-combo" style="display:flex; align-items:center; gap:6px;">
-              <span id="jug_whatsappFlag" style="font-size:20px; line-height:1; min-width:26px; text-align:center;" title="País del prefijo">🇨🇴</span>
-              <input type="text" id="jug_whatsappPrefijo" class="field-control whatsapp-prefix" style="width:62px; text-align:center; font-weight:700;" inputmode="numeric" pattern="\d{2}" value="57" maxlength="2" required placeholder="57" oninput="this.value=this.value.replace(/\D/g,'').slice(0,2); App.actualizarBanderaWhatsapp(this.value)">
-              <input type="text" id="jug_whatsappNumero" class="field-control" inputmode="numeric" pattern="\d{10}" maxlength="10" required placeholder="3001234567" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+            <label for="jug_whatsappNumero" title="Prefijo de 2 dígitos sin signo + y 10 dígitos de celular (12 dígitos en total)">Whatsaap * (2+10 dígitos)</label>
+            <div class="whatsapp-combo" style="display:flex; align-items:center; gap:6px; width:100%;">
+              <span id="jug_whatsappFlag" style="font-size:18px; line-height:1; flex:0 0 24px; text-align:center;" title="País del prefijo">🇨🇴</span>
+              <input type="text" id="jug_whatsappPrefijo" class="field-control whatsapp-prefix" style="flex:0 0 54px; width:54px; text-align:center; font-weight:700; padding-left:4px; padding-right:4px;" inputmode="numeric" pattern="\d{2}" value="57" maxlength="2" required placeholder="57" oninput="this.value=this.value.replace(/\D/g,'').slice(0,2); App.actualizarBanderaWhatsapp(this.value)">
+              <input type="text" id="jug_whatsappNumero" class="field-control" style="flex:1 1 auto; min-width:0;" inputmode="numeric" pattern="\d{10}" maxlength="10" required placeholder="3001234567" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
             </div>
           </div>
 
@@ -6729,8 +6729,18 @@
     }
 
     async function generarYEnviarPrematricula(opts) {
+      let baseUrlPrematricula = '';
+      try {
+        if (window.location && /^https?:$/i.test(window.location.protocol) &&
+            window.location.hostname.indexOf('script.google.com') === -1 &&
+            window.location.hostname.indexOf('googleusercontent.com') === -1) {
+          baseUrlPrematricula = new URL('prematricula.html', window.location.href).href.split('?')[0];
+        }
+      } catch (_) {}
+
       const payload = {
         tipo: premTabActual,
+        baseUrlPrematricula: baseUrlPrematricula,
         enviarWhatsapp: Boolean(opts && opts.enviarWhatsapp),
         enviarCorreo: Boolean(opts && opts.enviarCorreo)
       };
