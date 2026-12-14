@@ -1569,6 +1569,143 @@
     height: 100%;
     object-fit: cover;
   }
+
+  /* ==================== V2.15: ON LINE / OFF-LINE + MODO LUZ / OSCURO ==================== */
+  .net-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+  .net-badge.online {
+    background: #DCFCE7;
+    color: #166534;
+    border: 1px solid #86EFAC;
+  }
+  .net-badge.offline {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #F59E0B;
+    animation: psPulseOffline 1.8s infinite;
+  }
+  .net-badge.syncing {
+    background: #E0F2FE;
+    color: #075985;
+    border: 1px solid #38BDF8;
+  }
+  @keyframes psPulseOffline {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+    50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+  }
+
+  .offline-top-banner {
+    background: linear-gradient(90deg, #92400E, #D97706);
+    color: #FFFFFF;
+    padding: 7px 16px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .theme-toggle-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    border: 1px solid var(--ps-border);
+    background: var(--ps-surface);
+    color: var(--ps-text-main);
+    cursor: pointer;
+  }
+  .theme-toggle-btn:hover {
+    border-color: var(--ps-cyan-strong);
+  }
+
+  /* MODO OSCURO PROFESIONAL (body.ps-dark) */
+  body.ps-dark {
+    --ps-surface: #111827;
+    --ps-bg-soft: #0B1120;
+    --ps-accent-cyan: #16233B;
+    --ps-accent-border: #1E40AF;
+    --ps-text-main: #F1F5F9;
+    --ps-text-muted: #94A3B8;
+    --ps-border: #263449;
+    --ps-pivot-stripe: #172554;
+    --ps-pivot-money: #1E3A5F;
+    --ps-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  }
+  body.ps-dark .topbar,
+  body.ps-dark .ps-card,
+  body.ps-dark .kpi-card,
+  body.ps-dark .modal-box,
+  body.ps-dark .ps-section-box,
+  body.ps-dark .doc-card,
+  body.ps-dark .auth-card {
+    background: var(--ps-surface) !important;
+    color: var(--ps-text-main) !important;
+    border-color: var(--ps-border) !important;
+  }
+  body.ps-dark .ps-section-box.cyan-tint {
+    background: #132038 !important;
+  }
+  body.ps-dark .field-control,
+  body.ps-dark input,
+  body.ps-dark select,
+  body.ps-dark textarea {
+    background: #0F172A !important;
+    color: #F8FAFC !important;
+    border-color: #334155 !important;
+  }
+  body.ps-dark .field-control[readonly],
+  body.ps-dark .field-control:disabled {
+    background: #1E293B !important;
+    color: #CBD5E1 !important;
+  }
+  body.ps-dark .ps-table td,
+  body.ps-dark .ps-table tr {
+    background: #111827;
+    color: #E2E8F0;
+    border-color: #263449;
+  }
+  body.ps-dark .ps-table tbody tr:hover td {
+    background: #1E293B;
+  }
+  body.ps-dark .btn-outline {
+    background: #1E293B;
+    color: #F1F5F9;
+    border-color: #334155;
+  }
+  body.ps-dark .field-group label,
+  body.ps-dark .kpi-label,
+  body.ps-dark .kpi-sub,
+  body.ps-dark small {
+    color: #CBD5E1 !important;
+  }
+  body.ps-dark .net-badge.online {
+    background: #064E3B;
+    color: #A7F3D0;
+    border-color: #10B981;
+  }
+  body.ps-dark .net-badge.offline {
+    background: #78350F;
+    color: #FDE68A;
+    border-color: #F59E0B;
+  }
 </style>
 
   <link rel="manifest" href="manifest.json">
@@ -1825,7 +1962,9 @@
             <small id="topbarModeBadge">🟢 PAYSOCCER • iPhone / Android / PC • Auditado</small>
           </div>
         </div>
-        <div class="topbar-actions">
+        <div class="topbar-actions" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span id="topbarNetBadge" class="net-badge online" title="Estado de conexión y sincronización automática" onclick="App.sincronizarColaOffline(true)">🟢 ON LINE</span>
+          <button type="button" id="btnToggleTema" class="icon-btn theme-toggle-btn" title="Cambiar Modo Luz / Modo Oscuro" onclick="App.alternarTemaOscuro()">🌙</button>
           <button type="button" class="btn btn-download-fs btn-sm" onclick="App.abrirGuiaInstalacionApp()" title="Instalar App en iPhone, Android o PC">
             <span class="fs-dl-svg"></span>
             <span>App</span>
@@ -1833,6 +1972,10 @@
           <button type="button" class="btn btn-outline btn-sm" onclick="App.recargarModuloActual()">🔄 Actualizar</button>
         </div>
       </header>
+      <div id="offlineTopBanner" class="offline-top-banner" style="display:none;">
+        <span>📡 <strong>Trabajando OFF-LINE</strong> — Puedes consultar y diligenciar formularios; tus cambios se guardarán y sincronizarán automáticamente al reconectarte.</span>
+        <span id="offlinePendingCount" style="font-weight:800;"></span>
+      </div>
 
       <main class="view-viewport">
         <!-- 1. HOME -->
@@ -4000,6 +4143,34 @@
   </div>
 
   <div class="ps-card-body">
+    <!-- Panel Copias de Seguridad CSV (Solo Propietario • 8:00 PM Diarias • Últimas 7 copias) -->
+    <div id="aud_panelCopiasSeguridad" class="ps-section-box" style="margin-bottom:14px; border-left:4px solid var(--ps-cyan-strong);">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
+        <div style="flex:1; min-width:260px;">
+          <strong style="font-size:13.5px; color:var(--ps-header-bg); display:block;">
+            💾 Copias de Seguridad Automáticas (8:00 PM) y Manuales — Solo Propietario
+          </strong>
+          <span style="font-size:12px; color:#334155;">
+            Respalda todas las tablas de 🟢PAYSOCCER en formato <strong>CSV</strong> dentro de <code>Copias de Seguridad / BACKUP [Tabla]</code> con fecha completa, conservando automáticamente solo las <strong>últimas 7 copias (7 días)</strong>.
+          </span>
+          <div id="aud_backupEstadoResumen" style="margin-top:6px; font-size:12px; font-weight:700; color:#0369A1;">
+            ⏳ Verificando programación de copias de seguridad...
+          </div>
+        </div>
+        <div class="btn-row" style="flex-wrap:wrap;">
+          <button type="button" id="aud_btnBackupManual" class="btn btn-primary btn-sm" onclick="App.ejecutarCopiaSeguridadManual()" style="font-weight:800;">
+            💾 Generar Copia CSV Ahora
+          </button>
+          <button type="button" id="aud_btnToggleBackupAuto" class="btn btn-cyan btn-sm" onclick="App.toggleTriggerBackupDiario()">
+            🕗 Activar Automático (8:00 PM)
+          </button>
+          <a id="aud_linkCarpetaBackups" href="https://drive.google.com/drive/folders/1DwzbI9bFPnuuhh-G_PrVohz8bG6e5Y5L?usp=drive_link" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            📂 Ver Carpeta Drive
+          </a>
+        </div>
+      </div>
+    </div>
+
     <!-- Panel Bloqueo de Hojas de 🟢PAYSOCCER (Sin afectar recolección de datos de App Web) -->
     <div class="ps-section-box cyan-tint" style="margin-bottom:14px;">
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
@@ -4489,8 +4660,64 @@
      * - En Google Sheets / Apps Script usa google.script.run.apiDespacharConAuditoria
      * - En PWA Independiente / App Android / App iPhone usa fetch(POST JSON) sin banner de Apps Script
      */
+    const PS_OFFLINE_CACHE_PREFIX = 'ps_off_cache_v1_';
+    const PS_OFFLINE_QUEUE_KEY = 'ps_off_queue_v1';
+    const PS_WRITE_RPC_PREFIXES = ['apiGuardar', 'apiEditar', 'apiEliminar', 'apiEjecutar', 'apiActualizar', 'apiCambiar', 'apiAgregar', 'apiRegistrar'];
+
+    function esRpcLecturaCacheable_(fnName) {
+      return /^api(Obtener|Filtrar)/.test(String(fnName || '')) && fnName !== 'apiObtenerBitacoraAuditoria';
+    }
+    function esRpcEscrituraEncolable_(fnName) {
+      const f = String(fnName || '');
+      return PS_WRITE_RPC_PREFIXES.some(function(p) { return f.indexOf(p) === 0; });
+    }
+    function claveCacheRpc_(fnName, args) {
+      let argSig = '';
+      try { argSig = JSON.stringify(args || []).slice(0, 140); } catch (_) {}
+      return PS_OFFLINE_CACHE_PREFIX + fnName + '_' + argSig;
+    }
+    function guardarCacheRpcLocal_(key, data) {
+      try {
+        const s = JSON.stringify({ ts: Date.now(), data: data });
+        if (s.length < 450000) localStorage.setItem(key, s);
+      } catch (_) {}
+    }
+    function leerCacheRpcLocal_(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed ? parsed.data : null;
+      } catch (_) { return null; }
+    }
+    function leerColaOffline_() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(PS_OFFLINE_QUEUE_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) { return []; }
+    }
+    function guardarColaOffline_(arr) {
+      try { localStorage.setItem(PS_OFFLINE_QUEUE_KEY, JSON.stringify(arr || [])); } catch (_) {}
+    }
+    function encolarOperacionOffline_(fnName, args) {
+      const cola = leerColaOffline_();
+      cola.push({ id: 'Q_' + Date.now() + '_' + Math.floor(Math.random() * 1000), fn: fnName, args: args, creado: new Date().toISOString() });
+      guardarColaOffline_(cola);
+      actualizarEstadoRedUI(false);
+      return cola.length;
+    }
+
     function rpc(fnName) {
       const args = Array.prototype.slice.call(arguments, 1);
+      return rpcCore_(fnName, args, false);
+    }
+
+    function rpcSilencioso_(fnName) {
+      const args = Array.prototype.slice.call(arguments, 1);
+      return rpcCore_(fnName, args, true);
+    }
+
+    function rpcCore_(fnName, args, silencioso) {
       const authMeta = state.usuario ? {
         nombre: state.usuario.nombre,
         correo: state.usuario.correo,
@@ -4501,18 +4728,46 @@
         dispositivo: detectarDispositivoCliente()
       };
 
-      setLoading(true);
+      const cacheKey = esRpcLecturaCacheable_(fnName) ? claveCacheRpc_(fnName, args) : '';
+
+      // Manejo directo cuando el dispositivo está OFF-LINE
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        actualizarEstadoRedUI(false);
+        if (cacheKey) {
+          const cached = leerCacheRpcLocal_(cacheKey);
+          if (cached) return Promise.resolve(cached);
+        }
+        if (esRpcEscrituraEncolable_(fnName)) {
+          const totalCola = encolarOperacionOffline_(fnName, args);
+          toast('📡 Guardado en modo OFF-LINE (' + totalCola + ' pendiente' + (totalCola > 1 ? 's' : '') + '). Se sincronizará al volver ON LINE.');
+          return Promise.resolve({
+            ok: true,
+            offlineQueued: true,
+            guardadoCorrectamente: true,
+            mensaje: 'Guardado localmente (OFF-LINE)',
+            detalle: 'Se sincronizará automáticamente con Google Sheets apenas recuperes internet.',
+            jugadores: state.jugadores || [],
+            liquidaciones: state.liquidaciones || [],
+            pagos: state.pagos || [],
+            siguienteCodigo: state.siguienteCodigoJugador || 'AC0001'
+          });
+        }
+      }
+
+      if (!silencioso) setLoading(true);
       return new Promise(function(resolve, reject) {
         if (typeof google !== 'undefined' && google.script && google.script.run) {
           google.script.run
             .withSuccessHandler(function(res) {
-              setLoading(false);
+              if (!silencioso) setLoading(false);
+              if (cacheKey && res && res.ok !== false) guardarCacheRpcLocal_(cacheKey, res);
+              actualizarEstadoRedUI(false);
               resolve(res);
             })
             .withFailureHandler(function(err) {
-              setLoading(false);
+              if (!silencioso) setLoading(false);
               const msg = (err && err.message) ? err.message : String(err);
-              toast('Error del servidor: ' + msg, true);
+              if (!silencioso) toast('Error del servidor: ' + msg, true);
               reject(err);
             })
             .apiDespacharConAuditoria(fnName, args, authMeta);
@@ -4541,7 +4796,7 @@
           }
         }
         if (!apiUrl) {
-          setLoading(false);
+          if (!silencioso) setLoading(false);
           reject(new Error('Configura la URL de la API Web App de Apps Script en config.js / index.html.'));
           return;
         }
@@ -4553,12 +4808,41 @@
         })
           .then(function(r) { return r.json(); })
           .then(function(data) {
-            setLoading(false);
+            if (!silencioso) setLoading(false);
+            if (cacheKey && data && data.ok !== false) guardarCacheRpcLocal_(cacheKey, data);
+            actualizarEstadoRedUI(false);
             resolve(data);
           })
           .catch(function(err) {
-            setLoading(false);
-            toast('Error de conexión con PAYSOCCER: ' + err.message, true);
+            if (!silencioso) setLoading(false);
+            // Caída de red inesperada: respaldo automático OFF-LINE
+            if (cacheKey) {
+              const cached = leerCacheRpcLocal_(cacheKey);
+              if (cached) {
+                actualizarEstadoRedUI(false, true);
+                if (!silencioso) toast('📡 Sin conexión: mostrando copia local (Trabajando OFF-LINE).');
+                resolve(cached);
+                return;
+              }
+            }
+            if (esRpcEscrituraEncolable_(fnName)) {
+              const totalCola = encolarOperacionOffline_(fnName, args);
+              actualizarEstadoRedUI(false, true);
+              toast('📡 Sin internet: cambio guardado localmente (' + totalCola + ' pendiente). Se sincronizará al volver ON LINE.');
+              resolve({
+                ok: true,
+                offlineQueued: true,
+                guardadoCorrectamente: true,
+                mensaje: 'Guardado localmente (OFF-LINE)',
+                detalle: 'Se sincronizará automáticamente al recuperar conexión.',
+                jugadores: state.jugadores || [],
+                liquidaciones: state.liquidaciones || [],
+                pagos: state.pagos || [],
+                siguienteCodigo: state.siguienteCodigoJugador || 'AC0001'
+              });
+              return;
+            }
+            if (!silencioso) toast('Error de conexión con PAYSOCCER: ' + err.message, true);
             reject(err);
           });
       });
@@ -10008,6 +10292,7 @@
       }
 
       renderEstadoProteccionHojasUI(res.proteccionHojas);
+      cargarEstadoCopiasSeguridad();
 
       const tbody = document.getElementById('aud_tablaEventosBody');
       if (!state.auditoriaEventos.length) {
@@ -10181,10 +10466,236 @@
     // Inicialización al abrir el aplicativo:
     // 1. Inyectar Logo Oficial de la Aplicación PAYSOCCER en Login, Sidebar, Topbar y Modal
     // 2. Inyectar Icono Finanzas + Fútbol en todos los botones de descarga
+    // =========================================================================
+    // V2.15: MODO LUZ / OSCURO, OFF-LINE / ON LINE, SEGUNDO PLANO Y BACKUPS CSV
+    // =========================================================================
+    let _psSyncEnCurso = false;
+    let _psBackupTriggerActivo = false;
+    let _psBgTimer = null;
+
+    function aplicarTemaGuardado() {
+      let tema = 'light';
+      try { tema = localStorage.getItem('paysoccer_theme') || 'light'; } catch (_) {}
+      const esOscuro = tema === 'dark';
+      document.body.classList.toggle('ps-dark', esOscuro);
+      const btn = document.getElementById('btnToggleTema');
+      if (btn) {
+        btn.textContent = esOscuro ? '☀️' : '🌙';
+        btn.title = esOscuro ? 'Cambiar a Modo Luz' : 'Cambiar a Modo Oscuro';
+      }
+    }
+
+    function alternarTemaOscuro() {
+      const esOscuro = !document.body.classList.contains('ps-dark');
+      document.body.classList.toggle('ps-dark', esOscuro);
+      try { localStorage.setItem('paysoccer_theme', esOscuro ? 'dark' : 'light'); } catch (_) {}
+      const btn = document.getElementById('btnToggleTema');
+      if (btn) {
+        btn.textContent = esOscuro ? '☀️' : '🌙';
+        btn.title = esOscuro ? 'Cambiar a Modo Luz' : 'Cambiar a Modo Oscuro';
+      }
+      toast(esOscuro ? '🌙 Modo Oscuro activado' : '☀️ Modo Luz activado');
+    }
+
+    function actualizarEstadoRedUI(sincronizando, forzarOffline) {
+      const badge = document.getElementById('topbarNetBadge');
+      const banner = document.getElementById('offlineTopBanner');
+      const pendEl = document.getElementById('offlinePendingCount');
+      const cola = leerColaOffline_();
+      const online = !forzarOffline && (typeof navigator === 'undefined' || navigator.onLine !== false);
+
+      if (pendEl) {
+        pendEl.textContent = cola.length > 0 ? ('⏳ ' + cola.length + ' cambio(s) pendiente(s) por sincronizar') : '';
+      }
+      if (!badge) return;
+
+      if (sincronizando) {
+        badge.className = 'net-badge syncing';
+        badge.textContent = '🔄 Sincronizando (' + cola.length + ')...';
+        if (banner) banner.style.display = 'none';
+      } else if (!online) {
+        badge.className = 'net-badge offline';
+        badge.textContent = '📡 Trabajando OFF-LINE' + (cola.length ? (' (' + cola.length + ')') : '');
+        if (banner) banner.style.display = 'flex';
+      } else {
+        badge.className = 'net-badge online';
+        badge.textContent = '🟢 ON LINE' + (cola.length ? (' • 🔄 ' + cola.length) : '');
+        if (banner) banner.style.display = 'none';
+      }
+    }
+
+    async function sincronizarColaOffline(esManual) {
+      if (_psSyncEnCurso) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        actualizarEstadoRedUI(false);
+        if (esManual) toast('📡 Aún estás OFF-LINE. Se sincronizará automáticamente al reconectarte.', true);
+        return;
+      }
+      const cola = leerColaOffline_();
+      if (!cola.length) {
+        actualizarEstadoRedUI(false);
+        if (esManual) toast('🟢 ON LINE — Todo está sincronizado al día.');
+        return;
+      }
+      if (!state.usuario) return;
+
+      _psSyncEnCurso = true;
+      actualizarEstadoRedUI(true);
+      let sincronizados = 0;
+      const restantes = [];
+
+      for (let i = 0; i < cola.length; i++) {
+        const item = cola[i];
+        try {
+          const res = await rpcCore_(item.fn, item.args || [], true);
+          if (res && res.ok && !res.offlineQueued) {
+            sincronizados++;
+          } else {
+            restantes.push(item);
+          }
+        } catch (_) {
+          restantes.push(item);
+        }
+      }
+
+      guardarColaOffline_(restantes);
+      _psSyncEnCurso = false;
+      actualizarEstadoRedUI(false);
+
+      if (sincronizados > 0) {
+        toast('🟢 ON LINE — ' + sincronizados + ' cambio(s) guardados en OFF-LINE sincronizados correctamente.');
+        refrescarEnSegundoPlanoSilencioso();
+      }
+    }
+
+    async function refrescarEnSegundoPlanoSilencioso() {
+      if (!state.usuario || (typeof navigator !== 'undefined' && navigator.onLine === false)) return;
+      try {
+        const mod = state.moduloActual || 'home';
+        if (mod === 'home') {
+          const res = await rpcSilencioso_('apiObtenerResumenHome');
+          if (res && res.ok) renderHome(res);
+        } else if (mod === 'jugadores_ficha' || mod === 'jugadores') {
+          const res = await rpcSilencioso_('apiObtenerJugadores');
+          if (res && res.ok) {
+            state.jugadores = res.jugadores || [];
+            state.siguienteCodigoJugador = res.siguienteCodigo;
+            actualizarDatalistsDeportistas();
+            renderTablaJugadores();
+          }
+        } else if (mod === 'liquidacion') {
+          const res = await rpcSilencioso_('apiObtenerLiquidaciones');
+          if (res && res.ok) {
+            if (Array.isArray(res.jugadores)) {
+              state.jugadores = res.jugadores;
+              actualizarDatalistsDeportistas();
+            }
+            state.liquidaciones = res.liquidaciones || [];
+            renderTablaLiquidaciones();
+          }
+        } else if (mod === 'pagos') {
+          const res = await rpcSilencioso_('apiObtenerModuloPagosCompleto', leerFiltrosTablaDinamicaUI());
+          if (res && res.ok) {
+            if (Array.isArray(res.jugadores)) state.jugadores = res.jugadores;
+            if (Array.isArray(res.liquidaciones)) state.liquidaciones = res.liquidaciones;
+            state.pagos = res.pagos || [];
+            renderTablaPagos();
+          }
+        }
+      } catch (_) {}
+    }
+
+    function iniciarActualizacionSegundoPlano() {
+      if (_psBgTimer) clearInterval(_psBgTimer);
+      _psBgTimer = setInterval(function() {
+        if (document.hidden) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+        const cola = leerColaOffline_();
+        if (cola.length > 0) {
+          sincronizarColaOffline(false);
+        } else {
+          refrescarEnSegundoPlanoSilencioso();
+        }
+      }, 180000);
+
+      document.addEventListener('visibilitychange', function() {
+        if (!document.hidden && navigator.onLine !== false) {
+          sincronizarColaOffline(false);
+          refrescarEnSegundoPlanoSilencioso();
+        }
+      });
+
+      window.addEventListener('online', function() {
+        actualizarEstadoRedUI(false);
+        toast('🟢 ON LINE — Conexión restablecida. Sincronizando datos en segundo plano...');
+        sincronizarColaOffline(false);
+      });
+      window.addEventListener('offline', function() {
+        actualizarEstadoRedUI(false, true);
+        toast('📡 Trabajando OFF-LINE — Tus cambios se guardarán localmente.', true);
+      });
+    }
+
+    async function cargarEstadoCopiasSeguridad() {
+      const resumenEl = document.getElementById('aud_backupEstadoResumen');
+      const btnManual = document.getElementById('aud_btnBackupManual');
+      const btnAuto = document.getElementById('aud_btnToggleBackupAuto');
+      if (!resumenEl) return;
+      try {
+        const res = await rpcSilencioso_('apiObtenerEstadoCopiasSeguridad');
+        if (!res || !res.ok) return;
+        _psBackupTriggerActivo = Boolean(res.triggerActivo);
+        const esProp = Boolean(res.esPropietario);
+        if (btnManual) btnManual.disabled = !esProp;
+        if (btnAuto) {
+          btnAuto.disabled = !esProp;
+          btnAuto.textContent = _psBackupTriggerActivo ? '⏸️ Desactivar Automático (8:00 PM)' : '🕗 Activar Automático (8:00 PM)';
+        }
+        const ult = res.ultimoBackup;
+        resumenEl.innerHTML =
+          (_psBackupTriggerActivo ? '✅ Backup automático diario 8:00 PM ACTIVO' : '⚠️ Backup automático 8:00 PM inactivo') +
+          ' • ' + (ult ? ('Último respaldo: ' + escapeHtml(ult.fecha) + ' (' + ult.totalTablas + ' tablas CSV)') : 'Sin respaldos registrados aún') +
+          (!esProp ? ' • 🔒 Solo el Propietario puede ejecutar respaldos' : '');
+      } catch (_) {}
+    }
+
+    async function ejecutarCopiaSeguridadManual() {
+      if (!confirm('¿Generar ahora la copia de seguridad en CSV de todas las tablas de PAYSOCCER en Drive → Copias de Seguridad?')) return;
+      mostrarOverlayEnProceso('Generando copias de seguridad CSV por tabla y depurando backups > 7 días...');
+      try {
+        const res = await rpc('apiEjecutarCopiaSeguridadManual');
+        ocultarOverlayEstado();
+        if (!res || !res.ok) {
+          toast((res && res.mensaje) || 'No fue posible generar el backup.', true);
+          return;
+        }
+        toast(res.mensaje);
+        cargarEstadoCopiasSeguridad();
+      } catch (err) {
+        ocultarOverlayEstado();
+      }
+    }
+
+    async function toggleTriggerBackupDiario() {
+      const activar = !_psBackupTriggerActivo;
+      try {
+        const res = await rpc('apiConfigurarTriggerBackupDiario', activar);
+        if (!res || !res.ok) {
+          toast((res && res.mensaje) || 'No se pudo actualizar la programación.', true);
+          return;
+        }
+        toast(res.mensaje);
+        cargarEstadoCopiasSeguridad();
+      } catch (_) {}
+    }
+
     // 3. Garantizar que SIEMPRE solicite Correo + PIN de 6 dígitos en cada ingreso
     // 4. Saltar campos no editables con Tab para que solo sean seleccionables los campos editables
     window.addEventListener('DOMContentLoaded', function() {
       try { sessionStorage.removeItem('paysoccer_user'); } catch (_) {}
+      aplicarTemaGuardado();
+      actualizarEstadoRedUI(false);
+      iniciarActualizacionSegundoPlano();
       aplicarLogoAplicacionEnEncabezados();
       renderIconosDescargaFinanzasFutbol();
 
@@ -10442,7 +10953,13 @@
       exportarBitacoraAuditoriaCsv: exportarBitacoraAuditoriaCsv,
       abrirGuiaInstalacionApp: abrirGuiaInstalacionApp,
       cerrarGuiaInstalacionApp: cerrarGuiaInstalacionApp,
-      dispararInstalacionPwaNativa: dispararInstalacionPwaNativa
+      dispararInstalacionPwaNativa: dispararInstalacionPwaNativa,
+      alternarTemaOscuro: alternarTemaOscuro,
+      sincronizarColaOffline: sincronizarColaOffline,
+      refrescarEnSegundoPlanoSilencioso: refrescarEnSegundoPlanoSilencioso,
+      cargarEstadoCopiasSeguridad: cargarEstadoCopiasSeguridad,
+      ejecutarCopiaSeguridadManual: ejecutarCopiaSeguridadManual,
+      toggleTriggerBackupDiario: toggleTriggerBackupDiario
     };
   })();
 </script>

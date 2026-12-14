@@ -1,4 +1,4 @@
-const CACHE_NAME = 'paysoccer-shell-v19';
+const CACHE_NAME = 'paysoccer-shell-v20';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -55,7 +55,11 @@ self.addEventListener('fetch', function(event) {
         return networkResponse;
       })
       .catch(function() {
-        return caches.match(event.request);
+        return caches.match(event.request).then(function(hit) {
+          if (hit) return hit;
+          if (event.request.mode === 'navigate') return caches.match('./index.html');
+          return hit;
+        });
       })
   );
 });
